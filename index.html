@@ -10,8 +10,8 @@
       --gold-light: #ffe082;
       --gold-dark: #b8860b;
       --bg-dark: #070b14;
-      --card: rgba(15, 23, 42, 0.78);
-      --border: rgba(245, 197, 66, 0.35);
+      --card: rgba(15, 23, 42, 0.85);
+      --border: rgba(245, 197, 66, 0.4);
       --text: #f8fafc;
       --muted: #cbd5e1;
       --ok: #22c55e;
@@ -36,38 +36,39 @@
       100% { background-position: 0% 50%; }
     }
 
-    @keyframes goldShimmer {
-      0% { background-position: -200% center; }
-      100% { background-position: 200% center; }
-    }
-
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 18px rgba(245, 197, 66, 0.25); }
-      50% { box-shadow: 0 0 34px rgba(245, 197, 66, 0.65); }
+      0%, 100% { box-shadow: 0 0 18px rgba(245, 197, 66, 0.28); }
+      50% { box-shadow: 0 0 34px rgba(245, 197, 66, 0.7); }
     }
 
     .gold-text {
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), #fff, var(--gold), var(--gold-dark));
-      background-size: 200% auto;
-      color: transparent;
-      -webkit-background-clip: text;
-      background-clip: text;
-      animation: goldShimmer 4s linear infinite;
+      color: var(--gold-light);
+      text-shadow: 0 0 16px rgba(245, 197, 66, 0.45);
     }
 
     .container { max-width: 980px; margin: 0 auto; padding: 20px; }
 
-    .screen { display: none; animation: fadeIn 0.45s ease; }
+    .screen { display: none; animation: fadeIn 0.35s ease; }
     .screen.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    #splash-screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 90vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
       background: var(--card);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 18px;
+      padding: 22px;
+      margin-bottom: 16px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.45);
     }
 
@@ -80,10 +81,8 @@
       font-weight: 800;
       font-size: 16px;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
       animation: pulseGlow 3s infinite;
     }
-    .btn-gold:hover { transform: translateY(-2px); }
 
     .btn-outline {
       background: transparent;
@@ -94,8 +93,9 @@
       cursor: pointer;
       font-weight: 600;
     }
+
     .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
+      background: rgba(239, 68, 68, 0.18);
       color: #fca5a5;
       border: 1px solid #ef4444;
       padding: 8px 14px;
@@ -103,68 +103,44 @@
       cursor: pointer;
     }
 
-    /* Splash */
-    #splash-screen {
-      min-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-    }
-    #splash-screen h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0 0 12px; }
-    #splash-screen p { font-size: 1.15rem; color: var(--muted); max-width: 650px; line-height: 1.8; }
+    #splash-screen h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 12px; }
+    #splash-screen p { font-size: 1.1rem; color: var(--muted); max-width: 640px; line-height: 1.8; }
     .founder-badge {
-      margin-top: 28px;
-      padding: 10px 24px;
+      margin-top: 26px;
+      padding: 10px 26px;
       border-radius: 999px;
       border: 1px solid var(--gold);
-      background: rgba(245, 197, 66, 0.08);
+      background: rgba(245, 197, 66, 0.14);
+      color: var(--gold-light);
       font-size: 1.1rem;
       font-weight: 800;
-      letter-spacing: 1px;
+      animation: pulseGlow 2.8s infinite;
     }
 
-    /* Forms */
     label { display: block; margin: 14px 0 6px; color: var(--gold-light); font-weight: 700; }
     select, input {
       width: 100%;
       padding: 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: rgba(7, 11, 20, 0.85);
+      background: rgba(7, 11, 20, 0.9);
       color: var(--text);
       font-size: 15px;
     }
 
-    /* Nav tabs */
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .nav-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .nav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 18px; }
     .nav-btn {
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--gold-light);
-      padding: 14px;
+      padding: 13px;
       border-radius: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
     }
     .nav-btn.active, .nav-btn:hover {
-      background: linear-gradient(135deg, rgba(245,197,66,0.28), rgba(184,134,11,0.18));
+      background: linear-gradient(135deg, rgba(245,197,66,0.32), rgba(184,134,11,0.22));
       border-color: var(--gold);
       color: #fff;
     }
@@ -173,39 +149,31 @@
       border-right: 4px solid var(--gold);
       padding: 14px;
       margin-bottom: 12px;
-      background: rgba(255,255,255,0.03);
+      background: rgba(255,255,255,0.04);
       border-radius: 12px;
     }
-    .day-card.done { border-right-color: var(--ok); opacity: 0.82; }
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(245,197,66,0.18);
-      color: var(--gold-light);
-    }
-    .badge.ok { background: rgba(34,197,94,0.2); color: #86efac; }
-    .badge.lock { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .day-card.done { border-right-color: var(--ok); opacity: 0.88; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(245,197,66,0.2); color: var(--gold-light); }
+    .badge.ok { background: rgba(34,197,94,0.22); color: #86efac; }
+    .badge.lock { background: rgba(239,68,68,0.22); color: #fca5a5; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .progress-wrap { background: rgba(255,255,255,0.08); border-radius: 999px; height: 12px; overflow: hidden; margin: 10px 0; }
-    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); width: 0%; transition: width 0.4s; }
+    .progress-wrap { background: rgba(255,255,255,0.1); border-radius: 999px; height: 12px; overflow: hidden; margin: 10px 0; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); width: 0%; transition: width 0.35s; }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <!-- 1. واجهة الترحيب الأولى -->
+  <!-- 1. واجهة الترحيب -->
   <section id="splash-screen" class="screen active">
     <h1 class="gold-text">أهلاً بك في عالم الإتقان اللغوي</h1>
     <p>
       نساعدك على الوصول إلى المستوى المطلوب في اللغة الألمانية بأسهل الطرق وأدق الإمكانيات — بخطة ذكية يومية، قواعد منظمة، وتقييم صارم يضمن لك التأسيس الحقيقي لا مجرد الحفظ السطحي.
     </p>
-    <div style="margin-top: 26px;">
-      <button class="btn-gold" onclick="startJourney()">ابدأ رحلتك الآن</button>
+    <div style="margin-top: 24px;">
+      <button type="button" id="start-btn" class="btn-gold">ابدأ رحلتك الآن</button>
     </div>
-    <div class="founder-badge gold-text">Haydara Jabbour</div>
+    <div class="founder-badge">Haydara Jabbour</div>
   </section>
 
   <!-- 2. شاشة تحديد المستوى والخطة -->
@@ -247,7 +215,7 @@
       <input type="number" id="in-hours" min="1" max="8" value="3" />
 
       <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn-gold" onclick="savePlan()">توليد الخطة الذكية والبدء</button>
+        <button type="button" id="save-plan-btn" class="btn-gold">توليد الخطة الذكية والبدء</button>
       </div>
     </div>
   </section>
@@ -259,19 +227,16 @@
         <h2 style="margin:0" class="gold-text">معهد اللغة الألمانية الذكي</h2>
         <div id="plan-summary" style="color:var(--muted); font-size:14px;"></div>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn-danger" onclick="resetAllData()">مسح البيانات والبدء من جديد</button>
-      </div>
+      <button type="button" id="reset-btn" class="btn-danger">مسح البيانات والبدء من جديد</button>
     </div>
 
     <div class="nav-grid">
-      <button class="nav-btn active" onclick="openTab('tab-plan', this)">📅 برنامج خطتك</button>
-      <button class="nav-btn" onclick="openTab('tab-pron', this)">🎤 مدقق النطق</button>
-      <button class="nav-btn" onclick="openTab('tab-words', this)">🧩 مهندس الكلمات</button>
-      <button class="nav-btn" onclick="openTab('tab-exams', this)">🔒 الامتحانات والترقية</button>
+      <button type="button" class="nav-btn active" data-tab="tab-plan">📅 برنامج خطتك</button>
+      <button type="button" class="nav-btn" data-tab="tab-pron">🎤 مدقق النطق</button>
+      <button type="button" class="nav-btn" data-tab="tab-words">🧩 مهندس الكلمات</button>
+      <button type="button" class="nav-btn" data-tab="tab-exams">🔒 الامتحانات والترقية</button>
     </div>
 
-    <!-- تبويب خطة الدراسة -->
     <div id="tab-plan" class="tab-content card">
       <h3 class="gold-text" style="margin-top:0">خطتك اليومية والأسبوعية</h3>
       <div id="overall-progress-text" style="font-size:14px; color:var(--muted);"></div>
@@ -279,29 +244,25 @@
       <div id="plan-list" style="margin-top:16px;"></div>
     </div>
 
-    <!-- تبويب مدقق النطق -->
     <div id="tab-pron" class="tab-content card" style="display:none;">
       <h3 class="gold-text" style="margin-top:0">مدقق النطق الذكي</h3>
       <p style="color:var(--muted)">انطق الجملة الألمانية التالية. يتم قياس الزمن ونسبة المطابقة فوراً دون إعادة تشغيل صوتك.</p>
       <div class="day-card">
-        <div style="font-size:1.3rem; font-weight:700;" id="target-phrase">Guten Tag, ich lerne Deutsch jeden Tag.</div>
-        <div style="color:var(--muted); margin-top:6px;">الترجمة: طاب يومك، أنا أتعلم الألمانية كل يوم.</div>
+        <div style="font-size:1.25rem; font-weight:700;" id="target-phrase">Guten Tag, ich lerne Deutsch jeden Tag.</div>
+        <div style="color:var(--muted); margin-top:6px;" id="target-ar">الترجمة: طاب يومك، أنا أتعلم الألمانية كل يوم.</div>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-        <button class="btn-gold" onclick="startPronunciation()">ابدأ التقييم الصوتي</button>
-        <button class="btn-outline" onclick="nextPhrase()">جملة أخرى</button>
+        <button type="button" id="pron-btn" class="btn-gold">ابدأ التقييم الصوتي</button>
+        <button type="button" id="next-phrase-btn" class="btn-outline">جملة أخرى</button>
       </div>
       <div id="pron-result" style="margin-top:16px; color:var(--gold-light); font-weight:700;"></div>
     </div>
 
-    <!-- تبويب مهندس الكلمات -->
     <div id="tab-words" class="tab-content card" style="display:none;">
       <h3 class="gold-text" style="margin-top:0">مهندس الكلمات والقواعد</h3>
-      <p style="color:var(--muted)">كلمات أساسية مصنفة مع أداة التعريف والجمع ومثال عملي لكل يوم:</p>
       <div id="words-list"></div>
     </div>
 
-    <!-- تبويب الامتحانات -->
     <div id="tab-exams" class="tab-content card" style="display:none;">
       <h3 class="gold-text" style="margin-top:0">نظام الترقية الصارم (3 امتحانات)</h3>
       <p style="color:var(--muted)">ممنوع فتح المستوى التالي إلا بعد اجتياز 3 امتحانات بمعدل لا يقل عن 80%. عند الرسوب تُفعّل المراجعة الإلزامية.</p>
@@ -313,19 +274,16 @@
 </div>
 
 <script>
-  const STORAGE_KEY = 'haydara_deutsch_v2';
-  const levels = ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2'];
+  const STORAGE_KEY = 'haydara_deutsch_v3';
   const dayNames = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
-  const curriculum = {
-    'A1.1': [
-      { grammar: 'الأبجدية الألمانية + الضمائر الشخصية (ich, du, er, sie)', vocab: 'التحيات والتعارف (15 كلمة)' },
-      { grammar: 'تصريف الفعل sein و haben في الحاضر', vocab: 'الأرقام والأيام والأشهر (20 كلمة)' },
-      { grammar: 'أدوات التعريف der / die / das والاسم', vocab: 'البيت والأغراض اليومية (18 كلمة)' },
-      { grammar: 'بناء الجملة الخبرية والسؤال بـ W-Fragen', vocab: 'العمل والدراسة (20 كلمة)' },
-      { grammar: 'مراجعة أسبوعية + تسميع شامل للمحاور السابقة', vocab: 'تثبيت المفردات + حوار قصير' }
-    ]
-  };
+  const curriculum = [
+    { grammar: 'الأبجدية الألمانية + الضمائر الشخصية (ich, du, er, sie)', vocab: 'التحيات والتعارف (15 كلمة)' },
+    { grammar: 'تصريف الفعل sein و haben في الحاضر', vocab: 'الأرقام والأيام والأشهر (20 كلمة)' },
+    { grammar: 'أدوات التعريف der / die / das والاسم', vocab: 'البيت والأغراض اليومية (18 كلمة)' },
+    { grammar: 'بناء الجملة الخبرية والسؤال بـ W-Fragen', vocab: 'العمل والدراسة (20 كلمة)' },
+    { grammar: 'مراجعة أسبوعية + تسميع شامل للمحاور السابقة', vocab: 'تثبيت المفردات + حوار قصير' }
+  ];
 
   const phrases = [
     { de: 'Guten Tag, ich lerne Deutsch jeden Tag.', ar: 'طاب يومك، أنا أتعلم الألمانية كل يوم.' },
@@ -359,40 +317,43 @@
     ]
   ];
 
-  let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+  let state = null;
+  try {
+    state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+  } catch (e) {
+    state = null;
+  }
 
   function showScreen(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
+    const target = document.getElementById(id);
+    if (target) target.classList.add('active');
   }
 
-  function startJourney() {
+  document.getElementById('start-btn').addEventListener('click', () => {
     if (state && state.level) {
       renderApp();
       showScreen('app-screen');
     } else {
       showScreen('setup-screen');
     }
-  }
+  });
 
-  function savePlan() {
+  document.getElementById('save-plan-btn').addEventListener('click', () => {
     const level = document.getElementById('in-level').value;
     const goal = document.getElementById('in-goal').value;
-    const months = parseInt(document.getElementById('in-months').value) || 2;
-    const daysPerWeek = parseInt(document.getElementById('in-days').value) || 5;
-    const hoursPerDay = parseInt(document.getElementById('in-hours').value) || 3;
+    const months = Math.max(1, parseInt(document.getElementById('in-months').value, 10) || 2);
+    const daysPerWeek = Math.max(2, Math.min(7, parseInt(document.getElementById('in-days').value, 10) || 5));
+    const hoursPerDay = Math.max(1, Math.min(8, parseInt(document.getElementById('in-hours').value, 10) || 3));
 
-    const totalDays = months * 4 * daysPerWeek;
+    const totalDays = Math.min(months * 4 * daysPerWeek, 30);
     const schedule = [];
     const today = new Date();
-    let offset = 0;
 
-    for (let i = 0; i < Math.min(totalDays, 30); i++) {
+    for (let i = 0; i < totalDays; i++) {
       const d = new Date(today);
-      d.setDate(today.getDate() + offset);
-      offset++;
-      const lessons = curriculum['A1.1'];
-      const topic = lessons[i % lessons.length];
+      d.setDate(today.getDate() + i);
+      const topic = curriculum[i % curriculum.length];
       schedule.push({
         dayName: dayNames[d.getDay()],
         date: d.toLocaleDateString('ar-SY'),
@@ -403,23 +364,30 @@
       });
     }
 
-    state = {
-      level, goal, months, daysPerWeek, hoursPerDay,
-      schedule,
-      examsPassed: [false, false, false]
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    state = { level, goal, months, daysPerWeek, hoursPerDay, schedule, examsPassed: [false, false, false] };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     renderApp();
     showScreen('app-screen');
-  }
+  });
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+      document.getElementById(tabId).style.display = 'block';
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
 
   function renderApp() {
-    document.getElementById('plan-summary').innerText =
+    if (!state) return;
+    document.getElementById('plan-summary').textContent =
       `المستوى الحالي: ${state.level} | الهدف: ${state.goal} | ${state.months} شهر | ${state.daysPerWeek} أيام/أسبوع | ${state.hoursPerDay} ساعات/يوم`;
 
     const doneCount = state.schedule.filter(d => d.done).length;
     const pct = state.schedule.length ? Math.round((doneCount / state.schedule.length) * 100) : 0;
-    document.getElementById('overall-progress-text').innerText = `الإنجاز: ${doneCount} من ${state.schedule.length} يوم (${pct}%)`;
+    document.getElementById('overall-progress-text').textContent = `الإنجاز: ${doneCount} من ${state.schedule.length} يوم (${pct}%)`;
     document.getElementById('overall-progress-bar').style.width = pct + '%';
 
     const list = document.getElementById('plan-list');
@@ -428,25 +396,30 @@
       const h1 = (item.hours * 0.35).toFixed(1);
       const h2 = (item.hours * 0.35).toFixed(1);
       const h3 = (item.hours * 0.30).toFixed(1);
-      list.innerHTML += `
-        <div class="day-card ${item.done ? 'done' : ''}">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div><strong>${item.dayName} - ${item.date}</strong> <span class="badge">${item.hours} ساعات</span></div>
-            <button class="${item.done ? 'btn-outline' : 'btn-gold'}" style="padding:6px 14px; font-size:13px;" onclick="toggleDay(${idx})">
-              ${item.done ? 'تم ✓' : 'إنهاء اليوم + تسميع'}
-            </button>
-          </div>
-          <div style="margin-top:8px; font-size:14px; color:var(--muted); line-height:1.7;">
-            • <strong>قواعد (${h1} س):</strong> ${item.grammar}<br/>
-            • <strong>مفردات (${h2} س):</strong> ${item.vocab}<br/>
-            • <strong>تطبيق وتسميع (${h3} س):</strong> نطق الجمل + اختبار اليوم
-          </div>
+      const card = document.createElement('div');
+      card.className = `day-card ${item.done ? 'done' : ''}`;
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div><strong>${item.dayName} - ${item.date}</strong> <span class="badge">${item.hours} ساعات</span></div>
+          <button type="button" class="${item.done ? 'btn-outline' : 'btn-gold'}" style="padding:6px 14px; font-size:13px;">
+            ${item.done ? 'تم ✓' : 'إنهاء اليوم + تسميع'}
+          </button>
+        </div>
+        <div style="margin-top:8px; font-size:14px; color:var(--muted); line-height:1.7;">
+          • <strong>قواعد (${h1} س):</strong> ${item.grammar}<br/>
+          • <strong>مفردات (${h2} س):</strong> ${item.vocab}<br/>
+          • <strong>تطبيق وتسميع (${h3} س):</strong> نطق الجمل + اختبار اليوم
         </div>
       `;
+      card.querySelector('button').addEventListener('click', () => {
+        state.schedule[idx].done = !state.schedule[idx].done;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        renderApp();
+      });
+      list.appendChild(card);
     });
 
-    const wordsEl = document.getElementById('words-list');
-    wordsEl.innerHTML = wordsBank.map(x => `
+    document.getElementById('words-list').innerHTML = wordsBank.map(x => `
       <div class="day-card">
         <strong class="gold-text" style="font-size:1.1rem;">${x.w}</strong>
         <span style="color:var(--muted)"> (الجمع: ${x.pl}) — ${x.tr}</span>
@@ -457,30 +430,17 @@
     renderExams();
   }
 
-  function toggleDay(idx) {
-    state.schedule[idx].done = !state.schedule[idx].done;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    renderApp();
-  }
-
-  function openTab(tabId, btn) {
-    document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
-    document.getElementById(tabId).style.display = 'block';
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  }
-
-  function startPronunciation() {
+  document.getElementById('pron-btn').addEventListener('click', () => {
     const out = document.getElementById('pron-result');
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      out.innerText = 'المتصفح لا يدعم التعرف على الصوت، جرّب Chrome.';
+      out.textContent = 'المتصفح لا يدعم التعرف على الصوت، جرّب Chrome.';
       return;
     }
     const rec = new SpeechRecognition();
     rec.lang = 'de-DE';
     const startTime = Date.now();
-    out.innerText = '🎙️ جارٍ الاستماع الآن... تحدّث بالألمانية';
+    out.textContent = '🎙️ جارٍ الاستماع الآن... تحدّث بالألمانية';
     rec.onresult = (e) => {
       const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
       const spoken = e.results[0][0].transcript.toLowerCase();
@@ -488,32 +448,41 @@
       const tWords = target.split(' ');
       const match = tWords.filter(w => spoken.includes(w)).length;
       const score = Math.round((match / tWords.length) * 100);
-      out.innerHTML = `النتيجة: <span style="color:${score >= 80 ? 'var(--ok)' : 'var(--gold)'}">${score}% مطابقة</span> | الزمن: ${elapsed} ثانية<br/>ما نطقته: "${spoken}"`;
+      out.innerHTML = `النتيجة: <span style="color:${score >= 80 ? 'var(--ok)' : 'var(--gold-light)'}">${score}% مطابقة</span> | الزمن: ${elapsed} ثانية<br/>ما نطقته: "${spoken}"`;
     };
-    rec.onerror = () => { out.innerText = 'لم أتمكن من سماع الصوت بوضوح، أعد المحاولة.'; };
+    rec.onerror = () => { out.textContent = 'لم أتمكن من سماع الصوت بوضوح، أعد المحاولة.'; };
     rec.start();
-  }
+  });
 
-  function nextPhrase() {
+  document.getElementById('next-phrase-btn').addEventListener('click', () => {
     phraseIdx = (phraseIdx + 1) % phrases.length;
-    document.getElementById('target-phrase').innerText = phrases[phraseIdx].de;
-    document.getElementById('pron-result').innerText = '';
-  }
+    document.getElementById('target-phrase').textContent = phrases[phraseIdx].de;
+    document.getElementById('target-ar').textContent = 'الترجمة: ' + phrases[phraseIdx].ar;
+    document.getElementById('pron-result').textContent = '';
+  });
 
   function renderExams() {
+    if (!state) return;
     const passedCount = state.examsPassed.filter(Boolean).length;
-    document.getElementById('exam-status').innerHTML =
-      passedCount === 3
-        ? `<span class="badge ok">تم فتح المستوى التالي! ممتاز</span>`
-        : `<span class="badge lock">المستوى التالي مقفول (${passedCount}/3 امتحانات ناجحة)</span>`;
+    document.getElementById('exam-status').innerHTML = passedCount === 3
+      ? '<span class="badge ok">تم فتح المستوى التالي! ممتاز</span>'
+      : `<span class="badge lock">المستوى التالي مقفول (${passedCount}/3 امتحانات ناجحة)</span>`;
 
     const btns = document.getElementById('exam-buttons');
-    btns.innerHTML = [0, 1, 2].map(i => `
-      <button class="${state.examsPassed[i] ? 'btn-outline' : 'btn-gold'}" onclick="startExam(${i})">
-        الامتحان ${i + 1} ${state.examsPassed[i] ? '(ناجح ✓)' : '(ابدأ)'}
-      </button>
-    `).join('');
+    btns.innerHTML = '';
+    [0, 1, 2].forEach(i => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = state.examsPassed[i] ? 'btn-outline' : 'btn-gold';
+      b.textContent = `الامتحان ${i + 1} ${state.examsPassed[i] ? '(ناجح ✓)' : '(ابدأ)'}`;
+      b.addEventListener('click', () => startExam(i));
+      btns.appendChild(b);
+    });
   }
 
   function startExam(idx) {
-    const qs = examQ
+    const qs = examQuestions[idx];
+    const box = document.getElementById('exam-box');
+    box.innerHTML = qs.map((q, qi) => `
+      <div class="day-card">
+        
