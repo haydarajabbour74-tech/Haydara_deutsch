@@ -208,7 +208,7 @@
   <section id="splash-screen" class="screen active">
     <h1 class="gold-text" style="font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 12px;">أهلاً بك في عالم الإتقان اللغوي</h1>
     <p style="font-size: 1.08rem; color: var(--muted); max-width: 650px; line-height: 1.85;">
-      خطة يومية ذكية لتعلّم اللغة الألمانية، قواعد منظمة، مفردات مع نطق واستماع وبحث، مدقق نطق فوري، و3 امتحانات مقفولة للترقية.
+      خطة يومية ذكية لتعلّم اللغة الألمانية حتى مستوى C1، قواعد منظمة، مفردات مع نطق واستماع وبحث، مدقق نطق فوري، و3 امتحانات مقفولة للترقية.
     </p>
     <div style="margin-top: 24px;">
       <button type="button" id="start-btn" class="btn-gold">ابدأ رحلتك الآن</button>
@@ -229,6 +229,8 @@
         <option value="A2.2">A2.2 — أساسي ثاني</option>
         <option value="B1.1">B1.1 — متوسط أول</option>
         <option value="B1.2">B1.2 — متوسط متقدم</option>
+        <option value="C1.1">C1.1 — متقدم أول</option>
+        <option value="C1.2">C1.2 — متقدم ثاني</option>
       </select>
 
       <label>2. ما المستوى المطلوب الوصول إليه؟</label>
@@ -237,6 +239,8 @@
         <option value="A2.2">إتقان A2.2</option>
         <option value="B1.1">إتقان B1.1</option>
         <option value="B1.2">إتقان B1.2</option>
+        <option value="C1.1">إتقان C1.1</option>
+        <option value="C1.2">إتقان C1.2 (شامل)</option>
       </select>
 
       <div class="grid-2">
@@ -326,9 +330,16 @@
     <span class="gold-text" style="font-weight:800;">Haydara Jabbour</span> — معهد اللغة الألمانية الذكي • جميع الحقوق محفوظة
   </footer>
 </div>
-  <script>
-  const STORAGE_KEY = 'haydara_deutsch_v5';
+<script>
+  const STORAGE_KEY = 'haydara_deutsch_c1_v1';
   const dayNames = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+  const levelRank = {
+    'A1.1': 1, 'A1.2': 2,
+    'A2.1': 3, 'A2.2': 4,
+    'B1.1': 5, 'B1.2': 6,
+    'C1.1': 7, 'C1.2': 8
+  };
 
   const dailyModules = [
     {
@@ -354,15 +365,15 @@
       sentence: 'Ich habe ein Buch und bin bereit für die Prüfung.'
     },
     {
-      grammarTitle: 'أدوات التعريف der / die / das',
-      grammarDesc: 'der للمذكر، die للمؤنث والجمع، das للمحايد. احفظ الاسم مع أداته دائماً.',
+      grammarTitle: 'الربط الأكاديمي والنصوص المتقدمة (C1)',
+      grammarDesc: 'استخدام Funktionsverbgefüge وأدوات الربط (insofern, dementsprechend, ungeachtet) بدقة.',
       words: [
-        { de: 'der Tisch', ar: 'الطاولة', ex: 'Der Tisch steht im Zimmer.' },
-        { de: 'die Schule', ar: 'المدرسة', ex: 'Ich gehe in die Schule.' },
-        { de: 'das Haus', ar: 'المنزل', ex: 'Das Haus ist groß.' },
-        { de: 'die Arbeit', ar: 'العمل', ex: 'Die Arbeit beginnt um acht Uhr.' }
+        { de: 'die Voraussetzung', ar: 'الشرط المسبق', ex: 'Sprachkompetenz ist eine wichtige Voraussetzung.' },
+        { de: 'erörtern', ar: 'يناقش بعمق', ex: 'Wir erörtern das Thema sachlich.' },
+        { de: 'nachhaltig', ar: 'مستدام', ex: 'Eine nachhaltige Methode spart Zeit.' },
+        { de: 'die Schlussfolgerung', ar: 'الاستنتاج', ex: 'Die Schlussfolgerung ist eindeutig.' }
       ],
-      sentence: 'Das Haus ist schön und die Arbeit ist wichtig.'
+      sentence: 'Ungeachtet der Komplexität lässt sich das Thema strukturiert erörtern.'
     },
     {
       grammarTitle: 'الأسئلة بـ W-Fragen والتسميع الأسبوعي',
@@ -371,7 +382,7 @@
         { de: 'woher', ar: 'من أين', ex: 'Woher kommen Sie?' },
         { de: 'wann', ar: 'متى', ex: 'Wann beginnt die Prüfung?' },
         { de: 'warum', ar: 'لماذا', ex: 'Warum lernst du Deutsch?' },
-        { de: 'das Ziel', ar: 'الهدف', ex: 'Mein Ziel ist das Niveau B1.' }
+        { de: 'das Ziel', ar: 'الهدف', ex: 'Mein Ziel ist das Niveau C1.' }
       ],
       sentence: 'Wann lernst du Deutsch und was ist dein Ziel?'
     }
@@ -380,7 +391,7 @@
   const phrases = [
     { de: 'Guten Tag, ich lerne Deutsch jeden Tag.', ar: 'طاب يومك، أنا أتعلم الألمانية كل يوم.' },
     { de: 'Woher kommen Sie und was machen Sie beruflich?', ar: 'من أين أنت وماذا تعمل؟' },
-    { de: 'Ich möchte meine Aussprache deutlich verbessern.', ar: 'أريد تحسين نطقي بشكل واضح.' }
+    { de: 'Ungeachtet der Komplexität lässt sich das Thema strukturiert erörtern.', ar: 'بغض النظر عن التعقيد، يمكن مناقشة الموضوع ببنية واضحة.' }
   ];
   let phraseIdx = 0;
 
@@ -398,7 +409,7 @@
       { q: 'أداة السؤال عن المكان:', a: ['Wer', 'Wo', 'Wann'], c: 1 }
     ],
     [
-      { q: 'نفي الاسم في الألمانية غالباً:', a: ['nicht', 'kein / keine', 'nein'], c: 1 },
+      { q: 'معنى كلمة die Voraussetzung في C1:', a: ['الشرط المسبق', 'الرحلة', 'الميزانية'], c: 0 },
       { q: 'مقابل "أنا أريد":', a: ['Ich möchte / will', 'Ich bin', 'Ich habe'], c: 0 },
       { q: 'جمع كلمة das Ziel:', a: ['die Zielen', 'die Ziele', 'der Ziel'], c: 1 }
     ]
@@ -413,10 +424,17 @@
     const months = Math.max(1, parseInt(document.getElementById('in-months').value, 10) || 2);
     const days = Math.max(2, Math.min(7, parseInt(document.getElementById('in-days').value, 10) || 5));
     const hours = Math.max(1, Math.min(8, parseInt(document.getElementById('in-hours').value, 10) || 3));
+
     const totalHours = months * 4 * days * hours;
-    const suggestedDaily = totalHours < 140 ? Math.max(hours, 4) : hours;
+    const gap = Math.max(1, (levelRank[goal] || 6) - (levelRank[level] || 1));
+    const recommendedHours = gap * 95;
+    const suggestedDaily = totalHours < recommendedHours
+      ? Math.min(8, Math.max(hours, Math.ceil(recommendedHours / Math.max(1, months * 4 * days))))
+      : hours;
+
+    const c1Note = goal.startsWith('C1') ? ' — مسار C1 يتطلب تركيزاً أعلى على النصوص الأكاديمية والربط المتقدم.' : '';
     document.getElementById('ai-recommendation').textContent =
-      `تقدير الخطة من ${level} إلى ${goal} خلال ${months} شهر: إجمالي ${totalHours} ساعة تقريباً — يُنصح بـ ${suggestedDaily} ساعات/يوم.`;
+      `تقدير الخطة من ${level} إلى ${goal} خلال ${months} شهر: إجمالي ${totalHours} ساعة (المقترح ~${recommendedHours} ساعة) — يُنصح بـ ${suggestedDaily} ساعات/يوم${c1Note}.`;
   }
 
   ['in-level', 'in-goal', 'in-months', 'in-days', 'in-hours'].forEach(id => {
