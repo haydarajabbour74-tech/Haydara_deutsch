@@ -9,7 +9,7 @@
       --gold: #f5c542;
       --gold-light: #ffe082;
       --gold-dark: #b8860b;
-      --card: rgba(15, 23, 42, 0.9);
+      --card: rgba(15, 23, 42, 0.92);
       --border: rgba(245, 197, 66, 0.45);
       --text: #f8fafc;
       --muted: #cbd5e1;
@@ -40,36 +40,22 @@
       50% { box-shadow: 0 0 34px rgba(245, 197, 66, 0.72); }
     }
 
-    @keyframes goldShimmer {
-      0% { filter: brightness(1); }
-      50% { filter: brightness(1.35); }
-      100% { filter: brightness(1); }
-    }
-
-    .gold-text {
-      color: var(--gold-light);
-      text-shadow: 0 0 16px rgba(245, 197, 66, 0.55);
-      animation: goldShimmer 3.2s ease-in-out infinite;
-    }
-
-    .container { max-width: 980px; margin: 0 auto; padding: 18px; }
-
-    .screen { display: none; animation: fadeIn 0.3s ease; }
+    .gold-text { color: var(--gold-light); text-shadow: 0 0 16px rgba(245, 197, 66, 0.55); }
+    .container { max-width: 1020px; margin: 0 auto; padding: 18px; }
+    .screen { display: none; animation: fadeIn 0.25s ease; }
     .screen.active { display: block; }
+
     #splash-screen.active {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 88vh;
+      min-height: 86vh;
       text-align: center;
       padding: 20px;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
       background: var(--card);
@@ -115,7 +101,7 @@
     }
 
     .founder-badge {
-      margin-top: 24px;
+      margin-top: 22px;
       padding: 10px 26px;
       border-radius: 999px;
       border: 1px solid var(--gold);
@@ -123,11 +109,13 @@
       color: var(--gold-light);
       font-size: 1.12rem;
       font-weight: 800;
-      animation: pulseGlow 2.6s infinite, goldShimmer 3.2s ease-in-out infinite;
     }
 
+    .kw-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+    .kw { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); font-size: 13px; color: var(--gold-light); }
+
     label { display: block; margin: 12px 0 6px; color: var(--gold-light); font-weight: 700; }
-    select, input {
+    select, input, textarea {
       width: 100%;
       padding: 11px;
       border-radius: 12px;
@@ -161,55 +149,64 @@
       background: rgba(255, 255, 255, 0.04);
       border-radius: 12px;
     }
-    .day-card.done { border-right-color: var(--ok); opacity: 0.92; }
+    .day-card.done { border-right-color: var(--ok); }
 
-    .word-row {
+    .interlinear-box {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      padding: 10px;
-      margin-bottom: 8px;
-      border-radius: 10px;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(245, 197, 66, 0.22);
+      border: 1px solid var(--border);
     }
 
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
+    .gloss-words { display: flex; flex-wrap: wrap; gap: 10px; direction: ltr; }
+    ruby { font-size: 1.18rem; font-weight: 700; padding: 4px 6px; border-radius: 8px; background: rgba(255,255,255,0.04); }
+    ruby.bad-word { background: rgba(239, 68, 68, 0.25); border: 1px solid var(--bad); }
+    ruby.ok-word { background: rgba(34, 197, 94, 0.18); border: 1px solid var(--ok); }
+    rt { font-size: 0.78rem; color: var(--gold-light); font-weight: 600; }
+
+    .sentence-ar {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(245, 197, 66, 0.12);
+      border: 1px solid var(--border);
       font-weight: 700;
-      background: rgba(245, 197, 66, 0.2);
       color: var(--gold-light);
     }
-    .badge.ok { background: rgba(34, 197, 94, 0.22); color: #86efac; }
-    .badge.lock { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
 
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(245,197,66,0.2); color: var(--gold-light); }
+    .badge.ok { background: rgba(34,197,94,0.22); color: #86efac; }
+    .badge.lock { background: rgba(239,68,68,0.22); color: #fca5a5; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .progress-wrap { background: rgba(255, 255, 255, 0.1); border-radius: 999px; height: 12px; overflow: hidden; margin: 10px 0; }
+    .progress-wrap { background: rgba(255,255,255,0.1); border-radius: 999px; height: 12px; overflow: hidden; margin: 10px 0; }
     .progress-bar { height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); width: 0%; transition: width 0.35s; }
+    .chat-log { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .msg { padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.6; }
+    .msg.user { background: rgba(245,197,66,0.18); border: 1px solid var(--border); align-self: flex-start; }
+    .msg.ai { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); }
 
-    footer {
-      text-align: center;
-      padding: 20px 10px 28px;
-      color: var(--muted);
-      font-size: 13px;
-      border-top: 1px solid rgba(245, 197, 66, 0.2);
-      margin-top: 24px;
-    }
+    footer { text-align: center; padding: 20px 10px 28px; color: var(--muted); font-size: 13px; border-top: 1px solid rgba(245,197,66,0.2); margin-top: 24px; }
   </style>
 </head>
 <body>
 
 <div class="container">
   <section id="splash-screen" class="screen active">
-    <h1 class="gold-text" style="font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 12px;">أهلاً بك في عالم الإتقان اللغوي</h1>
-    <p style="font-size: 1.08rem; color: var(--muted); max-width: 650px; line-height: 1.85;">
-      خطة يومية ذكية لتعلّم اللغة الألمانية من A1 حتى C1 مروراً بـ B2، قواعد منظمة، مفردات مع نطق واستماع وبحث، مدقق نطق فوري، و3 امتحانات مقفولة للترقية.
+    <h1 class="gold-text" style="font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 10px;">أهلاً بك في عالم الإتقان اللغوي</h1>
+    <p style="font-size: 1.05rem; color: var(--muted); max-width: 640px; line-height: 1.8; margin: 0;">
+      منصة تفاعلية لتعلّم الألمانية من التأسيس حتى C1 مع ترجمة فوق كل كلمة، تدريب نطق صوتي، ومساعد ذكي فوري.
     </p>
+    <div class="kw-row">
+      <span class="kw">A1 – C1</span>
+      <span class="kw">خطة حسب مدتك</span>
+      <span class="kw">ترجمة كلمة بكلمة</span>
+      <span class="kw">مدقق نطق محادثة</span>
+      <span class="kw">مساعد ذكي</span>
+    </div>
     <div style="margin-top: 24px;">
       <button type="button" id="start-btn" class="btn-gold">ابدأ رحلتك الآن</button>
     </div>
@@ -218,52 +215,49 @@
 
   <section id="setup-screen" class="screen">
     <div class="card">
-      <h2 class="gold-text" style="margin-top:0">إعداد خطتك الذكية</h2>
-      <p style="color:var(--muted)">حدد مستواك وهدفك ووقتك ليتم توليد جدولك اليومي والأسبوعي تلقائياً:</p>
+      <h2 class="gold-text" style="margin-top:0">تحديد هدفك ووقتك</h2>
+      <p style="color:var(--muted)">أنت من يحدد المسار والمدة — بدون فرض ساعات يومية عليك:</p>
 
-      <label>1. ما مستواك الحالي؟</label>
+      <label>1. مستواك الحالي</label>
       <select id="in-level">
-        <option value="A1.1">A1.1 — مبتدئ من الصفر</option>
-        <option value="A1.2">A1.2 — مبتدئ متقدم</option>
-        <option value="A2.1">A2.1 — أساسي أول</option>
-        <option value="A2.2">A2.2 — أساسي ثاني</option>
-        <option value="B1.1">B1.1 — متوسط أول</option>
-        <option value="B1.2">B1.2 — متوسط متقدم</option>
-        <option value="B2.1">B2.1 — فوق المتوسط أول</option>
-        <option value="B2.2">B2.2 — فوق المتوسط ثاني</option>
-        <option value="C1.1">C1.1 — متقدم أول</option>
-        <option value="C1.2">C1.2 — متقدم ثاني</option>
+        <option value="A1.1">A1.1</option>
+        <option value="A1.2">A1.2</option>
+        <option value="A2.1">A2.1</option>
+        <option value="A2.2">A2.2</option>
+        <option value="B1.1">B1.1</option>
+        <option value="B1.2">B1.2</option>
+        <option value="B2.1">B2.1</option>
+        <option value="B2.2">B2.2</option>
+        <option value="C1.1">C1.1</option>
+        <option value="C1.2">C1.2</option>
       </select>
 
-      <label>2. ما المستوى المطلوب الوصول إليه؟</label>
+      <label>2. المستوى الذي تريد الوصول إليه</label>
       <select id="in-goal">
-        <option value="A1.2">إتقان A1.2</option>
-        <option value="A2.2">إتقان A2.2</option>
-        <option value="B1.2">إتقان B1.2</option>
-        <option value="B2.1">إتقان B2.1</option>
-        <option value="B2.2">إتقان B2.2</option>
-        <option value="C1.1">إتقان C1.1</option>
-        <option value="C1.2">إتقان C1.2 (شامل)</option>
+        <option value="A1.2">A1.2</option>
+        <option value="A2.2">A2.2</option>
+        <option value="B1.2">B1.2</option>
+        <option value="B2.1">B2.1</option>
+        <option value="B2.2">B2.2</option>
+        <option value="C1.1">C1.1</option>
+        <option value="C1.2">C1.2</option>
       </select>
 
       <div class="grid-2">
         <div>
-          <label>3. كم شهراً؟</label>
-          <input type="number" id="in-months" min="1" max="24" value="6" />
+          <label>3. عدد الأشهر</label>
+          <input type="number" id="in-months" min="1" max="36" value="6" />
         </div>
         <div>
-          <label>4. كم يوماً بالأسبوع؟</label>
-          <input type="number" id="in-days" min="2" max="7" value="5" />
+          <label>4. عدد أيام الدراسة بالأسبوع</label>
+          <input type="number" id="in-days" min="1" max="7" value="5" />
         </div>
       </div>
 
-      <label>5. كم ساعة باليوم؟</label>
-      <input type="number" id="in-hours" min="1" max="8" value="4" />
-
-      <div id="ai-recommendation" class="day-card" style="margin-top:14px; color:var(--gold-light); font-size:14px;"></div>
+      <div id="plan-preview" class="day-card" style="margin-top:14px; color:var(--gold-light); font-size:14px;"></div>
 
       <div style="margin-top:18px;">
-        <button type="button" id="save-plan-btn" class="btn-gold">توليد الخطة والبدء</button>
+        <button type="button" id="save-plan-btn" class="btn-gold">اعتماد الخطة والدخول</button>
       </div>
     </div>
   </section>
@@ -278,187 +272,122 @@
     </div>
 
     <div class="nav-grid">
-      <button type="button" class="nav-btn active" data-tab="tab-plan">📅 برنامج خطتك</button>
+      <button type="button" class="nav-btn active" data-tab="tab-plan">📅 الخطة</button>
       <button type="button" class="nav-btn" data-tab="tab-pron">🎤 مدقق النطق</button>
       <button type="button" class="nav-btn" data-tab="tab-words">🧩 مهندس الكلمات</button>
+      <button type="button" class="nav-btn" data-tab="tab-ai">🤖 المساعد الذكي</button>
       <button type="button" class="nav-btn" data-tab="tab-exams">🔒 الامتحانات</button>
     </div>
 
     <div id="tab-plan" class="tab-content card">
-      <h3 class="gold-text" style="margin-top:0">خطتك اليومية والأسبوعية</h3>
+      <h3 class="gold-text" style="margin-top:0">جدولك الدراسي</h3>
       <div id="overall-progress-text" style="font-size:14px; color:var(--muted);"></div>
       <div class="progress-wrap"><div id="overall-progress-bar" class="progress-bar"></div></div>
-      <div id="plan-list" style="margin-top:14px;"></div>
-    </div>
-
-    <div id="tab-day-view" class="tab-content card" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-        <h3 id="day-view-title" class="gold-text" style="margin:0"></h3>
-        <button type="button" id="back-to-plan-btn" class="btn-outline">↩ رجوع للخطة</button>
-      </div>
-      <div id="day-view-content"></div>
+      <div id="plan-list"></div>
     </div>
 
     <div id="tab-pron" class="tab-content card" style="display:none;">
-      <h3 class="gold-text" style="margin-top:0">مدقق النطق</h3>
-      <p style="color:var(--muted)">انطق الجملة الألمانية لقياس المطابقة والزمن فوراً دون إعادة تشغيل صوتك:</p>
-      <div class="day-card">
-        <div style="font-size:1.2rem; font-weight:700;" id="target-phrase">Guten Tag, ich lerne Deutsch jeden Tag.</div>
-        <div style="color:var(--muted); margin-top:6px;" id="target-ar">الترجمة: طاب يومك، أنا أتعلم الألمانية كل يوم.</div>
-      </div>
+      <h3 class="gold-text" style="margin-top:0">مدقق النطق التفاعلي (جمل غير متكررة + تصحيح صوتي)</h3>
+      <div id="pron-interlinear" class="interlinear-box"></div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-        <button type="button" id="pron-listen-btn" class="btn-outline">🔊 استماع</button>
-        <button type="button" id="pron-btn" class="btn-gold">بدء التقييم الصوتي</button>
-        <button type="button" id="next-phrase-btn" class="btn-outline">جملة أخرى</button>
+        <button type="button" id="pron-listen-btn" class="btn-outline">🔊 نطق الجملة</button>
+        <button type="button" id="pron-btn" class="btn-gold">🎙️ ابدأ التحدث</button>
+        <button type="button" id="pron-retry-errors-btn" class="btn-outline">🔁 أعد نطق الأخطاء معي</button>
+        <button type="button" id="next-phrase-btn" class="btn-outline">✨ جملة جديدة غير متكررة</button>
       </div>
-      <div id="pron-result" style="margin-top:14px; color:var(--gold-light); font-weight:700;"></div>
+      <div id="pron-feedback" class="day-card" style="margin-top:14px; color:var(--gold-light);"></div>
     </div>
 
     <div id="tab-words" class="tab-content card" style="display:none;">
-      <h3 class="gold-text" style="margin-top:0">مهندس الكلمات</h3>
-      <input type="text" id="word-search" placeholder="ابحث عن كلمة ألمانية أو معناها بالعربية..." style="margin-bottom:14px;" />
-      <div id="words-list"></div>
+      <h3 class="gold-text" style="margin-top:0">مهندس الكلمات والجمل (بحث حر + ترجمة فورية)</h3>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <input type="text" id="word-search" placeholder="اكتب أي كلمة أو جملة ألمانية (مثال: ich möchte einen Kaffee trinken)..." style="flex:1; min-width:240px;" />
+        <button type="button" id="lookup-btn" class="btn-gold">🔍 ترجمة ونطق</button>
+      </div>
+      <div id="lookup-result"></div>
+    </div>
+
+    <div id="tab-ai" class="tab-content card" style="display:none;">
+      <h3 class="gold-text" style="margin-top:0">المساعد الذكي الفوري</h3>
+      <div id="ai-chat-log" class="chat-log"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input type="text" id="ai-input" placeholder="اطلب قاعدة، مثال، تصريف فعل، أو ترجمة..." style="flex:1; min-width:220px;" />
+        <button type="button" id="ai-send-btn" class="btn-gold">إرسال</button>
+      </div>
+      <div style="margin-top:10px; font-size:12px; color:var(--muted);">
+        لربط مفتاح AI خارجي مخصص من جهازك فقط (اختياري):
+        <input type="password" id="ai-endpoint-key" placeholder="OpenAI-compatible API Key (اختياري - يُحفظ محلياً فقط)" style="margin-top:6px;" />
+      </div>
     </div>
 
     <div id="tab-exams" class="tab-content card" style="display:none;">
       <h3 class="gold-text" style="margin-top:0">الامتحانات والترقية (3 امتحانات)</h3>
-      <p style="color:var(--muted)">المستوى التالي مقفول حتى تنجح في 3 امتحانات بمعدل 80% على الأقل.</p>
-      <div id="exam-status" style="margin-bottom:14px;"></div>
+      <div id="exam-status" style="margin-bottom:12px;"></div>
       <div class="grid-2" id="exam-buttons"></div>
-      <div id="exam-box" style="margin-top:18px;"></div>
+      <div id="exam-box" style="margin-top:14px;"></div>
     </div>
   </section>
 
   <footer>
-    <span class="gold-text" style="font-weight:800;">Haydara Jabbour</span> — معهد اللغة الألمانية الذكي • جميع الحقوق محفوظة
-  </footer>
+    <span class="gold-text" style="font-weight:800;">Haydara Jabbour</span> — معهد اللغة الألمانية الذكي
+  </footer<
 </div>
 <script>
-  const STORAGE_KEY = 'haydara_deutsch_b2_c1_v1';
+  const STORAGE_KEY = 'haydara_deutsch_ai_v1';
+  const SEEN_KEY = 'haydara_seen_sentences_v1';
   const dayNames = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
-  const levelRank = {
-    'A1.1': 1, 'A1.2': 2,
-    'A2.1': 3, 'A2.2': 4,
-    'B1.1': 5, 'B1.2': 6,
-    'B2.1': 7, 'B2.2': 8,
-    'C1.1': 9, 'C1.2': 10
+  const baseLexicon = {
+    ich: 'أنا', du: 'أنت', er: 'هو', sie: 'هي', wir: 'نحن', ihr: 'أنتم',
+    habe: 'أملك', bin: 'أكون', lerne: 'أتعلّم', möchte: 'أريد', kann: 'أستطيع',
+    muss: 'يجب عليّ', lese: 'أقرأ', schreibe: 'أكتب', spreche: 'أتحدّث', gehe: 'أذهب',
+    deutsch: 'الألمانية', heute: 'اليوم', morgen: 'غداً', gerne: 'بكل سرور',
+    ein: 'واحد', eine: 'واحدة', einen: 'واحداً', das: 'الـ', der: 'الـ', die: 'الـ',
+    buch: 'كتاب', kaffee: 'قهوة', wasser: 'ماء', arbeit: 'عمل', zeit: 'وقت',
+    projekt: 'مشروع', text: 'نص', ziel: 'هدف', sprache: 'لغة',
+    in: 'في', mit: 'مع', für: 'لأجل', auf: 'على', zu: 'إلى', und: 'و', aber: 'لكن',
+    weil: 'لأن', obwohl: 'رغم أن', täglich: 'يومياً', gut: 'جيد', wichtig: 'مهم',
+    schnell: 'سريع', klar: 'واضح', neu: 'جديد', groß: 'كبير'
   };
 
-  const dailyModules = [
-    {
-      grammarTitle: 'الضمائر الشخصية والتعريف بالنفس',
-      grammarDesc: 'ich, du, er, sie, wir, Sie — الفعل دائماً في الموقع الثاني بالجملة الخبرية.',
-      words: [
-        { de: 'Guten Tag', ar: 'طاب يومك', ex: 'Guten Tag, ich heiße Rami.' },
-        { de: 'lernen', ar: 'يتعلم', ex: 'Ich lerne Deutsch jeden Tag.' },
-        { de: 'kommen', ar: 'يأتي', ex: 'Ich komme aus Syrien.' },
-        { de: 'der Name', ar: 'الاسم', ex: 'Mein Name ist Haydara.' }
-      ],
-      sentence: 'Hallo, ich lerne Deutsch und verstehe die Grundlagen.'
-    },
-    {
-      grammarTitle: 'الجمل المركبة والربط في B2',
-      grammarDesc: 'أدوات الربط (obwohl, trotzdem, während, sodass) والمبني للمجهول مع الأفعال الناقصة.',
-      words: [
-        { de: 'die Voraussetzung', ar: 'الشرط المسبق', ex: 'Gute Kenntnisse sind eine Voraussetzung.' },
-        { de: 'beeinflussen', ar: 'يؤثر في', ex: 'Das beeinflusst die Entscheidung.' },
-        { de: 'nachhaltig', ar: 'مستدام', ex: 'Wir suchen eine nachhaltige Lösung.' },
-        { de: 'die Stellungnahme', ar: 'إبداء الرأي', ex: 'Die Stellungnahme war sachlich.' }
-      ],
-      sentence: 'Obwohl das Thema komplex ist, argumentieren wir klar.'
-    },
-    {
-      grammarTitle: 'الربط الأكاديمي والنصوص المتقدمة (C1)',
-      grammarDesc: 'استخدام Funktionsverbgefüge وأدوات الربط (insofern, dementsprechend, ungeachtet) بدقة.',
-      words: [
-        { de: 'erörtern', ar: 'يناقش بعمق', ex: 'Wir erörtern das Thema sachlich.' },
-        { de: 'die Schlussfolgerung', ar: 'الاستنتاج', ex: 'Die Schlussfolgerung ist eindeutig.' },
-        { de: 'maßgeblich', ar: 'حاسم / جوهري', ex: 'Das ist ein maßgeblicher Faktor.' },
-        { de: 'plausibel', ar: 'مقنع / منطقي', ex: 'Die Argumentation ist plausibel.' }
-      ],
-      sentence: 'Ungeachtet der Komplexität lässt sich das Thema strukturiert erörtern.'
-    },
-    {
-      grammarTitle: 'الأسئلة بـ W-Fragen والتسميع الأسبوعي',
-      grammarDesc: 'Wer, Was, Wo, Woher, Wann, Wie, Warum — مراجعة وتسميع نهاية الأسبوع.',
-      words: [
-        { de: 'woher', ar: 'من أين', ex: 'Woher kommen Sie?' },
-        { de: 'wann', ar: 'متى', ex: 'Wann beginnt die Prüfung?' },
-        { de: 'warum', ar: 'لماذا', ex: 'Warum lernst du Deutsch?' },
-        { de: 'das Ziel', ar: 'الهدف', ex: 'Mein Ziel ist das Niveau C1.' }
-      ],
-      sentence: 'Wann lernst du Deutsch und was ist dein Ziel?'
-    }
+  const subjects = [
+    { de: 'Ich', ar: 'أنا', v: 'lerne', vAr: 'أتعلّم' },
+    { de: 'Du', ar: 'أنت', v: 'lernst', vAr: 'تتعلّم' },
+    { de: 'Er', ar: 'هو', v: 'lernt', vAr: 'يتعلّم' },
+    { de: 'Wir', ar: 'نحن', v: 'lernen', vAr: 'نتعلّم' },
+    { de: 'Sie', ar: 'هم/حضرتك', v: 'lernen', vAr: 'يتعلّمون' }
+  ];
+  const objects = [
+    { de: 'Deutsch', ar: 'الألمانية' }, { de: 'neue Wörter', ar: 'كلمات جديدة' },
+    { de: 'Grammatik', ar: 'قواعد' }, { de: 'im Büro', ar: 'في المكتب' },
+    { de: 'zu Hause', ar: 'في المنزل' }, { de: 'ohne Pause', ar: 'بلا توقف' }
+  ];
+  const connectors = [
+    { de: 'weil', ar: 'لأن', tailDe: 'das Ziel klar ist', tailAr: 'الهدف واضح' },
+    { de: 'obwohl', ar: 'رغم أن', tailDe: 'es schwer klingt', tailAr: 'يبدو صعباً' },
+    { de: 'damit', ar: 'لكي', tailDe: 'ich fließend spreche', tailAr: 'أتحدّث بطلاقة' },
+    { de: 'und', ar: 'و', tailDe: 'ich übe täglich', tailAr: 'وأتدرّب يومياً' }
   ];
 
-  const phrases = [
-    { de: 'Guten Tag, ich lerne Deutsch jeden Tag.', ar: 'طاب يومك، أنا أتعلم الألمانية كل يوم.' },
-    { de: 'Obwohl das Thema komplex ist, argumentieren wir klar.', ar: 'رغم أن الموضوع معقد، نناقشه بوضوح.' },
-    { de: 'Ungeachtet der Komplexität lässt sich das Thema strukturiert erörtern.', ar: 'بغض النظر عن التعقيد، يمكن مناقشة الموضوع ببنية واضحة.' }
-  ];
-  let phraseIdx = 0;
-
-  const allWords = dailyModules.flatMap(m => m.words);
-
-  const examQuestions = [
-    [
-      { q: 'Ich ___ aus Syrien.', a: ['kommen', 'komme', 'kommst'], c: 1 },
-      { q: 'أداة تعريف كلمة Haus:', a: ['der', 'die', 'das'], c: 2 },
-      { q: 'جملة صحيحة نحوياً:', a: ['Ich gehe heute Schule.', 'Ich gehe heute in die Schule.', 'Heute ich gehe Schule.'], c: 1 }
-    ],
-    [
-      { q: 'معنى كلمة die Stellungnahme في B2:', a: ['إبداء الرأي', 'الرحلة', 'الميزانية'], c: 0 },
-      { q: 'أداة ربط تعني "رغم أن":', a: ['obwohl', 'deshalb', 'sonst'], c: 0 },
-      { q: 'تصريف haben مع du:', a: ['hast', 'hat', 'haben'], c: 0 }
-    ],
-    [
-      { q: 'معنى كلمة maßgeblich في C1:', a: ['حاسم / جوهري', 'مؤقت', 'عشوائي'], c: 0 },
-      { q: 'مقابل "أنا أريد":', a: ['Ich möchte / will', 'Ich bin', 'Ich habe'], c: 0 },
-      { q: 'جمع كلمة das Ziel:', a: ['die Zielen', 'die Ziele', 'der Ziel'], c: 1 }
-    ]
-  ];
+  let seenSentences = [];
+  try { seenSentences = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch (e) { seenSentences = []; }
 
   let state = null;
   try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) { state = null; }
 
-  function updateRecommendation() {
-    const level = document.getElementById('in-level').value;
-    const goal = document.getElementById('in-goal').value;
-    const months = Math.max(1, parseInt(document.getElementById('in-months').value, 10) || 6);
-    const days = Math.max(2, Math.min(7, parseInt(document.getElementById('in-days').value, 10) || 5));
-    const hours = Math.max(1, Math.min(8, parseInt(document.getElementById('in-hours').value, 10) || 4));
+  let currentPhrase = null;
+  let lastWrongWords = [];
 
-    const totalHours = months * 4 * days * hours;
-    const gap = Math.max(1, (levelRank[goal] || 8) - (levelRank[level] || 1));
-    const recommendedHours = gap * 95;
-    const suggestedDaily = totalHours < recommendedHours
-      ? Math.min(8, Math.max(hours, Math.ceil(recommendedHours / Math.max(1, months * 4 * days))))
-      : hours;
-
-    const note = goal.startsWith('C1')
-      ? ' — مسار B2 ثم C1 يتطلب تركيزاً أعلى على النصوص الأكاديمية والربط المتقدم.'
-      : goal.startsWith('B2')
-        ? ' — مسار B2 يركّز على الحجاج والربط بين الجمل.'
-        : '';
-
-    document.getElementById('ai-recommendation').textContent =
-      `تقدير الخطة من ${level} إلى ${goal} خلال ${months} شهر: إجمالي ${totalHours} ساعة (المقترح ~${recommendedHours} ساعة) — يُنصح بـ ${suggestedDaily} ساعات/يوم${note}.`;
-  }
-
-  ['in-level', 'in-goal', 'in-months', 'in-days', 'in-hours'].forEach(id => {
-    const el = document.getElementById(id);
-    el.addEventListener('input', updateRecommendation);
-    el.addEventListener('change', updateRecommendation);
-  });
-  updateRecommendation();
-
-  function speakGerman(text) {
-    if (!('speechSynthesis' in window)) return;
+  function speak(text, lang = 'de-DE', onEnd = null) {
+    if (!('speechSynthesis' in window)) {
+      if (onEnd) onEnd();
+      return;
+    }
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'de-DE';
-    u.rate = 0.9;
+    u.lang = lang;
+    u.rate = lang === 'de-DE' ? 0.92 : 1.0;
+    if (onEnd) u.onend = onEnd;
     window.speechSynthesis.speak(u);
   }
 
@@ -470,9 +399,75 @@
   function switchTab(tabId) {
     document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
     document.getElementById(tabId).style.display = 'block';
-    document.querySelectorAll('.nav-btn').forEach(b => {
-      b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
-    });
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
+  }
+
+  function updatePlanPreview() {
+    const level = document.getElementById('in-level').value;
+    const goal = document.getElementById('in-goal').value;
+    const months = Math.max(1, parseInt(document.getElementById('in-months').value, 10) || 6);
+    const days = Math.max(1, Math.min(7, parseInt(document.getElementById('in-days').value, 10) || 5));
+    document.getElementById('plan-preview').textContent =
+      `مسارك: ${level} ← ${goal} | المدة: ${months} شهر | الإيقاع: ${days} أيام بالأسبوع (~${months * 4 * days} جلسة).`;
+  }
+
+  ['in-level', 'in-goal', 'in-months', 'in-days'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updatePlanPreview);
+    document.getElementById(id).addEventListener('change', updatePlanPreview);
+  });
+  updatePlanPreview();
+
+  function generateUniqueSentence() {
+    for (let attempt = 0; attempt < 80; attempt++) {
+      const s = subjects[Math.floor(Math.random() * subjects.length)];
+      const o = objects[Math.floor(Math.random() * objects.length)];
+      const c = connectors[Math.floor(Math.random() * connectors.length)];
+      const de = `${s.de} ${s.v} ${o.de} ${c.de} ${c.tailDe}.`;
+      if (!seenSentences.includes(de)) {
+        seenSentences.push(de);
+        if (seenSentences.length > 400) seenSentences.shift();
+        try { localStorage.setItem(SEEN_KEY, JSON.stringify(seenSentences)); } catch (e) {}
+
+        const wordMap = {
+          [s.de.toLowerCase()]: s.ar,
+          [s.v.toLowerCase()]: s.vAr,
+          [c.de.toLowerCase()]: c.ar
+        };
+        o.de.split(' ').forEach(w => { wordMap[w.toLowerCase()] = baseLexicon[w.toLowerCase()] || 'مفردة'; });
+        c.tailDe.split(' ').forEach(w => { wordMap[w.toLowerCase()] = baseLexicon[w.toLowerCase()] || 'عبارة'; });
+
+        const arFull = `${s.ar} ${s.vAr} ${o.ar} ${c.ar} ${c.tailAr}.`;
+        return { de, arFull, wordMap };
+      }
+    }
+    return {
+      de: 'Ich lerne jeden Tag ein neues Wort.',
+      arFull: 'أنا أتعلّم كل يوم كلمة جديدة.',
+      wordMap: { ich: 'أنا', lerne: 'أتعلّم', jeden: 'كل', tag: 'يوم', ein: 'واحد', neues: 'جديد', wort: 'كلمة' }
+    };
+  }
+
+  function renderInterlinear(container, phrase, wrongList = []) {
+    const cleanWords = phrase.de.replace(/[.,!?]/g, '').split(/\s+/);
+    const wrongSet = new Set(wrongList.map(w => w.toLowerCase()));
+    const rubyHtml = cleanWords.map(w => {
+      const low = w.toLowerCase();
+      const gloss = phrase.wordMap?.[low] || baseLexicon[low] || 'ترجمة';
+      const cls = wrongSet.has(low) ? 'bad-word' : (wrongList.length ? 'ok-word' : '');
+      return `<ruby class="${cls}">${w}<rt>${gloss}</rt></ruby>`;
+    }).join('');
+
+    container.innerHTML = `
+      <div class="gloss-words">${rubyHtml}</div>
+      <div class="sentence-ar">${phrase.arFull}</div>
+    `;
+  }
+
+  function loadNextPhrase() {
+    currentPhrase = generateUniqueSentence();
+    lastWrongWords = [];
+    renderInterlinear(document.getElementById('pron-interlinear'), currentPhrase, []);
+    document.getElementById('pron-feedback').textContent = 'جاهز للتقييم الصوتي.';
   }
 
   document.getElementById('start-btn').addEventListener('click', () => {
@@ -489,30 +484,16 @@
     const level = document.getElementById('in-level').value;
     const goal = document.getElementById('in-goal').value;
     const months = Math.max(1, parseInt(document.getElementById('in-months').value, 10) || 6);
-    const daysPerWeek = Math.max(2, Math.min(7, parseInt(document.getElementById('in-days').value, 10) || 5));
-    const hoursPerDay = Math.max(1, Math.min(8, parseInt(document.getElementById('in-hours').value, 10) || 4));
-
+    const daysPerWeek = Math.max(1, Math.min(7, parseInt(document.getElementById('in-days').value, 10) || 5));
     const totalDays = Math.min(months * 4 * daysPerWeek, 28);
     const schedule = [];
     const today = new Date();
-    let offset = 0;
-
-    while (schedule.length < totalDays && offset < 120) {
+    for (let i = 0; i < totalDays; i++) {
       const d = new Date(today);
-      d.setDate(today.getDate() + offset);
-      offset++;
-      const isWeeklyReview = (schedule.length + 1) % daysPerWeek === 0;
-      schedule.push({
-        dayName: dayNames[d.getDay()],
-        date: d.toLocaleDateString('ar-SY'),
-        hours: hoursPerDay,
-        moduleIdx: isWeeklyReview ? 3 : schedule.length % 3,
-        isWeeklyReview,
-        done: false
-      });
+      d.setDate(today.getDate() + i);
+      schedule.push({ dayName: dayNames[d.getDay()], date: d.toLocaleDateString('ar-SY'), done: false });
     }
-
-    state = { level, goal, months, daysPerWeek, hoursPerDay, schedule, examsPassed: [false, false, false] };
+    state = { level, goal, months, daysPerWeek, schedule, examsPassed: [false, false, false] };
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     renderApp();
     showScreen('app-screen');
@@ -523,135 +504,182 @@
     btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
   });
 
-  document.getElementById('back-to-plan-btn').addEventListener('click', () => switchTab('tab-plan'));
-
-  function openDayView(idx) {
-    const item = state.schedule[idx];
-    const mod = dailyModules[item.moduleIdx];
-    const gHours = (item.hours * 0.35).toFixed(1);
-    const vHours = (item.hours * 0.35).toFixed(1);
-    const pHours = (item.hours * 0.30).toFixed(1);
-
-    document.getElementById('day-view-title').textContent =
-      `${item.dayName} - ${item.date} (${item.hours} ساعات${item.isWeeklyReview ? ' • تسميع أسبوعي' : ''})`;
-
-    const content = document.getElementById('day-view-content');
-    content.innerHTML =
-      `<div class="day-card"><strong class="gold-text">قواعد اليوم (${gHours} س): ${mod.grammarTitle}</strong><p style="margin:6px 0 0; color:var(--muted);">${mod.grammarDesc}</p></div>` +
-      `<div class="day-card"><strong class="gold-text">مفردات اليوم (${vHours} س)</strong><div style="margin-top:10px;" id="day-words-box"></div></div>` +
-      `<div class="day-card"><strong class="gold-text">الاستماع والتسميع (${pHours} س)</strong><div style="margin:8px 0; font-size:1.1rem; font-weight:700;">${mod.sentence}</div><button type="button" id="day-sentence-audio" class="btn-outline">🔊 استمع للجملة</button></div>` +
-      `<button type="button" id="day-complete-btn" class="btn-gold">${item.done ? 'تم إنجاز اليوم ✓' : 'تم — تسجيل التسميع'}</button>`;
-
-    const wb = document.getElementById('day-words-box');
-    mod.words.forEach(w => {
-      const row = document.createElement('div');
-      row.className = 'word-row';
-      row.innerHTML = `<div><strong>${w.de}</strong> <span style="color:var(--muted);">— ${w.ar}</span><div style="font-size:13px; color:var(--muted);">${w.ex}</div></div><button type="button" class="btn-outline">🔊 استماع</button>`;
-      row.querySelector('button').addEventListener('click', () => speakGerman(w.de));
-      wb.appendChild(row);
-    });
-
-    document.getElementById('day-sentence-audio').addEventListener('click', () => speakGerman(mod.sentence));
-    document.getElementById('day-complete-btn').addEventListener('click', () => {
-      state.schedule[idx].done = !state.schedule[idx].done;
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      renderApp();
-      openDayView(idx);
-    });
-
-    switchTab('tab-day-view');
-  }
-
-  function renderWordsList(filterText = '') {
-    const q = filterText.trim().toLowerCase();
-    const filtered = allWords.filter(w => !q || w.de.toLowerCase().includes(q) || w.ar.includes(q));
-    const box = document.getElementById('words-list');
-    box.innerHTML = '';
-    if (!filtered.length) {
-      box.innerHTML = '<div style="color:var(--muted);">لا توجد كلمات مطابقة.</div>';
-      return;
-    }
-    filtered.forEach(w => {
-      const row = document.createElement('div');
-      row.className = 'word-row';
-      row.innerHTML = `<div><strong class="gold-text">${w.de}</strong> <span style="color:var(--muted);">— ${w.ar}</span><div style="font-size:13px; color:var(--muted);">${w.ex}</div></div><button type="button" class="btn-outline">🔊 استماع</button>`;
-      row.querySelector('button').addEventListener('click', () => speakGerman(w.de));
-      box.appendChild(row);
-    });
-  }
-
-  document.getElementById('word-search').addEventListener('input', (e) => renderWordsList(e.target.value));
-
   function renderApp() {
     if (!state) return;
     document.getElementById('plan-summary').textContent =
-      `المستوى: ${state.level} → ${state.goal} | ${state.months} شهر | ${state.daysPerWeek} أيام/أسبوع | ${state.hoursPerDay} ساعات/يوم`;
-
-    const doneCount = state.schedule.filter(d => d.done).length;
-    const pct = state.schedule.length ? Math.round((doneCount / state.schedule.length) * 100) : 0;
-    document.getElementById('overall-progress-text').textContent = `الإنجاز: ${doneCount} من ${state.schedule.length} يوم (${pct}%)`;
+      `المستوى: ${state.level} → ${state.goal} | ${state.months} شهر | ${state.daysPerWeek} أيام/أسبوع`;
+    const done = state.schedule.filter(s => s.done).length;
+    const pct = state.schedule.length ? Math.round((done / state.schedule.length) * 100) : 0;
+    document.getElementById('overall-progress-text').textContent = `الإنجاز: ${done} من ${state.schedule.length} (${pct}%)`;
     document.getElementById('overall-progress-bar').style.width = pct + '%';
 
     const list = document.getElementById('plan-list');
     list.innerHTML = '';
     state.schedule.forEach((item, idx) => {
-      const mod = dailyModules[item.moduleIdx];
       const card = document.createElement('div');
       card.className = `day-card ${item.done ? 'done' : ''}`;
-      card.innerHTML =
-        `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">` +
-        `<div><strong>${item.dayName} - ${item.date}</strong> <span class="badge">${item.hours} ساعات</span> ` +
-        `${item.isWeeklyReview ? '<span class="badge">تسميع أسبوعي</span>' : ''} ${item.done ? '<span class="badge ok">تم ✓</span>' : ''}</div>` +
-        `<button type="button" class="btn-gold" style="padding:7px 14px; font-size:13px;">دخول اليوم</button></div>` +
-        `<div style="margin-top:6px; font-size:14px; color:var(--muted);">المحور: ${mod.grammarTitle}</div>`;
-      card.querySelector('button').addEventListener('click', () => openDayView(idx));
+      card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div><strong>${item.dayName} - ${item.date}</strong> ${item.done ? '<span class="badge ok">تم ✓</span>' : ''}</div>
+        <button type="button" class="btn-outline">${item.done ? 'إلغاء الإتمام' : 'تحديد كمنجز'}</button>
+      </div>`;
+      card.querySelector('button').addEventListener('click', () => {
+        state.schedule[idx].done = !state.schedule[idx].done;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        renderApp();
+      });
       list.appendChild(card);
     });
 
-    renderWordsList(document.getElementById('word-search').value);
+    if (!currentPhrase) loadNextPhrase();
     renderExams();
   }
 
-  document.getElementById('pron-listen-btn').addEventListener('click', () => speakGerman(phrases[phraseIdx].de));
+  document.getElementById('pron-listen-btn').addEventListener('click', () => {
+    if (currentPhrase) speak(currentPhrase.de, 'de-DE');
+  });
 
-  document.getElementById('pron-btn').addEventListener('click', () => {
-    const out = document.getElementById('pron-result');
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      out.textContent = 'المتصفح لا يدعم التعرف على الصوت، جرّب Chrome.';
+  document.getElementById('next-phrase-btn').addEventListener('click', loadNextPhrase);
+
+  function speakWrongWordsSequentially(words, index = 0) {
+    if (!words.length) {
+      speak('نطقك صحيح وممتاز جداً', 'ar-SA');
       return;
     }
-    const rec = new SpeechRecognition();
+    if (index >= words.length) {
+      speak('أعد نطق هذه الكلمات معي الآن', 'ar-SA');
+      return;
+    }
+    speak(words[index], 'de-DE', () => {
+      setTimeout(() => speakWrongWordsSequentially(words, index + 1), 350);
+    });
+  }
+
+  document.getElementById('pron-retry-errors-btn').addEventListener('click', () => {
+    speakWrongWordsSequentially(lastWrongWords, 0);
+  });
+
+  document.getElementById('pron-btn').addEventListener('click', () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const fb = document.getElementById('pron-feedback');
+    if (!SR) {
+      fb.textContent = 'المتصفح لا يدعم التعرف على الصوت.';
+      return;
+    }
+    const rec = new SR();
     rec.lang = 'de-DE';
-    const startTime = Date.now();
-    out.textContent = '🎙️ جارٍ الاستماع... تحدّث بالألمانية';
+    fb.textContent = '🎙️ جارٍ الاستماع...';
     rec.onresult = (e) => {
-      const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
       const spoken = e.results[0][0].transcript.toLowerCase();
-      const target = phrases[phraseIdx].de.toLowerCase().replace(/[.,?]/g, '');
-      const tWords = target.split(' ');
-      const match = tWords.filter(w => spoken.includes(w)).length;
-      const score = Math.round((match / tWords.length) * 100);
-      out.innerHTML = `المطابقة: <span style="color:${score >= 80 ? 'var(--ok)' : 'var(--gold-light)'}">${score}%</span> | الزمن: ${elapsed} ثانية<br/>النطق الملتقط: "${spoken}"`;
+      const targetWords = currentPhrase.de.toLowerCase().replace(/[.,!?]/g, '').split(/\s+/);
+      lastWrongWords = targetWords.filter(w => !spoken.includes(w));
+      renderInterlinear(document.getElementById('pron-interlinear'), currentPhrase, lastWrongWords);
+
+      if (lastWrongWords.length === 0) {
+        fb.textContent = 'نطقك صحيح بالكامل!';
+        speak('نطقك صحيح وممتاز', 'ar-SA');
+      } else {
+        const msg = `عم تخربط بالكلمات: ${lastWrongWords.join(' ، ')} — رح أسمّعك ياها هلق.`;
+        fb.textContent = msg;
+        speak(`عم تخربط بالكلمات التالية`, 'ar-SA', () => {
+          speakWrongWordsSequentially(lastWrongWords, 0);
+        });
+      }
     };
-    rec.onerror = () => { out.textContent = 'تعذر التقاط الصوت بوضوح، أعد المحاولة.'; };
+    rec.onerror = () => { fb.textContent = 'لم يتم التقاط الصوت بوضوح.'; };
     rec.start();
   });
 
-  document.getElementById('next-phrase-btn').addEventListener('click', () => {
-    phraseIdx = (phraseIdx + 1) % phrases.length;
-    document.getElementById('target-phrase').textContent = phrases[phraseIdx].de;
-    document.getElementById('target-ar').textContent = 'الترجمة: ' + phrases[phraseIdx].ar;
-    document.getElementById('pron-result').textContent = '';
+  async function translateFree(query) {
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(query)}&langpair=de|ar`;
+    const res = await fetch(url);
+    const data = await res.json();
+    return data?.responseData?.translatedText || 'تعذر جلب الترجمة';
+  }
+
+  document.getElementById('lookup-btn').addEventListener('click', async () => {
+    const q = document.getElementById('word-search').value.trim();
+    if (!q) return;
+    const box = document.getElementById('lookup-result');
+    box.innerHTML = '<div style="color:var(--muted);">جارٍ البحث والترجمة...</div>';
+
+    const words = q.replace(/[.,!?]/g, '').split(/\s+/);
+    const wordMap = {};
+    for (const w of words) {
+      const low = w.toLowerCase();
+      if (baseLexicon[low]) {
+        wordMap[low] = baseLexicon[low];
+      } else {
+        try { wordMap[low] = await translateFree(w); } catch (e) { wordMap[low] = '—'; }
+      }
+    }
+
+    let arFull = '';
+    try { arFull = await translateFree(q); } catch (e) { arFull = Object.values(wordMap).join(' '); }
+
+    const phraseObj = { de: q, arFull, wordMap };
+    renderInterlinear(box, phraseObj, []);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-outline';
+    btn.style.marginTop = '10px';
+    btn.textContent = '🔊 نطق الكلمة/الجملة';
+    btn.addEventListener('click', () => speak(q, 'de-DE'));
+    box.appendChild(btn);
+  });
+
+  function appendAiMsg(role, text) {
+    const log = document.getElementById('ai-chat-log');
+    const div = document.createElement('div');
+    div.className = `msg ${role}`;
+    div.textContent = text;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  document.getElementById('ai-send-btn').addEventListener('click', async () => {
+    const inp = document.getElementById('ai-input');
+    const prompt = inp.value.trim();
+    if (!prompt) return;
+    inp.value = '';
+    appendAiMsg('user', prompt);
+
+    const key = document.getElementById('ai-endpoint-key').value.trim();
+    if (key) {
+      try {
+        const res = await fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+          body: JSON.stringify({
+            model: 'gpt-4o-mini',
+            messages: [
+              { role: 'system', content: 'أنت معلم لغة ألمانية مختصر ودقيق بالعربية مع أمثلة ألمانية.' },
+              { role: 'user', content: prompt }
+            ]
+          })
+        });
+        const data = await res.json();
+        const reply = data?.choices?.[0]?.message?.content || 'لم يرد النموذج.';
+        appendAiMsg('ai', reply);
+        return;
+      } catch (e) {
+        appendAiMsg('ai', 'تعذر الاتصال المباشر بالمفتاح، تم التبديل للترجمة الفورية.');
+      }
+    }
+
+    try {
+      const tr = await translateFree(prompt);
+      appendAiMsg('ai', `الترجمة الفورية: ${tr}`);
+    } catch (e) {
+      appendAiMsg('ai', 'تحقق من الاتصال بالإنترنت أو أدخل مفتاح API في الحقل الاختياري.');
+    }
   });
 
   function renderExams() {
     if (!state) return;
-    const passedCount = state.examsPassed.filter(Boolean).length;
-    document.getElementById('exam-status').innerHTML = passedCount === 3
+    const passed = state.examsPassed.filter(Boolean).length;
+    document.getElementById('exam-status').innerHTML = passed === 3
       ? '<span class="badge ok">تم فتح المستوى التالي!</span>'
-      : `<span class="badge lock">المستوى التالي مقفول (${passedCount}/3 امتحانات ناجحة)</span>`;
-
+      : `<span class="badge lock">مقفول (${passed}/3 امتحانات ناجحة)</span>`;
     const btns = document.getElementById('exam-buttons');
     btns.innerHTML = '';
     [0, 1, 2].forEach(i => {
@@ -659,42 +687,44 @@
       b.type = 'button';
       b.className = state.examsPassed[i] ? 'btn-outline' : 'btn-gold';
       b.textContent = `الامتحان ${i + 1} ${state.examsPassed[i] ? '(ناجح ✓)' : '(ابدأ)'}`;
-      b.addEventListener('click', () => startExam(i));
+      b.addEventListener('click', () => runExam(i));
       btns.appendChild(b);
     });
   }
 
-  function startExam(idx) {
-    const qs = examQuestions[idx];
+  function runExam(idx) {
+    const qs = [
+      { q: 'Ich ___ Deutsch.', opts: ['lerne', 'lernst', 'lernen'], c: 0 },
+      { q: 'أداة "obwohl" تعني:', opts: ['رغم أن', 'لأن', 'أو'], c: 0 },
+      { q: 'مقابل "الهدف":', opts: ['das Ziel', 'der Tisch', 'die Zeit'], c: 0 }
+    ];
     const box = document.getElementById('exam-box');
     box.innerHTML = qs.map((q, qi) =>
-      `<div class="day-card"><div><strong>${qi + 1}. ${q.q}</strong></div><div style="margin-top:8px;">` +
-      q.a.map((opt, oi) =>
-        `<label style="display:inline-block; margin-left:14px; font-weight:normal; color:var(--text);"><input type="radio" name="q${qi}" value="${oi}" style="width:auto;" /> ${opt}</label>`
-      ).join('') +
-      `</div></div>`
-    ).join('') + '<button type="button" id="grade-exam-btn" class="btn-gold">تصحيح الامتحان</button>';
+      `<div class="day-card"><strong>${qi + 1}. ${q.q}</strong><br/>` +
+      q.opts.map((o, oi) => `<label style="display:inline-block;margin-left:12px;"><input type="radio" name="ex${qi}" value="${oi}" style="width:auto;" /> ${o}</label>`).join('') +
+      `</div>`
+    ).join('') + '<button type="button" id="grade-ex" class="btn-gold">تصحيح</button>';
 
-    document.getElementById('grade-exam-btn').addEventListener('click', () => {
-      let correct = 0;
+    document.getElementById('grade-ex').addEventListener('click', () => {
+      let ok = 0;
       qs.forEach((q, qi) => {
-        const sel = document.querySelector(`input[name="q${qi}"]:checked`);
-        if (sel && parseInt(sel.value, 10) === q.c) correct++;
+        const s = document.querySelector(`input[name="ex${qi}"]:checked`);
+        if (s && parseInt(s.value, 10) === q.c) ok++;
       });
-      const pct = Math.round((correct / qs.length) * 100);
+      const pct = Math.round((ok / qs.length) * 100);
       if (pct >= 80) {
         state.examsPassed[idx] = true;
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-        box.innerHTML = `<div class="day-card done">ممتاز! نتيجتك ${pct}% — تم اعتماد الامتحان ${idx + 1}.</div>`;
+        box.innerHTML = `<div class="day-card done">ناجح (${pct}%) — تم اعتماد الامتحان ${idx + 1}.</div>`;
       } else {
-        box.innerHTML = `<div class="day-card" style="border-right-color:var(--bad);">نتيجتك ${pct}% — مطلوب 80% على الأقل. راجع الخطة وأعد المحاولة.</div>`;
+        box.innerHTML = `<div class="day-card" style="border-right-color:var(--bad);">النتيجة ${pct}% — مطلوب 80% على الأقل.</div>`;
       }
       renderExams();
     });
   }
 
   document.getElementById('reset-btn').addEventListener('click', () => {
-    if (confirm('مسح كل البيانات والبدء من جديد؟')) {
+    if (confirm('مسح كل البيانات؟')) {
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       state = null;
       showScreen('setup-screen');
