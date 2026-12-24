@@ -1,536 +1,123 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1120" />
-  <title>Haydara Deutsch — المؤسس Haydara Jabbour</title>
+  <meta name="theme-color" content="#070d1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="تعلّم الألمانية" />
+  <title>تعلّم اللغة الألمانية — المؤسس: Haydara</title>
+  <link id="pwa-manifest" rel="manifest" />
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --card2: #1e293b;
+      --bg: #070d1a;
+      --card: #111c33;
+      --card2: #0a1224;
+      --accent: #38bdf8;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --bad: #f87171;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent2: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --border: #334155;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 12px; line-height: 1.55; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #132240, #0d172c);
+      border: 1px solid rgba(56,189,248,.25);
+      border-radius: 14px; padding: 14px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(11, 17, 32, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    h1 { margin: 0; font-size: 1.38rem; }
+    .founder { background: rgba(56,189,248,.16); color: var(--accent); padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: .85rem; }
+    .sub { color: var(--muted); font-size: .88rem; margin: 4px 0 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .stat { background: var(--card); border: 1px solid rgba(255,255,255,.07); border-radius: 12px; padding: 10px; text-align: center; }
+    .stat b { display: block; color: var(--accent); font-size: 1.08rem; }
+    .stat span { color: var(--muted); font-size: .78rem; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab {
+      flex: 1; min-width: 120px; padding: 10px 8px; border-radius: 10px;
+      border: 1px solid #26385c; background: var(--card); color: var(--text);
+      font-weight: 700; cursor: pointer; font-size: .85rem;
     }
-    .brand h1 { margin: 0; font-size: 1.15rem; color: var(--accent); }
-    .brand small { color: var(--muted); font-size: 0.82rem; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 16px; }
-    .grid { display: grid; gap: 12px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    button, select, input {
-      background: var(--card2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.94rem;
-    }
-    button { cursor: pointer; font-weight: 600; }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    button.primary { background: var(--accent); color: #06121e; border: none; }
-    button.success { background: var(--accent2); color: #052e16; border: none; }
-    button.warn { background: var(--warn); color: #1f1300; border: none; }
-    button.danger { background: var(--danger); color: #fff; border: none; }
-    button.active { outline: 2px solid var(--accent); background: #0c4a6e; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-    .pill {
-      display: inline-block; padding: 3px 10px; border-radius: 999px;
-      background: var(--card2); color: var(--accent); font-size: 0.82rem;
-    }
-    .item {
-      background: var(--card2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; margin-bottom: 10px;
-    }
-    .de { direction: ltr; text-align: left; font-size: 1.06rem; font-weight: 700; color: #e2e8f0; }
-    .muted { color: var(--muted); font-size: 0.9rem; }
-    .ok { color: var(--accent2); font-weight: 700; }
-    .bad { color: var(--danger); font-weight: 700; }
-    .lock-banner {
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    footer {
-      text-align: center; color: var(--muted); padding: 24px 12px;
-      border-top: 1px solid var(--border); margin-top: 28px; font-size: 0.9rem;
-    }
+    .tab.active { background: var(--accent); color: #070d1a; border-color: var(--accent); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .box { background: var(--card2); border: 1px solid rgba(255,255,255,.06); border-radius: 10px; padding: 10px; margin-top: 8px; }
+    button { width: 100%; padding: 10px; border-radius: 9px; border: none; cursor: pointer; font-weight: 700; }
+    .p { background: var(--accent); color: #070d1a; margin-top: 8px; }
+    .alert { padding: 11px 12px; border-radius: 10px; margin-bottom: 10px; font-size: .9rem; }
+    .ok { background: rgba(74,222,128,.14); border: 1px solid var(--ok); color: var(--ok); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <h1>Haydara Deutsch</h1>
-      <small>المؤسس: <strong>Haydara Jabbour</strong> • ترقية مشروطة باختبار صعب</small>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <h1>تعلّم اللغة الألمانية</h1>
+        <p class="sub">نسخة تطبيق ويب (PWA) • جاهزة للتثبيت على الموبايل</p>
+      </div>
+      <div class="founder">المؤسس: Haydara</div>
+    </header>
+
+    <div id="installHint" class="alert ok" style="display:none;">
+      التطبيق جاهز للتثبيت على هاتفك!
+      <button type="button" class="p" id="btnInstall">📲 تثبيت التطبيق الآن</button>
     </div>
-    <div class="row">
-      <select id="levelSelect"></select>
-      <button id="installBtn" style="display:none" class="success">تثبيت التطبيق</button>
+
+    <div class="card">
+      <p style="margin:0;">
+        إذا كنت قد رفعت النسخة الكاملة سابقاً، أضف هذا السطر داخل <code>&lt;head&gt;</code> لتفعيل التثبيت السريع، أو استخدم هذا الملف كـ <strong>index.html</strong>.
+      </p>
+      <div class="box">
+        <strong>ملاحظة:</strong> خيار <strong>تثبيت التطبيق</strong> يظهر تلقائياً في Chrome على أندرويد فقط عندما يكون الرابط <strong>HTTPS</strong>.
+      </div>
     </div>
-  </header>
-
-  <main class="container grid">
-    <!-- التحكم الزمني والرجوع والبدء من جديد -->
-    <section class="card">
-      <div class="row" style="justify-content:space-between;">
-        <div class="row">
-          <span class="pill" id="dayBadge">اليوم: 1</span>
-          <span class="pill" id="unlockedBadge">أعلى مستوى مفتوح: A1.1</span>
-        </div>
-        <div class="row">
-          <button id="backBtn">↩ رجوع</button>
-          <button id="prevDayBtn">⏮ اليوم السابق</button>
-          <button id="nextDayBtn" class="primary">اليوم التالي ⏭</button>
-          <button id="resetAllBtn" class="danger">🔄 البدء من جديد</button>
-        </div>
-      </div>
-
-      <div class="row" style="margin-top:12px;">
-        <label>الأشهر: <input type="number" id="monthsInput" min="1" max="24" value="3" style="width:78px"></label>
-        <label>دقيقة/يوم: <input type="number" id="minsInput" min="15" max="420" step="15" value="90" style="width:88px"></label>
-        <button class="primary" id="calcPlanBtn">تحديث الخطة</button>
-      </div>
-      <div id="planSummary" class="muted" style="margin-top:8px;"></div>
-    </section>
-
-    <!-- خانات المستوى والاختبار الصعب -->
-    <section class="card">
-      <div id="lockNotice"></div>
-      <div class="row" style="justify-content:space-between;">
-        <span class="pill" id="currentLevelBadge">المستوى: A1.1</span>
-        <span class="muted" id="progressText">التقدم: 0%</span>
-      </div>
-      <div class="tabs" id="sectionTabs"></div>
-      <div id="contentArea"></div>
-    </section>
-
-    <!-- الاستماع والنطق بدون إعادة صوتك + مؤقت -->
-    <section class="card">
-      <span class="pill">الاستماع والنطق (بدون سماع صوتك)</span>
-      <p class="muted">اسمع الجملة بالألمانية، ثم يبدأ مؤقت الإلقاء والتقييم تلقائياً بعد انتهاء القراءة (بدون تشغيل صوتك لنفسك).</p>
-      <div class="de" id="practiceSentence">Guten Morgen! Ich heiße Haydara.</div>
-      <div class="muted" id="practiceAr">صباح الخير! اسمي حيدرة.</div>
-      <div class="row" style="margin-top:12px;">
-        <button class="primary" id="speakBtn">🔊 استمع ثم انطق</button>
-        <button class="success" id="micBtn">🎙️ بدء النطق مباشرة</button>
-        <button id="nextSentenceBtn">الجملة التالية</button>
-        <span class="pill" id="timerBadge">المؤقت: 0.0s</span>
-      </div>
-      <div id="speechResult" style="margin-top:12px;" class="muted"></div>
-    </section>
-  </main>
-
-  <footer>
-    تأسيس وإشراف <strong>Haydara Jabbour</strong> — الانتقال للمستوى التالي ممنوع دون اجتياز الاختبار (80% فأعلى).
-  </footer>
+  </div>
 
   <script>
-    const LEVELS = ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2"];
-    const PASS_SCORE = 80;
-
-    const SECTIONS = [
-      { id: "grammar", label: "القواعد العامة" },
-      { id: "vocab", label: "المفردات" },
-      { id: "listening", label: "الاستماع" },
-      { id: "stories", label: "القصص" },
-      { id: "daily", label: "تسميع يومي" },
-      { id: "weekly", label: "تسميع أسبوعي" },
-      { id: "final", label: "اختبار الترقية النهائي 🔒" }
-    ];
-
-    const PRACTICE_BANK = [
-      { de: "Guten Morgen! Ich heiße Haydara.", ar: "صباح الخير! اسمي حيدرة." },
-      { de: "Der Mann gibt dem Kind das Buch.", ar: "الرجل يعطي الطفل الكتاب." },
-      { de: "Obwohl es regnet, gehe ich zur Arbeit.", ar: "رغم أنها تمطر، أذهب إلى العمل." },
-      { de: "Könntest du mir bitte kurz helfen?", ar: "هل يمكنك مساعدتي قليلاً لو سمحت؟" }
-    ];
-
-    function getHardExam(level) {
-      return [
-        {
-          q: `(${level} - فخ نحوي) أي جملة صحيحة من حيث موقع الفعل المصرف؟`,
-          opts: ["Heute ich lerne Deutsch.", "Heute lerne ich Deutsch.", "Heute Deutsch ich lerne."],
-          ans: 1
-        },
-        {
-          q: "اختر الصيغة الصحيحة مع فعل geben لشخص مذكر في حالة Dativ:",
-          opts: ["Ich gebe den Mann das Buch.", "Ich gebe dem Mann das Buch.", "Ich gebe der Mann das Buch."],
-          ans: 1
-        },
-        {
-          q: "أي أداة تناسب الاسم المركب (die Prüfung + das Ergebnis)؟",
-          opts: ["der Prüfungsergebnis", "das Prüfungsergebnis", "die Prüfungsergebnis"],
-          ans: 1
-        },
-        {
-          q: "في جملة تبدأ بـ weil، أين يذهب الفعل المصرف؟",
-          opts: ["المرتبة الثانية مباشرة", "إلى نهاية الجملة الفرعية", "قبل الفاعل"],
-          ans: 1
-        },
-        {
-          q: "ما الخطأ في: 'Ich habe gestern nach Berlin gegangen'؟",
-          opts: ["استخدام haben بدل sein مع gegangen", "استخدام gestern", "عدم وجود نقطة"],
-          ans: 0
-        }
-      ];
-    }
-
-    function buildLevelData(level) {
-      return {
-        grammar: [
-          { title: `القواعد العامة لـ ${level}`, body: "الترتيب الزمني-الكيفي-المكاني (TeKaMoLo)، الأفعال المنفصلة، وحالات Akkusativ/Dativ." },
-          { title: "تنبيهات الامتحان", body: "لا تعتمد على الترجمة الحرفية؛ راقب نهاية الاسم والضمير قبل اختيار الأداة." }
-        ],
-        vocab: [
-          { de: "die Voraussetzung", ar: "الشرط المسبق" },
-          { de: "verpflichtend", ar: "إلزامي" },
-          { de: "bestehen (eine Prüfung)", ar: "ينجح في امتحان" },
-          { de: "wiederholen", ar: "يراجع / يكرر" }
-        ],
-        listening: [
-          { de: `Du musst die Prüfung für ${level} bestehen.`, ar: `يجب أن تنجح في اختبار ${level}.` },
-          { de: "Ohne Bestehen gibt es keinen Aufstieg.", ar: "بدون نجاح لا يوجد انتقال." }
-        ],
-        stories: [
-          { title: `قصة ${level}`, de: "Haydara übt jeden Tag konzentriert. Erst nach dem harten Test öffnet sich die nächste Stufe.", ar: "يتدرب حيدرة كل يوم بتركيز. فقط بعد الاختبار الصعب تُفتح المرحلة التالية." }
-        ],
-        daily: getHardExam(level).slice(0, 2),
-        weekly: getHardExam(level).slice(1, 4),
-        final: getHardExam(level)
+    (function () {
+      const manifest = {
+        name: "تعلّم اللغة الألمانية — Haydara",
+        short_name: "تعلّم الألمانية",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#070d1a",
+        theme_color: "#070d1a",
+        icons: []
       };
-    }
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+      const link = document.getElementById("pwa-manifest");
+      if (link) link.href = URL.createObjectURL(blob);
 
-    const state = {
-      unlockedIdx: Number(localStorage.getItem("hd_unlocked_idx") || 0),
-      level: localStorage.getItem("hd_level") || "A1.1",
-      day: Number(localStorage.getItem("hd_day") || 1),
-      section: "grammar",
-      history: [],
-      done: JSON.parse(localStorage.getItem("hd_done") || "{}"),
-      examScores: JSON.parse(localStorage.getItem("hd_exam_scores") || "{}"),
-      practiceIdx: 0
-    };
-
-    function saveState() {
-      localStorage.setItem("hd_unlocked_idx", String(state.unlockedIdx));
-      localStorage.setItem("hd_level", state.level);
-      localStorage.setItem("hd_day", String(state.day));
-      localStorage.setItem("hd_done", JSON.stringify(state.done));
-      localStorage.setItem("hd_exam_scores", JSON.stringify(state.examScores));
-    }
-
-    function pushHistory() {
-      state.history.push({ level: state.level, section: state.section, day: state.day });
-      if (state.history.length > 30) state.history.shift();
-    }
-
-    function syncLevelSelect() {
-      const sel = document.getElementById("levelSelect");
-      sel.innerHTML = "";
-      LEVELS.forEach((lvl, idx) => {
-        const locked = idx > state.unlockedIdx;
-        const opt = document.createElement("option");
-        opt.value = lvl;
-        opt.textContent = locked ? `${lvl} 🔒 (مقفل)` : lvl;
-        opt.disabled = locked;
-        if (lvl === state.level) opt.selected = true;
-        sel.appendChild(opt);
-      });
-    }
-
-    function speakGerman(text, onDone) {
-      if (!("speechSynthesis" in window)) {
-        if (onDone) onDone();
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "de-DE";
-      u.rate = 0.92;
-      u.onend = () => { if (onDone) onDone(); };
-      u.onerror = () => { if (onDone) onDone(); };
-      window.speechSynthesis.speak(u);
-    }
-
-    function similarity(a, b) {
-      const clean = s => s.toLowerCase().replace(/[^a-zäöüß0-9\s]/gi, "").trim().split(/\s+/).filter(Boolean);
-      const wa = clean(a), wb = clean(b);
-      if (!wa.length || !wb.length) return 0;
-      const setB = new Set(wb);
-      return Math.round((wa.filter(w => setB.has(w)).length / Math.max(wa.length, wb.length)) * 100);
-    }
-
-    let currentAnswers = {};
-    let activeTimerIv = null;
-
-    function gradeExam(level, questions, isPromotionExam) {
-      let correct = 0;
-      questions.forEach((q, i) => {
-        if (currentAnswers[i] === q.ans) correct++;
-      });
-      const pct = Math.round((correct / questions.length) * 100);
-      const passed = pct >= PASS_SCORE;
-      const key = `${level}_${isPromotionExam ? "final" : state.section}`;
-      state.examScores[key] = { pct, attempts: (state.examScores[key]?.attempts || 0) + 1, passed };
-
-      const lvlIdx = LEVELS.indexOf(level);
-      let msg = "";
-      if (isPromotionExam && passed && lvlIdx === state.unlockedIdx && lvlIdx < LEVELS.length - 1) {
-        state.unlockedIdx = lvlIdx + 1;
-        msg = `<div class="item"><span class="ok">مبروك! نجحت بنسبة ${pct}% وتم فتح المستوى ${LEVELS[state.unlockedIdx]}!</span></div>`;
-      } else if (passed) {
-        msg = `<div class="item"><span class="ok">ناجح بنسبة ${pct}% (${correct}/${questions.length}).</span></div>`;
-      } else {
-        msg = `<div class="item"><span class="bad">راسب بنسبة ${pct}% (${correct}/${questions.length}). المطلوب ${PASS_SCORE}% للنجاح والترقية.</span></div>`;
-      }
-      saveState();
-      syncLevelSelect();
-      render(msg);
-    }
-
-    function render(extraHtml = "") {
-      syncLevelSelect();
-      const lvlIdx = LEVELS.indexOf(state.level);
-      if (lvlIdx > state.unlockedIdx) state.level = LEVELS[state.unlockedIdx];
-
-      document.getElementById("dayBadge").textContent = `اليوم: ${state.day}`;
-      document.getElementById("unlockedBadge").textContent = `أعلى مستوى مفتوح: ${LEVELS[state.unlockedIdx]}`;
-      document.getElementById("prevDayBtn").disabled = state.day <= 1;
-      document.getElementById("backBtn").disabled = state.history.length === 0;
-      document.getElementById("currentLevelBadge").textContent = `المستوى: ${state.level}`;
-
-      const lockNotice = document.getElementById("lockNotice");
-      const nextLvl = LEVELS[lvlIdx + 1];
-      if (nextLvl) {
-        const unlockedNext = state.unlockedIdx > lvlIdx;
-        lockNotice.innerHTML = unlockedNext
-          ? `<div class="item"><span class="ok">تم اجتياز اختبار ${state.level} — المستوى ${nextLvl} مفتوح.</span></div>`
-          : `<div class="lock-banner"><strong>الانتقال إلى ${nextLvl} مقفل:</strong> يجب إنهاء «اختبار الترقية النهائي» لمستوى ${state.level} بنسبة <strong>${PASS_SCORE}%</strong> على الأقل.</div>`;
-      } else {
-        lockNotice.innerHTML = "";
-      }
-
-      const data = buildLevelData(state.level);
-      const doneCount = SECTIONS.filter(s => state.done[`${state.level}_${s.id}`]).length;
-      document.getElementById("progressText").textContent = `التقدم: ${Math.round((doneCount / SECTIONS.length) * 100)}%`;
-
-      const tabs = document.getElementById("sectionTabs");
-      tabs.innerHTML = "";
-      SECTIONS.forEach(sec => {
-        const btn = document.createElement("button");
-        const scoreObj = state.examScores[`${state.level}_${sec.id}`];
-        const badge = scoreObj?.passed ? " ✓" : (state.done[`${state.level}_${sec.id}`] ? " •" : "");
-        btn.textContent = sec.label + badge;
-        btn.className = sec.id === state.section ? "active" : "";
-        btn.onclick = () => {
-          pushHistory();
-          state.section = sec.id;
-          currentAnswers = {};
-          render();
-        };
-        tabs.appendChild(btn);
+      let deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        const box = document.getElementById("installHint");
+        if (box) box.style.display = "block";
       });
 
-      const area = document.getElementById("contentArea");
-      const items = data[state.section];
-      let html = extraHtml;
-
-      if (state.section === "grammar") {
-        html += items.map(x => `<div class="item"><strong>${x.title}</strong><p class="muted">${x.body}</p></div>`).join("");
-        const k = `${state.level}_grammar`;
-        html += `<button class="success" onclick="toggleDone('${k}')">${state.done[k] ? "إلغاء إكمال القواعد" : "تحديد القواعد كمكتملة ✓"}</button>`;
-      } else if (state.section === "vocab" || state.section === "listening") {
-        html += items.map(x => `
-          <div class="item row" style="justify-content:space-between;">
-            <div><div class="de">${x.de}</div><div class="muted">${x.ar}</div></div>
-            <button onclick="speakGerman('${x.de.replace(/'/g, "\\'")}')">🔊 استمع</button>
-          </div>`).join("");
-        const k = `${state.level}_${state.section}`;
-        html += `<button class="success" onclick="toggleDone('${k}')">${state.done[k] ? "إلغاء الإكمال" : "تحديد كمكتمل ✓"}</button>`;
-      } else if (state.section === "stories") {
-        html += items.map(x => `
-          <div class="item">
-            <strong>${x.title}</strong>
-            <div class="de" style="margin-top:6px;">${x.de}</div>
-            <div class="muted">${x.ar}</div>
-            <button style="margin-top:8px;" onclick="speakGerman('${x.de.replace(/'/g, "\\'")}')">🔊 استمع</button>
-          </div>`).join("");
-        const k = `${state.level}_stories`;
-        html += `<button class="success" onclick="toggleDone('${k}')">${state.done[k] ? "إلغاء الإكمال" : "تحديد كمكتمل ✓"}</button>`;
-      } else {
-        const isPromo = state.section === "final";
-        const prevScore = state.examScores[`${state.level}_${state.section}`];
-        if (prevScore) {
-          html += `<div class="muted" style="margin-bottom:8px;">آخر نتيجة: <strong>${prevScore.pct}%</strong> • المحاولات: <strong>${prevScore.attempts}</strong></div>`;
-        }
-        html += items.map((q, idx) => `
-          <div class="item">
-            <strong>${idx + 1}. ${q.q}</strong>
-            <div class="row" style="margin-top:8px;">
-              ${q.opts.map((op, i) => `
-                <button class="${currentAnswers[idx] === i ? "active" : ""}" onclick="pickAns(${idx}, ${i})">${op}</button>
-              `).join("")}
-            </div>
-          </div>`).join("");
-        html += `<button class="warn" onclick="submitCurrentExam(${isPromo})">تسليم الاختبار وتقييم النتيجة</button>`;
+      const btn = document.getElementById("btnInstall");
+      if (btn) {
+        btn.addEventListener("click", async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+        });
       }
-
-      area.innerHTML = html;
-    }
-
-    window.toggleDone = (key) => { state.done[key] = !state.done[key]; saveState(); render(); };
-    window.pickAns = (qIdx, optIdx) => { currentAnswers[qIdx] = optIdx; render(); };
-    window.submitCurrentExam = (isPromo) => {
-      const qs = buildLevelData(state.level)[state.section];
-      if (Object.keys(currentAnswers).length < qs.length) {
-        render(`<div class="item"><span class="bad">جاوب على كل الأسئلة أولاً قبل التسليم.</span></div>`);
-        return;
-      }
-      gradeExam(state.level, qs, isPromo);
-    };
-
-    document.getElementById("levelSelect").addEventListener("change", (e) => {
-      pushHistory();
-      state.level = e.target.value;
-      state.section = "grammar";
-      currentAnswers = {};
-      saveState();
-      render();
-    });
-
-    document.getElementById("backBtn").onclick = () => {
-      const prev = state.history.pop();
-      if (!prev) return;
-      state.level = prev.level; state.section = prev.section; state.day = prev.day;
-      currentAnswers = {}; saveState(); render();
-    };
-
-    document.getElementById("prevDayBtn").onclick = () => {
-      if (state.day <= 1) return;
-      pushHistory(); state.day -= 1; saveState(); renderPlan(); render();
-    };
-
-    document.getElementById("nextDayBtn").onclick = () => {
-      pushHistory(); state.day += 1; saveState(); renderPlan(); render();
-    };
-
-    document.getElementById("resetAllBtn").onclick = () => {
-      if (!confirm("هل أنت متأكد من البدء من جديد؟ سيتم تصفير الأيام والمستويات المفتوحة والنتائج.")) return;
-      ["hd_unlocked_idx","hd_level","hd_day","hd_done","hd_exam_scores"].forEach(k => localStorage.removeItem(k));
-      state.unlockedIdx = 0; state.level = "A1.1"; state.day = 1; state.section = "grammar";
-      state.history = []; state.done = {}; state.examScores = {}; currentAnswers = {};
-      renderPlan(); render();
-    };
-
-    function renderPlan() {
-      const months = Number(document.getElementById("monthsInput").value) || 1;
-      const mins = Number(document.getElementById("minsInput").value) || 60;
-      const totalDays = months * 30;
-      document.getElementById("planSummary").innerHTML =
-        `اليوم <strong>${state.day}</strong> من <strong>${totalDays}</strong> — كورس اليوم (${state.level}): ${Math.round(mins * 0.35)} د مفردات، ${Math.round(mins * 0.35)} د قواعد واستماع، ${Math.round(mins * 0.3)} د تسميع ونطق.`;
-    }
-    document.getElementById("calcPlanBtn").onclick = renderPlan;
-
-    function startSpeechEvaluation() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const resEl = document.getElementById("speechResult");
-      const timerEl = document.getElementById("timerBadge");
-      if (activeTimerIv) clearInterval(activeTimerIv);
-
-      if (!SR) {
-        resEl.innerHTML = '<span class="bad">متصفحك لا يدعم SpeechRecognition؛ جرّب Chrome المحدّث.</span>';
-        return;
-      }
-
-      const rec = new SR();
-      rec.lang = "de-DE";
-      rec.interimResults = false;
-      const start = performance.now();
-      activeTimerIv = setInterval(() => {
-        timerEl.textContent = `المؤقت: ${((performance.now() - start) / 1000).toFixed(1)}s`;
-      }, 100);
-
-      resEl.textContent = "انطق الجملة الآن... (لن يتم تشغيل صوتك لنفسك)";
-      rec.onresult = (e) => {
-        clearInterval(activeTimerIv);
-        const heard = e.results[0][0].transcript;
-        const target = PRACTICE_BANK[state.practiceIdx % PRACTICE_BANK.length].de;
-        const pct = similarity(target, heard);
-        resEl.innerHTML = `التقييم: <span class="ok">${pct}%</span> • الملتقط: <span class="de">${heard}</span>`;
-      };
-      rec.onerror = (e) => {
-        clearInterval(activeTimerIv);
-        resEl.innerHTML = `<span class="bad">تعذر التقييم (${e.error}). تأكد من صلاحية المايك والإنترنت.</span>`;
-      };
-      rec.start();
-    }
-
-    function updatePracticeView() {
-      const cur = PRACTICE_BANK[state.practiceIdx % PRACTICE_BANK.length];
-      document.getElementById("practiceSentence").textContent = cur.de;
-      document.getElementById("practiceAr").textContent = cur.ar;
-      document.getElementById("speechResult").textContent = "";
-      document.getElementById("timerBadge").textContent = "المؤقت: 0.0s";
-    }
-
-    document.getElementById("speakBtn").onclick = () => {
-      const cur = PRACTICE_BANK[state.practiceIdx % PRACTICE_BANK.length];
-      document.getElementById("speechResult").textContent = "جاري قراءة الجملة... سيبدأ التقييم تلقائياً بعدها.";
-      speakGerman(cur.de, () => startSpeechEvaluation());
-    };
-    document.getElementById("micBtn").onclick = startSpeechEvaluation;
-    document.getElementById("nextSentenceBtn").onclick = () => {
-      if (activeTimerIv) clearInterval(activeTimerIv);
-      state.practiceIdx++;
-      updatePracticeView();
-    };
-
-    let deferredPrompt;
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      const btn = document.getElementById("installBtn");
-      btn.style.display = "inline-block";
-      btn.onclick = async () => { deferredPrompt.prompt(); await deferredPrompt.userChoice; btn.style.display = "none"; };
-    });
-
-    renderPlan();
-    updatePracticeView();
-    render();
+    })();
   </script>
 </body>
 </html>
+        
 
-      
+          
           
     
               
