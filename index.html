@@ -9,566 +9,8 @@
       --gold: #f5c542;
       --gold-light: #ffe082;
       --gold-dark: #b8860b;
-      --bg-dark: #070b14;
-      --card: rgba(15, 23, 42, 0.85);
-      --border: rgba(245, 197, 66, 0.4);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --ok: #22c55e;
-      --bad: #ef4444;
-    }
-
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
-      background: linear-gradient(-45deg, #070b14, #1e1b4b, #0f172a, #3b0764, #042f2e);
-      background-size: 400% 400%;
-      animation: auroraBG 14s ease infinite;
-      overflow-x: hidden;
-    }
-
-    @keyframes auroraBG {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 18px rgba(245, 197, 66, 0.28); }
-      50% { box-shadow: 0 0 34px rgba(245, 197, 66, 0.7); }
-    }
-
-    .gold-text {
-      color: var(--gold-light);
-      text-shadow: 0 0 16px rgba(245, 197, 66, 0.45);
-    }
-
-    .container { max-width: 980px; margin: 0 auto; padding: 20px; }
-
-    .screen { display: none; animation: fadeIn 0.35s ease; }
-    .screen.active { display: block; }
-    #splash-screen.active {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 90vh;
-      text-align: center;
-      padding: 20px;
-    }
-
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-    .card {
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
-      color: #0b1120;
-      border: none;
-      padding: 13px 26px;
-      border-radius: 14px;
-      font-weight: 800;
-      font-size: 16px;
-      cursor: pointer;
-      animation: pulseGlow 3s infinite;
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--gold-light);
-      border: 1px solid var(--gold);
-      padding: 10px 18px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border: 1px solid #ef4444;
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    #splash-screen h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 12px; }
-    #splash-screen p { font-size: 1.1rem; color: var(--muted); max-width: 640px; line-height: 1.8; }
-    .founder-badge {
-      margin-top: 26px;
-      padding: 10px 26px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: rgba(245, 197, 66, 0.14);
-      color: var(--gold-light);
-      font-size: 1.1rem;
-      font-weight: 800;
-      animation: pulseGlow 2.8s infinite;
-    }
-
-    label { display: block; margin: 14px 0 6px; color: var(--gold-light); font-weight: 700; }
-    select, input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(7, 11, 20, 0.9);
-      color: var(--text);
-      font-size: 15px;
-    }
-
-    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
-    .nav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 18px; }
-    .nav-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--gold-light);
-      padding: 13px;
-      border-radius: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .nav-btn.active, .nav-btn:hover {
-      background: linear-gradient(135deg, rgba(245,197,66,0.32), rgba(184,134,11,0.22));
-      border-color: var(--gold);
-      color: #fff;
-    }
-
-    .day-card {
-      border-right: 4px solid var(--gold);
-      padding: 14px;
-      margin-bottom: 12px;
-      background: rgba(255,255,255,0.04);
-      border-radius: 12px;
-    }
-    .day-card.done { border-right-color: var(--ok); opacity: 0.88; }
-    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(245,197,66,0.2); color: var(--gold-light); }
-    .badge.ok { background: rgba(34,197,94,0.22); color: #86efac; }
-    .badge.lock { background: rgba(239,68,68,0.22); color: #fca5a5; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .progress-wrap { background: rgba(255,255,255,0.1); border-radius: 999px; height: 12px; overflow: hidden; margin: 10px 0; }
-    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); width: 0%; transition: width 0.35s; }
-  </style>
-</head>
-<body>
-
-<div class="container">
-  <!-- 1. واجهة الترحيب -->
-  <section id="splash-screen" class="screen active">
-    <h1 class="gold-text">أهلاً بك في عالم الإتقان اللغوي</h1>
-    <p>
-      نساعدك على الوصول إلى المستوى المطلوب في اللغة الألمانية بأسهل الطرق وأدق الإمكانيات — بخطة ذكية يومية، قواعد منظمة، وتقييم صارم يضمن لك التأسيس الحقيقي لا مجرد الحفظ السطحي.
-    </p>
-    <div style="margin-top: 24px;">
-      <button type="button" id="start-btn" class="btn-gold">ابدأ رحلتك الآن</button>
-    </div>
-    <div class="founder-badge">Haydara Jabbour</div>
-  </section>
-
-  <!-- 2. شاشة تحديد المستوى والخطة -->
-  <section id="setup-screen" class="screen">
-    <div class="card">
-      <h2 class="gold-text">إعداد خطتك الدراسية الذكية</h2>
-      <p style="color:var(--muted)">أجب عن الأسئلة التالية ليتم بناء جدولك اليومي والأسبوعي تلقائياً:</p>
-
-      <label>1. ما مستواك في اللغة حالياً؟</label>
-      <select id="in-level">
-        <option value="A1.1">A1.1 — مبتدئ من الصفر</option>
-        <option value="A1.2">A1.2 — مبتدئ متقدم</option>
-        <option value="A2.1">A2.1 — أساسي أول</option>
-        <option value="A2.2">A2.2 — أساسي ثاني</option>
-        <option value="B1.1">B1.1 — متوسط أول</option>
-        <option value="B1.2">B1.2 — متوسط متقدم</option>
-      </select>
-
-      <label>2. ما الهدف المطلوب؟</label>
-      <select id="in-goal">
-        <option value="A1.2">إتقان A1.2</option>
-        <option value="A2.2">إتقان A2.2</option>
-        <option value="B1.1">إتقان B1.1</option>
-        <option value="B1.2">إتقان B1.2 (شامل)</option>
-      </select>
-
-      <div class="grid-2">
-        <div>
-          <label>3. كم شهر حاطت ببالك؟</label>
-          <input type="number" id="in-months" min="1" max="18" value="2" />
-        </div>
-        <div>
-          <label>4. كم يوم بتقدر تدرس بالأسبوع؟</label>
-          <input type="number" id="in-days" min="2" max="7" value="5" />
-        </div>
-      </div>
-
-      <label>5. كم ساعة بتقدر تدرس باليوم؟</label>
-      <input type="number" id="in-hours" min="1" max="8" value="3" />
-
-      <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap;">
-        <button type="button" id="save-plan-btn" class="btn-gold">توليد الخطة الذكية والبدء</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. لوحة التطبيق الرئيسية -->
-  <section id="app-screen" class="screen">
-    <div class="top-bar">
-      <div>
-        <h2 style="margin:0" class="gold-text">معهد اللغة الألمانية الذكي</h2>
-        <div id="plan-summary" style="color:var(--muted); font-size:14px;"></div>
-      </div>
-      <button type="button" id="reset-btn" class="btn-danger">مسح البيانات والبدء من جديد</button>
-    </div>
-
-    <div class="nav-grid">
-      <button type="button" class="nav-btn active" data-tab="tab-plan">📅 برنامج خطتك</button>
-      <button type="button" class="nav-btn" data-tab="tab-pron">🎤 مدقق النطق</button>
-      <button type="button" class="nav-btn" data-tab="tab-words">🧩 مهندس الكلمات</button>
-      <button type="button" class="nav-btn" data-tab="tab-exams">🔒 الامتحانات والترقية</button>
-    </div>
-
-    <div id="tab-plan" class="tab-content card">
-      <h3 class="gold-text" style="margin-top:0">خطتك اليومية والأسبوعية</h3>
-      <div id="overall-progress-text" style="font-size:14px; color:var(--muted);"></div>
-      <div class="progress-wrap"><div id="overall-progress-bar" class="progress-bar"></div></div>
-      <div id="plan-list" style="margin-top:16px;"></div>
-    </div>
-
-    <div id="tab-pron" class="tab-content card" style="display:none;">
-      <h3 class="gold-text" style="margin-top:0">مدقق النطق الذكي</h3>
-      <p style="color:var(--muted)">انطق الجملة الألمانية التالية. يتم قياس الزمن ونسبة المطابقة فوراً دون إعادة تشغيل صوتك.</p>
-      <div class="day-card">
-        <div style="font-size:1.25rem; font-weight:700;" id="target-phrase">Guten Tag, ich lerne Deutsch jeden Tag.</div>
-        <div style="color:var(--muted); margin-top:6px;" id="target-ar">الترجمة: طاب يومك، أنا أتعلم الألمانية كل يوم.</div>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-        <button type="button" id="pron-btn" class="btn-gold">ابدأ التقييم الصوتي</button>
-        <button type="button" id="next-phrase-btn" class="btn-outline">جملة أخرى</button>
-      </div>
-      <div id="pron-result" style="margin-top:16px; color:var(--gold-light); font-weight:700;"></div>
-    </div>
-
-    <div id="tab-words" class="tab-content card" style="display:none;">
-      <h3 class="gold-text" style="margin-top:0">مهندس الكلمات والقواعد</h3>
-      <div id="words-list"></div>
-    </div>
-
-    <div id="tab-exams" class="tab-content card" style="display:none;">
-      <h3 class="gold-text" style="margin-top:0">نظام الترقية الصارم (3 امتحانات)</h3>
-      <p style="color:var(--muted)">ممنوع فتح المستوى التالي إلا بعد اجتياز 3 امتحانات بمعدل لا يقل عن 80%. عند الرسوب تُفعّل المراجعة الإلزامية.</p>
-      <div id="exam-status" style="margin-bottom:14px;"></div>
-      <div class="grid-2" id="exam-buttons"></div>
-      <div id="exam-box" style="margin-top:18px;"></div>
-    </div>
-  </section>
-</div>
-
-<script>
-  const STORAGE_KEY = 'haydara_deutsch_v3';
-  const dayNames = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-
-  const curriculum = [
-    { grammar: 'الأبجدية الألمانية + الضمائر الشخصية (ich, du, er, sie)', vocab: 'التحيات والتعارف (15 كلمة)' },
-    { grammar: 'تصريف الفعل sein و haben في الحاضر', vocab: 'الأرقام والأيام والأشهر (20 كلمة)' },
-    { grammar: 'أدوات التعريف der / die / das والاسم', vocab: 'البيت والأغراض اليومية (18 كلمة)' },
-    { grammar: 'بناء الجملة الخبرية والسؤال بـ W-Fragen', vocab: 'العمل والدراسة (20 كلمة)' },
-    { grammar: 'مراجعة أسبوعية + تسميع شامل للمحاور السابقة', vocab: 'تثبيت المفردات + حوار قصير' }
-  ];
-
-  const phrases = [
-    { de: 'Guten Tag, ich lerne Deutsch jeden Tag.', ar: 'طاب يومك، أنا أتعلم الألمانية كل يوم.' },
-    { de: 'Woher kommen Sie und was machen Sie beruflich?', ar: 'من أين أنت وماذا تعمل؟' },
-    { de: 'Ich möchte meine Aussprache deutlich verbessern.', ar: 'أريد تحسين نطقي بشكل واضح.' }
-  ];
-  let phraseIdx = 0;
-
-  const wordsBank = [
-    { w: 'das Ziel', pl: 'die Ziele', tr: 'الهدف', ex: 'Mein Ziel ist das Niveau B1.' },
-    { w: 'die Prüfung', pl: 'die Prüfungen', tr: 'الامتحان', ex: 'Die Prüfung beginnt um neun Uhr.' },
-    { w: 'lernen', pl: '—', tr: 'يتعلم', ex: 'Ich lerne jeden Tag drei Stunden.' },
-    { w: 'verstehen', pl: '—', tr: 'يفهم', ex: 'Jetzt verstehe ich die Grammatik.' }
-  ];
-
-  const examQuestions = [
-    [
-      { q: 'اختر التصريف الصحيح: Ich ___ aus Syrien.', a: ['kommen', 'komme', 'kommst'], c: 1 },
-      { q: 'ما هي أداة تعريف كلمة Haus؟', a: ['der', 'die', 'das'], c: 2 },
-      { q: 'أي جملة صحيحة نحوياً؟', a: ['Ich gehe heute Schule.', 'Ich gehe heute in die Schule.', 'Heute ich gehe Schule.'], c: 1 }
-    ],
-    [
-      { q: 'ما معنى كلمة die Prüfung؟', a: ['الكتاب', 'الامتحان', 'الوقت'], c: 1 },
-      { q: 'تصريف الفعل haben مع du:', a: ['hast', 'hat', 'haben'], c: 0 },
-      { q: 'أداة السؤال عن المكان:', a: ['Wer', 'Wo', 'Wann'], c: 1 }
-    ],
-    [
-      { q: 'أداة النفي للأسماء في الألمانية غالباً:', a: ['nicht', 'kein / keine', 'nein'], c: 1 },
-      { q: 'ما مقابل "أنا أريد"؟', a: ['Ich möchte / will', 'Ich bin', 'Ich habe'], c: 0 },
-      { q: 'جمع كلمة das Ziel:', a: ['die Zielen', 'die Ziele', 'der Ziel'], c: 1 }
-    ]
-  ];
-
-  let state = null;
-  try {
-    state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-  } catch (e) {
-    state = null;
-  }
-
-  function showScreen(id) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    const target = document.getElementById(id);
-    if (target) target.classList.add('active');
-  }
-
-  document.getElementById('start-btn').addEventListener('click', () => {
-    if (state && state.level) {
-      renderApp();
-      showScreen('app-screen');
-    } else {
-      showScreen('setup-screen');
-    }
-  });
-
-  document.getElementById('save-plan-btn').addEventListener('click', () => {
-    const level = document.getElementById('in-level').value;
-    const goal = document.getElementById('in-goal').value;
-    const months = Math.max(1, parseInt(document.getElementById('in-months').value, 10) || 2);
-    const daysPerWeek = Math.max(2, Math.min(7, parseInt(document.getElementById('in-days').value, 10) || 5));
-    const hoursPerDay = Math.max(1, Math.min(8, parseInt(document.getElementById('in-hours').value, 10) || 3));
-
-    const totalDays = Math.min(months * 4 * daysPerWeek, 30);
-    const schedule = [];
-    const today = new Date();
-
-    for (let i = 0; i < totalDays; i++) {
-      const d = new Date(today);
-      d.setDate(today.getDate() + i);
-      const topic = curriculum[i % curriculum.length];
-      schedule.push({
-        dayName: dayNames[d.getDay()],
-        date: d.toLocaleDateString('ar-SY'),
-        hours: hoursPerDay,
-        grammar: topic.grammar,
-        vocab: topic.vocab,
-        done: false
-      });
-    }
-
-    state = { level, goal, months, daysPerWeek, hoursPerDay, schedule, examsPassed: [false, false, false] };
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-    renderApp();
-    showScreen('app-screen');
-  });
-
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const tabId = btn.getAttribute('data-tab');
-      document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
-      document.getElementById(tabId).style.display = 'block';
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    });
-  });
-
-  function renderApp() {
-    if (!state) return;
-    document.getElementById('plan-summary').textContent =
-      `المستوى الحالي: ${state.level} | الهدف: ${state.goal} | ${state.months} شهر | ${state.daysPerWeek} أيام/أسبوع | ${state.hoursPerDay} ساعات/يوم`;
-
-    const doneCount = state.schedule.filter(d => d.done).length;
-    const pct = state.schedule.length ? Math.round((doneCount / state.schedule.length) * 100) : 0;
-    document.getElementById('overall-progress-text').textContent = `الإنجاز: ${doneCount} من ${state.schedule.length} يوم (${pct}%)`;
-    document.getElementById('overall-progress-bar').style.width = pct + '%';
-
-    const list = document.getElementById('plan-list');
-    list.innerHTML = '';
-    state.schedule.forEach((item, idx) => {
-      const h1 = (item.hours * 0.35).toFixed(1);
-      const h2 = (item.hours * 0.35).toFixed(1);
-      const h3 = (item.hours * 0.30).toFixed(1);
-      const card = document.createElement('div');
-      card.className = `day-card ${item.done ? 'done' : ''}`;
-      card.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div><strong>${item.dayName} - ${item.date}</strong> <span class="badge">${item.hours} ساعات</span></div>
-          <button type="button" class="${item.done ? 'btn-outline' : 'btn-gold'}" style="padding:6px 14px; font-size:13px;">
-            ${item.done ? 'تم ✓' : 'إنهاء اليوم + تسميع'}
-          </button>
-        </div>
-        <div style="margin-top:8px; font-size:14px; color:var(--muted); line-height:1.7;">
-          • <strong>قواعد (${h1} س):</strong> ${item.grammar}<br/>
-          • <strong>مفردات (${h2} س):</strong> ${item.vocab}<br/>
-          • <strong>تطبيق وتسميع (${h3} س):</strong> نطق الجمل + اختبار اليوم
-        </div>
-      `;
-      card.querySelector('button').addEventListener('click', () => {
-        state.schedule[idx].done = !state.schedule[idx].done;
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-        renderApp();
-      });
-      list.appendChild(card);
-    });
-
-    document.getElementById('words-list').innerHTML = wordsBank.map(x => `
-      <div class="day-card">
-        <strong class="gold-text" style="font-size:1.1rem;">${x.w}</strong>
-        <span style="color:var(--muted)"> (الجمع: ${x.pl}) — ${x.tr}</span>
-        <div style="margin-top:5px; font-size:14px;">مثال: ${x.ex}</div>
-      </div>
-    `).join('');
-
-    renderExams();
-  }
-
-  document.getElementById('pron-btn').addEventListener('click', () => {
-    const out = document.getElementById('pron-result');
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      out.textContent = 'المتصفح لا يدعم التعرف على الصوت، جرّب Chrome.';
-      return;
-    }
-    const rec = new SpeechRecognition();
-    rec.lang = 'de-DE';
-    const startTime = Date.now();
-    out.textContent = '🎙️ جارٍ الاستماع الآن... تحدّث بالألمانية';
-    rec.onresult = (e) => {
-      const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
-      const spoken = e.results[0][0].transcript.toLowerCase();
-      const target = phrases[phraseIdx].de.toLowerCase().replace(/[.,?]/g, '');
-      const tWords = target.split(' ');
-      const match = tWords.filter(w => spoken.includes(w)).length;
-      const score = Math.round((match / tWords.length) * 100);
-      out.innerHTML = `النتيجة: <span style="color:${score >= 80 ? 'var(--ok)' : 'var(--gold-light)'}">${score}% مطابقة</span> | الزمن: ${elapsed} ثانية<br/>ما نطقته: "${spoken}"`;
-    };
-    rec.onerror = () => { out.textContent = 'لم أتمكن من سماع الصوت بوضوح، أعد المحاولة.'; };
-    rec.start();
-  });
-
-  document.getElementById('next-phrase-btn').addEventListener('click', () => {
-    phraseIdx = (phraseIdx + 1) % phrases.length;
-    document.getElementById('target-phrase').textContent = phrases[phraseIdx].de;
-    document.getElementById('target-ar').textContent = 'الترجمة: ' + phrases[phraseIdx].ar;
-    document.getElementById('pron-result').textContent = '';
-  });
-
-  function renderExams() {
-    if (!state) return;
-    const passedCount = state.examsPassed.filter(Boolean).length;
-    document.getElementById('exam-status').innerHTML = passedCount === 3
-      ? '<span class="badge ok">تم فتح المستوى التالي! ممتاز</span>'
-      : `<span class="badge lock">المستوى التالي مقفول (${passedCount}/3 امتحانات ناجحة)</span>`;
-
-    const btns = document.getElementById('exam-buttons');
-    btns.innerHTML = '';
-    [0, 1, 2].forEach(i => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = state.examsPassed[i] ? 'btn-outline' : 'btn-gold';
-      b.textContent = `الامتحان ${i + 1} ${state.examsPassed[i] ? '(ناجح ✓)' : '(ابدأ)'}`;
-      b.addEventListener('click', () => startExam(i));
-      btns.appendChild(b);
-    });
-  }
-
-  function startExam(idx) {
-    const qs = examQuestions[idx];
-    const box = document.getElementById('exam-box');
-    box.innerHTML = qs.map((q, qi) => `
-      <div class="day-card">
-          <div class="day-card">
-        <div><strong>${qi + 1}.${q.q}</strong></div>
-        <div style="margin-top:8px;">
-          ${q.a.map((opt, oi) => `
-            <label style="display:inline-block; margin-left:14px; font-weight:normal; color:var(--text);">
-              <input type="radio" name="q${qi}" value="${oi}" style="width:auto;" /> ${opt}
-            </label>
-          `).join('')}
-        </div>
-      </div>
-    `).join('') + '<button type="button" id="grade-exam-btn" class="btn-gold">تصحيح الامتحان</button>';
-
-    document.getElementById('grade-exam-btn').addEventListener('click', () => {
-      let correct = 0;
-      qs.forEach((q, qi) => {
-        const sel = document.querySelector(`input[name="q${qi}"]:checked`);
-        if (sel && parseInt(sel.value, 10) === q.c) correct++;
-      });
-      const pct = Math.round((correct / qs.length) * 100);
-      if (pct >= 80) {
-        state.examsPassed[idx] = true;
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-        box.innerHTML = `<div class="day-card done">ممتاز! نتيجتك ${pct}\% — تم اعتماد الامتحان ${idx + 1}.</div>`;
-      } else {
-        box.innerHTML = `<div class="day-card" style="border-right-color:var(--bad);">نتيجتك ${pct}% — تحتاج 80% على الأقل. راجع خطتك وأعد المحاولة!</div>`;
-      }
-      renderExams();
-    });
-  }
-
-  document.getElementById('reset-btn').addEventListener('click', () => {
-    if (confirm('هل أنت متأكد من مسح كل البيانات والبدء بخطة جديدة؟')) {
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      state = null;
-      showScreen('setup-screen');   
-      <div class="day-card">
-        <div><strong>${qi + 1}.${q.q}</strong></div>
-        <div style="margin-top:8px;">
-          ${q.a.map((opt, oi) => `
-            <label style="display:inline-block; margin-left:14px; font-weight:normal; color:var(--text);">
-              <input type="radio" name="q${qi}" value="${oi}" style="width:auto;" /> ${opt}
-            </label>
-          `).join('')}
-        </div>
-      </div>
-    `).join('') + '<button type="button" id="grade-exam-btn" class="btn-gold">تصحيح الامتحان</button>';
-
-    document.getElementById('grade-exam-btn').addEventListener('click', () => {
-      let correct = 0;
-      qs.forEach((q, qi) => {
-        const sel = document.querySelector(`input[name="q${qi}"]:checked`);
-        if (sel && parseInt(sel.value, 10) === q.c) correct++;
-      });
-      const pct = Math.round((correct / qs.length) * 100);
-      if (pct >= 80) {
-        state.examsPassed[idx] = true;
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-        box.innerHTML = `<div class="day-card done">ممتاز! نتيجتك ${pct}\% — تم اعتماد الامتحان ${idx + 1}.</div>`;
-      } else {
-        box.innerHTML = `<div class="day-card" style="border-right-color:var(--bad);">نتيجتك ${pct}% — تحتاج 80% على الأقل. راجع خطتك وأعد المحاولة!</div>`;
-      }
-      renderExams();
-    });
-  }
-
-  document.getElementById('reset-btn').addEventListener('click', () => {
-    if (confirm('هل أنت متأكد من مسح كل البيانات والبدء بخطة جديدة؟')) {
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      state = null;
-      showScreen('setup-screen');
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Haydara Jabbour | معهد اللغة الألمانية الذكي</title>
-  <style>
-    :root {
-      --gold: #f5c542;
-      --gold-light: #ffe082;
-      --gold-dark: #b8860b;
-      --bg-dark: #070b14;
       --card: rgba(15, 23, 42, 0.88);
-      --border: rgba(245, 197, 66, 0.4);
+      --border: rgba(245, 197, 66, 0.42);
       --text: #f8fafc;
       --muted: #cbd5e1;
       --ok: #22c55e;
@@ -594,13 +36,20 @@
     }
 
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 16px rgba(245, 197, 66, 0.25); }
-      50% { box-shadow: 0 0 32px rgba(245, 197, 66, 0.65); }
+      0%, 100% { box-shadow: 0 0 16px rgba(245, 197, 66, 0.28); }
+      50% { box-shadow: 0 0 34px rgba(245, 197, 66, 0.72); }
+    }
+
+    @keyframes goldShimmer {
+      0% { filter: brightness(1); }
+      50% { filter: brightness(1.35); }
+      100% { filter: brightness(1); }
     }
 
     .gold-text {
       color: var(--gold-light);
-      text-shadow: 0 0 14px rgba(245, 197, 66, 0.45);
+      text-shadow: 0 0 16px rgba(245, 197, 66, 0.55);
+      animation: goldShimmer 3.2s ease-in-out infinite;
     }
 
     .container { max-width: 980px; margin: 0 auto; padding: 18px; }
@@ -617,7 +66,10 @@
       padding: 20px;
     }
 
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .card {
       background: var(--card);
@@ -626,7 +78,7 @@
       border-radius: 20px;
       padding: 20px;
       margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
     .btn-gold {
@@ -669,13 +121,12 @@
       border: 1px solid var(--gold);
       background: rgba(245, 197, 66, 0.14);
       color: var(--gold-light);
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      animation: pulseGlow 2.8s infinite;
+      animation: pulseGlow 2.6s infinite, goldShimmer 3.2s ease-in-out infinite;
     }
 
-    label { display: block; margin: 12px 0 6px;
-            label { display: block; margin: 12px 0 6px; color: var(--gold-light); font-weight: 700; }
+    label { display: block; margin: 12px 0 6px; color: var(--gold-light); font-weight: 700; }
     select, input {
       width: 100%;
       padding: 11px;
@@ -698,7 +149,7 @@
       cursor: pointer;
     }
     .nav-btn.active, .nav-btn:hover {
-      background: linear-gradient(135deg, rgba(245,197,66,0.32), rgba(184,134,11,0.22));
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.32), rgba(184, 134, 11, 0.22));
       border-color: var(--gold);
       color: #fff;
     }
@@ -707,10 +158,11 @@
       border-right: 4px solid var(--gold);
       padding: 14px;
       margin-bottom: 12px;
-      background: rgba(255,255,255,0.04);
+      background: rgba(255, 255, 255, 0.04);
       border-radius: 12px;
     }
-    .day-card.done { border-right-color: var(--ok); opacity: 0.9; }
+    .day-card.done { border-right-color: var(--ok); opacity: 0.92; }
+
     .word-row {
       display: flex;
       justify-content: space-between;
@@ -720,14 +172,24 @@
       padding: 10px;
       margin-bottom: 8px;
       border-radius: 10px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(245, 197, 66, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(245, 197, 66, 0.22);
     }
-    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(245,197,66,0.2); color: var(--gold-light); }
-    .badge.ok { background: rgba(34,197,94,0.22); color: #86efac; }
-    .badge.lock { background: rgba(239,68,68,0.22); color: #fca5a5; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(245, 197, 66, 0.2);
+      color: var(--gold-light);
+    }
+    .badge.ok { background: rgba(34, 197, 94, 0.22); color: #86efac; }
+    .badge.lock { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .progress-wrap { background: rgba(255,255,255,0.1); border-radius: 999px; height: 12px; overflow: hidden; margin: 10px 0; }
+    .progress-wrap { background: rgba(255, 255, 255, 0.1); border-radius: 999px; height: 12px; overflow: hidden; margin: 10px 0; }
     .progress-bar { height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); width: 0%; transition: width 0.35s; }
   </style>
 </head>
@@ -736,8 +198,8 @@
 <div class="container">
   <section id="splash-screen" class="screen active">
     <h1 class="gold-text" style="font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 12px;">أهلاً بك في عالم الإتقان اللغوي</h1>
-    <p style="font-size: 1.08rem; color: var(--muted); max-width: 640px; line-height: 1.8;">
-      نساعدك على الوصول إلى المستوى المطلوب في اللغة الألمانية بأسهل الطرق وأدق الإمكانيات — بخطة ذكية يومية، قواعد منظمة، وتقييم صارم يضمن لك التأسيس الحقيقي.
+    <p style="font-size: 1.08rem; color: var(--muted); max-width: 650px; line-height: 1.85;">
+      نساعدك للوصول إلى المستوى اللغوي المطلوب بأسهل الطرق وأدق الإمكانيات — خطة يومية ذكية مرتبطة بالذكاء الاصطناعي، قواعد متدرجة، تسميع يومي وأسبوعي، و3 امتحانات صارمة للترقية.
     </p>
     <div style="margin-top: 24px;">
       <button type="button" id="start-btn" class="btn-gold">ابدأ رحلتك الآن</button>
@@ -747,8 +209,8 @@
 
   <section id="setup-screen" class="screen">
     <div class="card">
-      <h2 class="gold-text" style="margin-top:0">إعداد خطتك الدراسية الذكية</h2>
-      <p style="color:var(--muted)">أجب عن الأسئلة ليتم بناء جدولك اليومي والتفاعلي تلقائياً:</p>
+      <h2 class="gold-text" style="margin-top:0">إعداد خطتك الذكية</h2>
+      <p style="color:var(--muted)">حدد معطياتك ليقوم النظام ببناء خطتك اليومية والأسبوعية وتوزيع الساعات تلقائياً:</p>
 
       <label>1. ما مستواك في اللغة حالياً؟</label>
       <select id="in-level">
@@ -760,7 +222,7 @@
         <option value="B1.2">B1.2 — متوسط متقدم</option>
       </select>
 
-      <label>2. ما المستوى الذي تريد الوصول إليه؟</label>
+      <label>2. ما الهدف المطلوب؟</label>
       <select id="in-goal">
         <option value="A1.2">إتقان A1.2</option>
         <option value="A2.2">إتقان A2.2</option>
@@ -770,11 +232,276 @@
 
       <div class="grid-2">
         <div>
-          <label>3. كم شهراً تضع في بالك؟</label>
+          <label>3. كم شهر حاطت ببالك؟</label>
           <input type="number" id="in-months" min="1" max="18" value="2" />
         </div>
         <div>
-          <label>4. كم يوماً تستطيع الدراسة بالأسبوع؟</label
-</script>
-</body>
-</html>        
+          <label>4. كم يوم بتقدر تدرس بالأسبوع؟</label>
+          <input type="number" id="in-days" min="2" max="7" value="5" />
+        </div>
+      </div>
+
+      <label>5. كم ساعة بتقدر تدرس باليوم؟</label>
+      <input type="number" id="in-hours" min="1" max="8" value="3" />
+
+      <div id="ai-recommendation" class="day-card" style="margin-top:14px; color:var(--gold-light); font-size:14px;"></div>
+
+      <div style="margin-top:18px;">
+        <button type="button" id="save-plan-btn" class="btn-gold">توليد الخطة والبدء</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="app-screen" class="screen">
+    <div class="top-bar">
+      <div>
+        <h2 style="margin:0" class="gold-text">معهد اللغة الألمانية الذكي</h2>
+        <div id="plan-summary" style="color:var(--muted); font-size:13px;"></div>
+      </div>
+      <button type="button" id="reset-btn" class="btn-danger">مسح البيانات</button>
+    </div>
+
+    <div class="nav-grid">
+      <button type="button" class="nav-btn active" data-tab="tab-plan">📅 برنامج خطتك</button>
+      <button type="button" class="nav-btn" data-tab="tab-pron">🎤 مدقق النطق</button>
+      <button type="button" class="nav-btn" data-tab="tab-words">🧩 مهندس الكلمات</button>
+      <button type="button" class="nav-btn" data-tab="tab-exams">🔒 الامتحانات</button>
+    </div>
+
+    <div id="tab-plan" class="tab-content card">
+      <h3 class="gold-text" style="margin-top:0">خطتك اليومية والأسبوعية</h3>
+      <div id="overall-progress-text" style="font-size:14px; color:var(--muted);"></div>
+      <div class="progress-wrap"><div id="overall-progress-bar" class="progress-bar"></div></div>
+      <div id="plan-list" style="margin-top:14px;"></div>
+    </div>
+
+    <div id="tab-day-view" class="tab-content card" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h3 id="day-view-title" class="gold-text" style="margin:0"></h3>
+        <button type="button" id="back-to-plan-btn" class="btn-outline">↩ رجوع للخطة</button>
+      </div>
+      <div id="day-view-content"></div>
+    </div>
+
+    <div id="tab-pron" class="tab-content card" style="display:none;">
+      <h3 class="gold-text" style="margin-top:0">مدقق النطق</h3>
+      <p style="color:var(--muted)">انطق الجملة الألمانية لقياس المطابقة والزمن فوراً دون إعادة تشغيل صوتك:</p>
+      <div class="day-card">
+        <div style="font-size:1.2rem; font-weight:700;" id="target-phrase">Guten Tag, ich lerne Deutsch jeden Tag.</div>
+        <div style="color:var(--muted); margin-top:6px;" id="target-ar">الترجمة: طاب يومك، أنا أتعلم الألمانية كل يوم.</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <button type="button" id="pron-listen-btn" class="btn-outline">🔊 استماع</button>
+        <button type="button" id="pron-btn" class="btn-gold">بدء التقييم الصوتي</button>
+        <button type="button" id="next-phrase-btn" class="btn-outline">جملة أخرى</button>
+      </div>
+      <div id="pron-result" style="margin-top:14px; color:var(--gold-light); font-weight:700;"></div>
+    </div>
+
+    <div id="tab-words" class="tab-content card" style="display:none;">
+      <h3 class="gold-text" style="margin-top:0">مهندس الكلمات</h3>
+      <input type="text" id="word-search" placeholder="ابحث عن كلمة ألمانية أو معناها بالعربية..." style="margin-bottom:14px;" />
+      <div id="words-list"></div>
+    </div>
+
+    <div id="tab-exams" class="tab-content card" style="display:none;">
+      <h3 class="gold-text" style="margin-top:0">الامتحانات والترقية (3 امتحانات)</h3>
+      <p style="color:var(--muted)">المستوى التالي مقفول حتى تنجح في 3 امتحانات بمعدل 80% على الأقل. عند الرسوب يتم توجيهك للمراجعة.</p>
+      <div id="exam-status" style="margin-bottom:14px;"></div>
+      <div class="grid-2" id="exam-buttons"></div>
+      <div id="exam-box" style="margin-top:18px;"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const STORAGE_KEY = 'haydara_deutsch_final_v1';
+  const dayNames = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+  const dailyModules = [
+    {
+      grammarTitle: 'الحروف والأصوات + التعريف بالنفس',
+      grammarDesc: 'ä, ö, ü, ß + الضمائر الشخصية (ich, du, er, sie, wir, Sie) وموقع الفعل الثاني.',
+      words: [
+        { de: 'Guten Tag', ar: 'طاب يومك', ex: 'Guten Tag, ich heiße Rami.' },
+        { de: 'lernen', ar: 'يتعلم', ex: 'Ich lerne Deutsch jeden Tag.' },
+        { de: 'kommen', ar: 'يأتي', ex: 'Ich komme aus Syrien.' },
+        { de: 'der Name', ar: 'الاسم', ex: 'Mein Name ist Haydara.' }
+      ],
+      sentence: 'Hallo, ich lerne Deutsch und verstehe die Grundlagen.'
+    },
+    {
+      grammarTitle: 'تصريف sein و haben في الحاضر',
+      grammarDesc: 'sein: ich bin, du bist, er ist — haben: ich habe, du hast, er hat.',
+      words: [
+        { de: 'die Zeit', ar: 'الوقت', ex: 'Ich habe heute drei Stunden Zeit.' },
+        { de: 'das Buch', ar: 'الكتاب', ex: 'Das Buch ist sehr nützlich.' },
+        { de: 'verstehen', ar: 'يفهم', ex: 'Jetzt verstehe ich die Regel.' },
+        { de: 'sprechen', ar: 'يتكلم', ex: 'Ich spreche ein bisschen Deutsch.' }
+      ],
+      sentence: 'Ich habe ein Buch und bin bereit für die Prüfung.'
+    },
+    {
+      grammarTitle: 'أدوات التعريف der / die / das',
+      grammarDesc: 'der للمذكر، die للمؤنث والجمع، das للمحايد. احفظ الاسم مع أداته دائماً.',
+      words: [
+        { de: 'der Tisch', ar: 'الطاولة', ex: 'Der Tisch steht im Zimmer.' },
+        { de: 'die Schule', ar: 'المدرسة', ex: 'Ich gehe in die Schule.' },
+        { de: 'das Haus', ar: 'المنزل', ex: 'Das Haus ist groß.' },
+        { de: 'die Arbeit', ar: 'العمل', ex: 'Die Arbeit beginnt um acht Uhr.' }
+      ],
+      sentence: 'Das Haus ist schön und die Arbeit ist wichtig.'
+    },
+    {
+      grammarTitle: 'الأسئلة بـ W-Fragen + التسميع الأسبوعي',
+      grammarDesc: 'Wer, Was, Wo, Woher, Wann, Wie, Warum — مراجعة وتسميع شامل لنهاية الأسبوع.',
+      words: [
+        { de: 'woher', ar: 'من أين', ex: 'Woher kommen Sie?' },
+        { de: 'wann', ar: 'متى', ex: 'Wann beginnt die Prüfung?' },
+        { de: 'warum', ar: 'لماذا', ex: 'Warum lernst du Deutsch?' },
+        { de: 'das Ziel', ar: 'الهدف', ex: 'Mein Ziel ist das Niveau B1.' }
+      ],
+      sentence: 'Wann lernst du Deutsch und was ist dein Ziel?'
+    }
+  ];
+
+  const phrases = [
+    { de: 'Guten Tag, ich lerne Deutsch jeden Tag.', ar: 'طاب يومك، أنا أتعلم الألمانية كل يوم.' },
+    { de: 'Woher kommen Sie und was machen Sie beruflich?', ar: 'من أين أنت وماذا تعمل؟' },
+    { de: 'Ich möchte meine Aussprache deutlich verbessern.', ar: 'أريد تحسين نطقي بشكل واضح.' }
+  ];
+  let phraseIdx = 0;
+
+  const allWords = dailyModules.flatMap(m => m.words);
+
+  const examQuestions = [
+    [
+      { q: 'Ich ___ aus Syrien.', a: ['kommen', 'komme', 'kommst'], c: 1 },
+      { q: 'أداة تعريف كلمة Haus:', a: ['der', 'die', 'das'], c: 2 },
+      { q: 'جملة صحيحة نحوياً:', a: ['Ich gehe heute Schule.', 'Ich gehe heute in die Schule.', 'Heute ich gehe Schule.'], c: 1 }
+    ],
+    [
+      { q: 'معنى كلمة die Zeit:', a: ['الكتاب', 'الوقت', 'الهدف'], c: 1 },
+      { q: 'تصريف haben مع du:', a: ['hast', 'hat', 'haben'], c: 0 },
+      { q: 'أداة السؤال عن المكان:', a: ['Wer', 'Wo', 'Wann'], c: 1 }
+    ],
+    [
+      { q: 'نفي الاسم في الألمانية غالباً:', a: ['nicht', 'kein / keine', 'nein'], c: 1 },
+      { q: 'مقابل "أنا أريد":', a: ['Ich möchte / will', 'Ich bin', 'Ich habe'], c: 0 },
+      { q: 'جمع كلمة das Ziel:', a: ['die Zielen', 'die Ziele', 'der Ziel'], c: 1 }
+    ]
+  ];
+
+  let state = null;
+  try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) { state = null; }
+
+  function updateRecommendation() {
+    const level = document.getElementById('in-level').value;
+    const goal = document.getElementById('in-goal').value;
+    const months = Math.max(1, parseInt(document.getElementById('in-months').value, 10) || 2);
+    const days = Math.max(2, Math.min(7, parseInt(document.getElementById('in-days').value, 10) || 5));
+    const hours = Math.max(1, Math.min(8, parseInt(document.getElementById('in-hours').value, 10) || 3));
+    const totalHours = months * 4 * days * hours;
+    const suggestedDaily = totalHours < 140 ? Math.max(hours, 4) : hours;
+    document.getElementById('ai-recommendation').textContent =
+      `تقدير النظام للانتقال من ${level} إلى ${goal} خلال ${months} شهر: إجمالي ${totalHours} ساعة تقريباً — يُنصح بـ ${suggestedDaily} ساعات/يوم مع تسميع يومي وأسبوعي.`;
+  }
+
+  ['in-level', 'in-goal', 'in-months', 'in-days', 'in-hours'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateRecommendation);
+    document.getElementById(id).addEventListener('change', updateRecommendation);
+  });
+  updateRecommendation();
+
+  function speakGerman(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'de-DE';
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+    document.getElementById(tabId).style.display = 'block';
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+    });
+  }
+
+  document.getElementById('start-btn').addEventListener('click', () => {
+    if (state && state.level) {
+      renderApp();
+      showScreen('app-screen');
+      switchTab('tab-plan');
+    } else {
+      showScreen('setup-screen');
+    }
+  });
+
+  document.getElementById('save-plan-btn').addEventListener('click', () => {
+    const level = document.getElementById('in-level').value;
+    const goal = document.getElementById('in-goal').value;
+    const months = Math.max(1, parseInt(document.getElementById('in-months').value, 10) || 2);
+    const daysPerWeek = Math.max(2, Math.min(7, parseInt(document.getElementById('in-days').value, 10) || 5));
+    const hoursPerDay = Math.max(1, Math.min(8, parseInt(document.getElementById('in-hours').value, 10) || 3));
+
+    const totalDays = Math.min(months * 4 * daysPerWeek, 28);
+    const schedule = [];
+    const today = new Date();
+    let offset = 0;
+
+    while (schedule.length < totalDays && offset < 120) {
+      const d = new Date(today);
+      d.setDate(today.getDate() + offset);
+      offset++;
+      if (daysPerWeek < 7 && d.getDay() === 5 && schedule.length % 5 === 4) continue;
+      const isWeeklyReview = (schedule.length + 1) % daysPerWeek === 0;
+      schedule.push({
+        dayName: dayNames[d.getDay()],
+        date: d.toLocaleDateString('ar-SY'),
+        hours: hoursPerDay,
+        moduleIdx: isWeeklyReview ? 3 : schedule.length % 3,
+        isWeeklyReview,
+        done: false
+      });
+    }
+
+    state = { level, goal, months, daysPerWeek, hoursPerDay, schedule, examsPassed: [false, false, false] };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    renderApp();
+    showScreen('app-screen');
+    switchTab('tab-plan');
+  });
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+  });
+
+  document.getElementById('back-to-plan-btn').addEventListener('click', () => switchTab('tab-plan'));
+
+  function openDayView(idx) {
+    const item = state.schedule[idx];
+    const mod = dailyModules[item.moduleIdx];
+    const gHours = (item.hours * 0.35).toFixed(1);
+    const vHours = (item.hours * 0.35).toFixed(1);
+    const pHours = (item.hours * 0.30).toFixed(1);
+
+    document.getElementById('day-view-title').textContent =
+      `${item.dayName} - ${item.date} (${item.hours} ساعات${item.isWeeklyReview ? ' • تسميع أسبوعي' : ''})`;
+
+    const content = document.getElementById('day-view-content');
+    content.innerHTML = `
+      <div class="day-card">
+        <strong class="gold-text">قواعد اليوم (${gHours} س): ${mod.grammarTitle}</strong>
+        <p style="margin:6px 0 0; color:var(--muted);">${mod.grammarDesc}</p>
+      </div>
+      <div class="day-card">
+        <strong class="gold-text">مفردات اليوم (${vHours} س)</strong>
+        <div style="margin-top
