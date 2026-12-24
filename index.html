@@ -485,4 +485,44 @@
     const box = document.getElementById('exam-box');
     box.innerHTML = qs.map((q, qi) => `
       <div class="day-card">
-        
+          <div class="day-card">
+        <div><strong>${qi + 1}.${q.q}</strong></div>
+        <div style="margin-top:8px;">
+          ${q.a.map((opt, oi) => `
+            <label style="display:inline-block; margin-left:14px; font-weight:normal; color:var(--text);">
+              <input type="radio" name="q${qi}" value="${oi}" style="width:auto;" /> ${opt}
+            </label>
+          `).join('')}
+        </div>
+      </div>
+    `).join('') + '<button type="button" id="grade-exam-btn" class="btn-gold">تصحيح الامتحان</button>';
+
+    document.getElementById('grade-exam-btn').addEventListener('click', () => {
+      let correct = 0;
+      qs.forEach((q, qi) => {
+        const sel = document.querySelector(`input[name="q${qi}"]:checked`);
+        if (sel && parseInt(sel.value, 10) === q.c) correct++;
+      });
+      const pct = Math.round((correct / qs.length) * 100);
+      if (pct >= 80) {
+        state.examsPassed[idx] = true;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        box.innerHTML = `<div class="day-card done">ممتاز! نتيجتك ${pct}\% — تم اعتماد الامتحان ${idx + 1}.</div>`;
+      } else {
+        box.innerHTML = `<div class="day-card" style="border-right-color:var(--bad);">نتيجتك ${pct}% — تحتاج 80% على الأقل. راجع خطتك وأعد المحاولة!</div>`;
+      }
+      renderExams();
+    });
+  }
+
+  document.getElementById('reset-btn').addEventListener('click', () => {
+    if (confirm('هل أنت متأكد من مسح كل البيانات والبدء بخطة جديدة؟')) {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = null;
+      showScreen('setup-screen');
+    }
+  });
+</script>
+</body>
+</html>
+    
