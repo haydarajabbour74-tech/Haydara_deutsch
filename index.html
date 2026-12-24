@@ -555,9 +555,226 @@
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       state = null;
       showScreen('setup-screen');
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haydara Jabbour | معهد اللغة الألمانية الذكي</title>
+  <style>
+    :root {
+      --gold: #f5c542;
+      --gold-light: #ffe082;
+      --gold-dark: #b8860b;
+      --bg-dark: #070b14;
+      --card: rgba(15, 23, 42, 0.88);
+      --border: rgba(245, 197, 66, 0.4);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --ok: #22c55e;
+      --bad: #ef4444;
     }
-  });
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: linear-gradient(-45deg, #070b14, #1e1b4b, #0f172a, #3b0764, #042f2e);
+      background-size: 400% 400%;
+      animation: auroraBG 14s ease infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes auroraBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 16px rgba(245, 197, 66, 0.25); }
+      50% { box-shadow: 0 0 32px rgba(245, 197, 66, 0.65); }
+    }
+
+    .gold-text {
+      color: var(--gold-light);
+      text-shadow: 0 0 14px rgba(245, 197, 66, 0.45);
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 18px; }
+
+    .screen { display: none; animation: fadeIn 0.3s ease; }
+    .screen.active { display: block; }
+    #splash-screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 90vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: #0b1120;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      animation: pulseGlow 3s infinite;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid #ef4444;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .founder-badge {
+      margin-top: 24px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(245, 197, 66, 0.14);
+      color: var(--gold-light);
+      font-size: 1.1rem;
+      font-weight: 800;
+      animation: pulseGlow 2.8s infinite;
+    }
+
+    label { display: block; margin: 12px 0 6px;
+            label { display: block; margin: 12px 0 6px; color: var(--gold-light); font-weight: 700; }
+    select, input {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.92);
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .nav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .nav-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn.active, .nav-btn:hover {
+      background: linear-gradient(135deg, rgba(245,197,66,0.32), rgba(184,134,11,0.22));
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    .day-card {
+      border-right: 4px solid var(--gold);
+      padding: 14px;
+      margin-bottom: 12px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 12px;
+    }
+    .day-card.done { border-right-color: var(--ok); opacity: 0.9; }
+    .word-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(245, 197, 66, 0.2);
+    }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(245,197,66,0.2); color: var(--gold-light); }
+    .badge.ok { background: rgba(34,197,94,0.22); color: #86efac; }
+    .badge.lock { background: rgba(239,68,68,0.22); color: #fca5a5; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .progress-wrap { background: rgba(255,255,255,0.1); border-radius: 999px; height: 12px; overflow: hidden; margin: 10px 0; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); width: 0%; transition: width 0.35s; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <section id="splash-screen" class="screen active">
+    <h1 class="gold-text" style="font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 12px;">أهلاً بك في عالم الإتقان اللغوي</h1>
+    <p style="font-size: 1.08rem; color: var(--muted); max-width: 640px; line-height: 1.8;">
+      نساعدك على الوصول إلى المستوى المطلوب في اللغة الألمانية بأسهل الطرق وأدق الإمكانيات — بخطة ذكية يومية، قواعد منظمة، وتقييم صارم يضمن لك التأسيس الحقيقي.
+    </p>
+    <div style="margin-top: 24px;">
+      <button type="button" id="start-btn" class="btn-gold">ابدأ رحلتك الآن</button>
+    </div>
+    <div class="founder-badge">Haydara Jabbour</div>
+  </section>
+
+  <section id="setup-screen" class="screen">
+    <div class="card">
+      <h2 class="gold-text" style="margin-top:0">إعداد خطتك الدراسية الذكية</h2>
+      <p style="color:var(--muted)">أجب عن الأسئلة ليتم بناء جدولك اليومي والتفاعلي تلقائياً:</p>
+
+      <label>1. ما مستواك في اللغة حالياً؟</label>
+      <select id="in-level">
+        <option value="A1.1">A1.1 — مبتدئ من الصفر</option>
+        <option value="A1.2">A1.2 — مبتدئ متقدم</option>
+        <option value="A2.1">A2.1 — أساسي أول</option>
+        <option value="A2.2">A2.2 — أساسي ثاني</option>
+        <option value="B1.1">B1.1 — متوسط أول</option>
+        <option value="B1.2">B1.2 — متوسط متقدم</option>
+      </select>
+
+      <label>2. ما المستوى الذي تريد الوصول إليه؟</label>
+      <select id="in-goal">
+        <option value="A1.2">إتقان A1.2</option>
+        <option value="A2.2">إتقان A2.2</option>
+        <option value="B1.1">إتقان B1.1</option>
+        <option value="B1.2">إتقان B1.2 (شامل)</option>
+      </select>
+
+      <div class="grid-2">
+        <div>
+          <label>3. كم شهراً تضع في بالك؟</label>
+          <input type="number" id="in-months" min="1" max="18" value="2" />
+        </div>
+        <div>
+          <label>4. كم يوماً تستطيع الدراسة بالأسبوع؟</label
 </script>
 </body>
-</html>
-
+</html>        
