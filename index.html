@@ -208,7 +208,7 @@
   <section id="splash-screen" class="screen active">
     <h1 class="gold-text" style="font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 12px;">أهلاً بك في عالم الإتقان اللغوي</h1>
     <p style="font-size: 1.08rem; color: var(--muted); max-width: 650px; line-height: 1.85;">
-      خطة يومية ذكية لتعلّم اللغة الألمانية حتى مستوى C1، قواعد منظمة، مفردات مع نطق واستماع وبحث، مدقق نطق فوري، و3 امتحانات مقفولة للترقية.
+      خطة يومية ذكية لتعلّم اللغة الألمانية من A1 حتى C1 مروراً بـ B2، قواعد منظمة، مفردات مع نطق واستماع وبحث، مدقق نطق فوري، و3 امتحانات مقفولة للترقية.
     </p>
     <div style="margin-top: 24px;">
       <button type="button" id="start-btn" class="btn-gold">ابدأ رحلتك الآن</button>
@@ -229,6 +229,8 @@
         <option value="A2.2">A2.2 — أساسي ثاني</option>
         <option value="B1.1">B1.1 — متوسط أول</option>
         <option value="B1.2">B1.2 — متوسط متقدم</option>
+        <option value="B2.1">B2.1 — فوق المتوسط أول</option>
+        <option value="B2.2">B2.2 — فوق المتوسط ثاني</option>
         <option value="C1.1">C1.1 — متقدم أول</option>
         <option value="C1.2">C1.2 — متقدم ثاني</option>
       </select>
@@ -237,8 +239,9 @@
       <select id="in-goal">
         <option value="A1.2">إتقان A1.2</option>
         <option value="A2.2">إتقان A2.2</option>
-        <option value="B1.1">إتقان B1.1</option>
         <option value="B1.2">إتقان B1.2</option>
+        <option value="B2.1">إتقان B2.1</option>
+        <option value="B2.2">إتقان B2.2</option>
         <option value="C1.1">إتقان C1.1</option>
         <option value="C1.2">إتقان C1.2 (شامل)</option>
       </select>
@@ -246,7 +249,7 @@
       <div class="grid-2">
         <div>
           <label>3. كم شهراً؟</label>
-          <input type="number" id="in-months" min="1" max="18" value="2" />
+          <input type="number" id="in-months" min="1" max="24" value="6" />
         </div>
         <div>
           <label>4. كم يوماً بالأسبوع؟</label>
@@ -255,7 +258,7 @@
       </div>
 
       <label>5. كم ساعة باليوم؟</label>
-      <input type="number" id="in-hours" min="1" max="8" value="3" />
+      <input type="number" id="in-hours" min="1" max="8" value="4" />
 
       <div id="ai-recommendation" class="day-card" style="margin-top:14px; color:var(--gold-light); font-size:14px;"></div>
 
@@ -331,14 +334,15 @@
   </footer>
 </div>
 <script>
-  const STORAGE_KEY = 'haydara_deutsch_c1_v1';
+  const STORAGE_KEY = 'haydara_deutsch_b2_c1_v1';
   const dayNames = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
   const levelRank = {
     'A1.1': 1, 'A1.2': 2,
     'A2.1': 3, 'A2.2': 4,
     'B1.1': 5, 'B1.2': 6,
-    'C1.1': 7, 'C1.2': 8
+    'B2.1': 7, 'B2.2': 8,
+    'C1.1': 9, 'C1.2': 10
   };
 
   const dailyModules = [
@@ -354,24 +358,24 @@
       sentence: 'Hallo, ich lerne Deutsch und verstehe die Grundlagen.'
     },
     {
-      grammarTitle: 'تصريف sein و haben في الحاضر',
-      grammarDesc: 'sein: ich bin, du bist, er ist — haben: ich habe, du hast, er hat.',
+      grammarTitle: 'الجمل المركبة والربط في B2',
+      grammarDesc: 'أدوات الربط (obwohl, trotzdem, während, sodass) والمبني للمجهول مع الأفعال الناقصة.',
       words: [
-        { de: 'die Zeit', ar: 'الوقت', ex: 'Ich habe heute drei Stunden Zeit.' },
-        { de: 'das Buch', ar: 'الكتاب', ex: 'Das Buch ist sehr nützlich.' },
-        { de: 'verstehen', ar: 'يفهم', ex: 'Jetzt verstehe ich die Regel.' },
-        { de: 'sprechen', ar: 'يتكلم', ex: 'Ich spreche ein bisschen Deutsch.' }
+        { de: 'die Voraussetzung', ar: 'الشرط المسبق', ex: 'Gute Kenntnisse sind eine Voraussetzung.' },
+        { de: 'beeinflussen', ar: 'يؤثر في', ex: 'Das beeinflusst die Entscheidung.' },
+        { de: 'nachhaltig', ar: 'مستدام', ex: 'Wir suchen eine nachhaltige Lösung.' },
+        { de: 'die Stellungnahme', ar: 'إبداء الرأي', ex: 'Die Stellungnahme war sachlich.' }
       ],
-      sentence: 'Ich habe ein Buch und bin bereit für die Prüfung.'
+      sentence: 'Obwohl das Thema komplex ist, argumentieren wir klar.'
     },
     {
       grammarTitle: 'الربط الأكاديمي والنصوص المتقدمة (C1)',
       grammarDesc: 'استخدام Funktionsverbgefüge وأدوات الربط (insofern, dementsprechend, ungeachtet) بدقة.',
       words: [
-        { de: 'die Voraussetzung', ar: 'الشرط المسبق', ex: 'Sprachkompetenz ist eine wichtige Voraussetzung.' },
         { de: 'erörtern', ar: 'يناقش بعمق', ex: 'Wir erörtern das Thema sachlich.' },
-        { de: 'nachhaltig', ar: 'مستدام', ex: 'Eine nachhaltige Methode spart Zeit.' },
-        { de: 'die Schlussfolgerung', ar: 'الاستنتاج', ex: 'Die Schlussfolgerung ist eindeutig.' }
+        { de: 'die Schlussfolgerung', ar: 'الاستنتاج', ex: 'Die Schlussfolgerung ist eindeutig.' },
+        { de: 'maßgeblich', ar: 'حاسم / جوهري', ex: 'Das ist ein maßgeblicher Faktor.' },
+        { de: 'plausibel', ar: 'مقنع / منطقي', ex: 'Die Argumentation ist plausibel.' }
       ],
       sentence: 'Ungeachtet der Komplexität lässt sich das Thema strukturiert erörtern.'
     },
@@ -390,7 +394,7 @@
 
   const phrases = [
     { de: 'Guten Tag, ich lerne Deutsch jeden Tag.', ar: 'طاب يومك، أنا أتعلم الألمانية كل يوم.' },
-    { de: 'Woher kommen Sie und was machen Sie beruflich?', ar: 'من أين أنت وماذا تعمل؟' },
+    { de: 'Obwohl das Thema komplex ist, argumentieren wir klar.', ar: 'رغم أن الموضوع معقد، نناقشه بوضوح.' },
     { de: 'Ungeachtet der Komplexität lässt sich das Thema strukturiert erörtern.', ar: 'بغض النظر عن التعقيد، يمكن مناقشة الموضوع ببنية واضحة.' }
   ];
   let phraseIdx = 0;
@@ -404,12 +408,12 @@
       { q: 'جملة صحيحة نحوياً:', a: ['Ich gehe heute Schule.', 'Ich gehe heute in die Schule.', 'Heute ich gehe Schule.'], c: 1 }
     ],
     [
-      { q: 'معنى كلمة die Zeit:', a: ['الكتاب', 'الوقت', 'الهدف'], c: 1 },
-      { q: 'تصريف haben مع du:', a: ['hast', 'hat', 'haben'], c: 0 },
-      { q: 'أداة السؤال عن المكان:', a: ['Wer', 'Wo', 'Wann'], c: 1 }
+      { q: 'معنى كلمة die Stellungnahme في B2:', a: ['إبداء الرأي', 'الرحلة', 'الميزانية'], c: 0 },
+      { q: 'أداة ربط تعني "رغم أن":', a: ['obwohl', 'deshalb', 'sonst'], c: 0 },
+      { q: 'تصريف haben مع du:', a: ['hast', 'hat', 'haben'], c: 0 }
     ],
     [
-      { q: 'معنى كلمة die Voraussetzung في C1:', a: ['الشرط المسبق', 'الرحلة', 'الميزانية'], c: 0 },
+      { q: 'معنى كلمة maßgeblich في C1:', a: ['حاسم / جوهري', 'مؤقت', 'عشوائي'], c: 0 },
       { q: 'مقابل "أنا أريد":', a: ['Ich möchte / will', 'Ich bin', 'Ich habe'], c: 0 },
       { q: 'جمع كلمة das Ziel:', a: ['die Zielen', 'die Ziele', 'der Ziel'], c: 1 }
     ]
@@ -421,20 +425,25 @@
   function updateRecommendation() {
     const level = document.getElementById('in-level').value;
     const goal = document.getElementById('in-goal').value;
-    const months = Math.max(1, parseInt(document.getElementById('in-months').value, 10) || 2);
+    const months = Math.max(1, parseInt(document.getElementById('in-months').value, 10) || 6);
     const days = Math.max(2, Math.min(7, parseInt(document.getElementById('in-days').value, 10) || 5));
-    const hours = Math.max(1, Math.min(8, parseInt(document.getElementById('in-hours').value, 10) || 3));
+    const hours = Math.max(1, Math.min(8, parseInt(document.getElementById('in-hours').value, 10) || 4));
 
     const totalHours = months * 4 * days * hours;
-    const gap = Math.max(1, (levelRank[goal] || 6) - (levelRank[level] || 1));
+    const gap = Math.max(1, (levelRank[goal] || 8) - (levelRank[level] || 1));
     const recommendedHours = gap * 95;
     const suggestedDaily = totalHours < recommendedHours
       ? Math.min(8, Math.max(hours, Math.ceil(recommendedHours / Math.max(1, months * 4 * days))))
       : hours;
 
-    const c1Note = goal.startsWith('C1') ? ' — مسار C1 يتطلب تركيزاً أعلى على النصوص الأكاديمية والربط المتقدم.' : '';
+    const note = goal.startsWith('C1')
+      ? ' — مسار B2 ثم C1 يتطلب تركيزاً أعلى على النصوص الأكاديمية والربط المتقدم.'
+      : goal.startsWith('B2')
+        ? ' — مسار B2 يركّز على الحجاج والربط بين الجمل.'
+        : '';
+
     document.getElementById('ai-recommendation').textContent =
-      `تقدير الخطة من ${level} إلى ${goal} خلال ${months} شهر: إجمالي ${totalHours} ساعة (المقترح ~${recommendedHours} ساعة) — يُنصح بـ ${suggestedDaily} ساعات/يوم${c1Note}.`;
+      `تقدير الخطة من ${level} إلى ${goal} خلال ${months} شهر: إجمالي ${totalHours} ساعة (المقترح ~${recommendedHours} ساعة) — يُنصح بـ ${suggestedDaily} ساعات/يوم${note}.`;
   }
 
   ['in-level', 'in-goal', 'in-months', 'in-days', 'in-hours'].forEach(id => {
@@ -479,9 +488,9 @@
   document.getElementById('save-plan-btn').addEventListener('click', () => {
     const level = document.getElementById('in-level').value;
     const goal = document.getElementById('in-goal').value;
-    const months = Math.max(1, parseInt(document.getElementById('in-months').value, 10) || 2);
+    const months = Math.max(1, parseInt(document.getElementById('in-months').value, 10) || 6);
     const daysPerWeek = Math.max(2, Math.min(7, parseInt(document.getElementById('in-days').value, 10) || 5));
-    const hoursPerDay = Math.max(1, Math.min(8, parseInt(document.getElementById('in-hours').value, 10) || 3));
+    const hoursPerDay = Math.max(1, Math.min(8, parseInt(document.getElementById('in-hours').value, 10) || 4));
 
     const totalDays = Math.min(months * 4 * daysPerWeek, 28);
     const schedule = [];
