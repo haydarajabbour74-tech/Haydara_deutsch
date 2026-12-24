@@ -326,8 +326,7 @@
     <span class="gold-text" style="font-weight:800;">Haydara Jabbour</span> — معهد اللغة الألمانية الذكي • جميع الحقوق محفوظة
   </footer>
 </div>
-
-<script>
+  <script>
   const STORAGE_KEY = 'haydara_deutsch_v5';
   const dayNames = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
@@ -348,5 +347,332 @@
       grammarDesc: 'sein: ich bin, du bist, er ist — haben: ich habe, du hast, er hat.',
       words: [
         { de: 'die Zeit', ar: 'الوقت', ex: 'Ich habe heute drei Stunden Zeit.' },
-        { de: 'das Buch', ar: 'الكتاب', ex: 'Das
-        
+        { de: 'das Buch', ar: 'الكتاب', ex: 'Das Buch ist sehr nützlich.' },
+        { de: 'verstehen', ar: 'يفهم', ex: 'Jetzt verstehe ich die Regel.' },
+        { de: 'sprechen', ar: 'يتكلم', ex: 'Ich spreche ein bisschen Deutsch.' }
+      ],
+      sentence: 'Ich habe ein Buch und bin bereit für die Prüfung.'
+    },
+    {
+      grammarTitle: 'أدوات التعريف der / die / das',
+      grammarDesc: 'der للمذكر، die للمؤنث والجمع، das للمحايد. احفظ الاسم مع أداته دائماً.',
+      words: [
+        { de: 'der Tisch', ar: 'الطاولة', ex: 'Der Tisch steht im Zimmer.' },
+        { de: 'die Schule', ar: 'المدرسة', ex: 'Ich gehe in die Schule.' },
+        { de: 'das Haus', ar: 'المنزل', ex: 'Das Haus ist groß.' },
+        { de: 'die Arbeit', ar: 'العمل', ex: 'Die Arbeit beginnt um acht Uhr.' }
+      ],
+      sentence: 'Das Haus ist schön und die Arbeit ist wichtig.'
+    },
+    {
+      grammarTitle: 'الأسئلة بـ W-Fragen والتسميع الأسبوعي',
+      grammarDesc: 'Wer, Was, Wo, Woher, Wann, Wie, Warum — مراجعة وتسميع نهاية الأسبوع.',
+      words: [
+        { de: 'woher', ar: 'من أين', ex: 'Woher kommen Sie?' },
+        { de: 'wann', ar: 'متى', ex: 'Wann beginnt die Prüfung?' },
+        { de: 'warum', ar: 'لماذا', ex: 'Warum lernst du Deutsch?' },
+        { de: 'das Ziel', ar: 'الهدف', ex: 'Mein Ziel ist das Niveau B1.' }
+      ],
+      sentence: 'Wann lernst du Deutsch und was ist dein Ziel?'
+    }
+  ];
+
+  const phrases = [
+    { de: 'Guten Tag, ich lerne Deutsch jeden Tag.', ar: 'طاب يومك، أنا أتعلم الألمانية كل يوم.' },
+    { de: 'Woher kommen Sie und was machen Sie beruflich?', ar: 'من أين أنت وماذا تعمل؟' },
+    { de: 'Ich möchte meine Aussprache deutlich verbessern.', ar: 'أريد تحسين نطقي بشكل واضح.' }
+  ];
+  let phraseIdx = 0;
+
+  const allWords = dailyModules.flatMap(m => m.words);
+
+  const examQuestions = [
+    [
+      { q: 'Ich ___ aus Syrien.', a: ['kommen', 'komme', 'kommst'], c: 1 },
+      { q: 'أداة تعريف كلمة Haus:', a: ['der', 'die', 'das'], c: 2 },
+      { q: 'جملة صحيحة نحوياً:', a: ['Ich gehe heute Schule.', 'Ich gehe heute in die Schule.', 'Heute ich gehe Schule.'], c: 1 }
+    ],
+    [
+      { q: 'معنى كلمة die Zeit:', a: ['الكتاب', 'الوقت', 'الهدف'], c: 1 },
+      { q: 'تصريف haben مع du:', a: ['hast', 'hat', 'haben'], c: 0 },
+      { q: 'أداة السؤال عن المكان:', a: ['Wer', 'Wo', 'Wann'], c: 1 }
+    ],
+    [
+      { q: 'نفي الاسم في الألمانية غالباً:', a: ['nicht', 'kein / keine', 'nein'], c: 1 },
+      { q: 'مقابل "أنا أريد":', a: ['Ich möchte / will', 'Ich bin', 'Ich habe'], c: 0 },
+      { q: 'جمع كلمة das Ziel:', a: ['die Zielen', 'die Ziele', 'der Ziel'], c: 1 }
+    ]
+  ];
+
+  let state = null;
+  try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) { state = null; }
+
+  function updateRecommendation() {
+    const level = document.getElementById('in-level').value;
+    const goal = document.getElementById('in-goal').value;
+    const months = Math.max(1, parseInt(document.getElementById('in-months').value, 10) || 2);
+    const days = Math.max(2, Math.min(7, parseInt(document.getElementById('in-days').value, 10) || 5));
+    const hours = Math.max(1, Math.min(8, parseInt(document.getElementById('in-hours').value, 10) || 3));
+    const totalHours = months * 4 * days * hours;
+    const suggestedDaily = totalHours < 140 ? Math.max(hours, 4) : hours;
+    document.getElementById('ai-recommendation').textContent =
+      `تقدير الخطة من ${level} إلى ${goal} خلال ${months} شهر: إجمالي ${totalHours} ساعة تقريباً — يُنصح بـ ${suggestedDaily} ساعات/يوم.`;
+  }
+
+  ['in-level', 'in-goal', 'in-months', 'in-days', 'in-hours'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', updateRecommendation);
+    el.addEventListener('change', updateRecommendation);
+  });
+  updateRecommendation();
+
+  function speakGerman(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'de-DE';
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+    document.getElementById(tabId).style.display = 'block';
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+    });
+  }
+
+  document.getElementById('start-btn').addEventListener('click', () => {
+    if (state && state.level) {
+      renderApp();
+      showScreen('app-screen');
+      switchTab('tab-plan');
+    } else {
+      showScreen('setup-screen');
+    }
+  });
+
+  document.getElementById('save-plan-btn').addEventListener('click', () => {
+    const level = document.getElementById('in-level').value;
+    const goal = document.getElementById('in-goal').value;
+    const months = Math.max(1, parseInt(document.getElementById('in-months').value, 10) || 2);
+    const daysPerWeek = Math.max(2, Math.min(7, parseInt(document.getElementById('in-days').value, 10) || 5));
+    const hoursPerDay = Math.max(1, Math.min(8, parseInt(document.getElementById('in-hours').value, 10) || 3));
+
+    const totalDays = Math.min(months * 4 * daysPerWeek, 28);
+    const schedule = [];
+    const today = new Date();
+    let offset = 0;
+
+    while (schedule.length < totalDays && offset < 120) {
+      const d = new Date(today);
+      d.setDate(today.getDate() + offset);
+      offset++;
+      const isWeeklyReview = (schedule.length + 1) % daysPerWeek === 0;
+      schedule.push({
+        dayName: dayNames[d.getDay()],
+        date: d.toLocaleDateString('ar-SY'),
+        hours: hoursPerDay,
+        moduleIdx: isWeeklyReview ? 3 : schedule.length % 3,
+        isWeeklyReview,
+        done: false
+      });
+    }
+
+    state = { level, goal, months, daysPerWeek, hoursPerDay, schedule, examsPassed: [false, false, false] };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    renderApp();
+    showScreen('app-screen');
+    switchTab('tab-plan');
+  });
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+  });
+
+  document.getElementById('back-to-plan-btn').addEventListener('click', () => switchTab('tab-plan'));
+
+  function openDayView(idx) {
+    const item = state.schedule[idx];
+    const mod = dailyModules[item.moduleIdx];
+    const gHours = (item.hours * 0.35).toFixed(1);
+    const vHours = (item.hours * 0.35).toFixed(1);
+    const pHours = (item.hours * 0.30).toFixed(1);
+
+    document.getElementById('day-view-title').textContent =
+      `${item.dayName} - ${item.date} (${item.hours} ساعات${item.isWeeklyReview ? ' • تسميع أسبوعي' : ''})`;
+
+    const content = document.getElementById('day-view-content');
+    content.innerHTML =
+      `<div class="day-card"><strong class="gold-text">قواعد اليوم (${gHours} س): ${mod.grammarTitle}</strong><p style="margin:6px 0 0; color:var(--muted);">${mod.grammarDesc}</p></div>` +
+      `<div class="day-card"><strong class="gold-text">مفردات اليوم (${vHours} س)</strong><div style="margin-top:10px;" id="day-words-box"></div></div>` +
+      `<div class="day-card"><strong class="gold-text">الاستماع والتسميع (${pHours} س)</strong><div style="margin:8px 0; font-size:1.1rem; font-weight:700;">${mod.sentence}</div><button type="button" id="day-sentence-audio" class="btn-outline">🔊 استمع للجملة</button></div>` +
+      `<button type="button" id="day-complete-btn" class="btn-gold">${item.done ? 'تم إنجاز اليوم ✓' : 'تم — تسجيل التسميع'}</button>`;
+
+    const wb = document.getElementById('day-words-box');
+    mod.words.forEach(w => {
+      const row = document.createElement('div');
+      row.className = 'word-row';
+      row.innerHTML = `<div><strong>${w.de}</strong> <span style="color:var(--muted);">— ${w.ar}</span><div style="font-size:13px; color:var(--muted);">${w.ex}</div></div><button type="button" class="btn-outline">🔊 استماع</button>`;
+      row.querySelector('button').addEventListener('click', () => speakGerman(w.de));
+      wb.appendChild(row);
+    });
+
+    document.getElementById('day-sentence-audio').addEventListener('click', () => speakGerman(mod.sentence));
+    document.getElementById('day-complete-btn').addEventListener('click', () => {
+      state.schedule[idx].done = !state.schedule[idx].done;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      renderApp();
+      openDayView(idx);
+    });
+
+    switchTab('tab-day-view');
+  }
+
+  function renderWordsList(filterText = '') {
+    const q = filterText.trim().toLowerCase();
+    const filtered = allWords.filter(w => !q || w.de.toLowerCase().includes(q) || w.ar.includes(q));
+    const box = document.getElementById('words-list');
+    box.innerHTML = '';
+    if (!filtered.length) {
+      box.innerHTML = '<div style="color:var(--muted);">لا توجد كلمات مطابقة.</div>';
+      return;
+    }
+    filtered.forEach(w => {
+      const row = document.createElement('div');
+      row.className = 'word-row';
+      row.innerHTML = `<div><strong class="gold-text">${w.de}</strong> <span style="color:var(--muted);">— ${w.ar}</span><div style="font-size:13px; color:var(--muted);">${w.ex}</div></div><button type="button" class="btn-outline">🔊 استماع</button>`;
+      row.querySelector('button').addEventListener('click', () => speakGerman(w.de));
+      box.appendChild(row);
+    });
+  }
+
+  document.getElementById('word-search').addEventListener('input', (e) => renderWordsList(e.target.value));
+
+  function renderApp() {
+    if (!state) return;
+    document.getElementById('plan-summary').textContent =
+      `المستوى: ${state.level} → ${state.goal} | ${state.months} شهر | ${state.daysPerWeek} أيام/أسبوع | ${state.hoursPerDay} ساعات/يوم`;
+
+    const doneCount = state.schedule.filter(d => d.done).length;
+    const pct = state.schedule.length ? Math.round((doneCount / state.schedule.length) * 100) : 0;
+    document.getElementById('overall-progress-text').textContent = `الإنجاز: ${doneCount} من ${state.schedule.length} يوم (${pct}%)`;
+    document.getElementById('overall-progress-bar').style.width = pct + '%';
+
+    const list = document.getElementById('plan-list');
+    list.innerHTML = '';
+    state.schedule.forEach((item, idx) => {
+      const mod = dailyModules[item.moduleIdx];
+      const card = document.createElement('div');
+      card.className = `day-card ${item.done ? 'done' : ''}`;
+      card.innerHTML =
+        `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">` +
+        `<div><strong>${item.dayName} - ${item.date}</strong> <span class="badge">${item.hours} ساعات</span> ` +
+        `${item.isWeeklyReview ? '<span class="badge">تسميع أسبوعي</span>' : ''} ${item.done ? '<span class="badge ok">تم ✓</span>' : ''}</div>` +
+        `<button type="button" class="btn-gold" style="padding:7px 14px; font-size:13px;">دخول اليوم</button></div>` +
+        `<div style="margin-top:6px; font-size:14px; color:var(--muted);">المحور: ${mod.grammarTitle}</div>`;
+      card.querySelector('button').addEventListener('click', () => openDayView(idx));
+      list.appendChild(card);
+    });
+
+    renderWordsList(document.getElementById('word-search').value);
+    renderExams();
+  }
+
+  document.getElementById('pron-listen-btn').addEventListener('click', () => speakGerman(phrases[phraseIdx].de));
+
+  document.getElementById('pron-btn').addEventListener('click', () => {
+    const out = document.getElementById('pron-result');
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      out.textContent = 'المتصفح لا يدعم التعرف على الصوت، جرّب Chrome.';
+      return;
+    }
+    const rec = new SpeechRecognition();
+    rec.lang = 'de-DE';
+    const startTime = Date.now();
+    out.textContent = '🎙️ جارٍ الاستماع... تحدّث بالألمانية';
+    rec.onresult = (e) => {
+      const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+      const spoken = e.results[0][0].transcript.toLowerCase();
+      const target = phrases[phraseIdx].de.toLowerCase().replace(/[.,?]/g, '');
+      const tWords = target.split(' ');
+      const match = tWords.filter(w => spoken.includes(w)).length;
+      const score = Math.round((match / tWords.length) * 100);
+      out.innerHTML = `المطابقة: <span style="color:${score >= 80 ? 'var(--ok)' : 'var(--gold-light)'}">${score}%</span> | الزمن: ${elapsed} ثانية<br/>النطق الملتقط: "${spoken}"`;
+    };
+    rec.onerror = () => { out.textContent = 'تعذر التقاط الصوت بوضوح، أعد المحاولة.'; };
+    rec.start();
+  });
+
+  document.getElementById('next-phrase-btn').addEventListener('click', () => {
+    phraseIdx = (phraseIdx + 1) % phrases.length;
+    document.getElementById('target-phrase').textContent = phrases[phraseIdx].de;
+    document.getElementById('target-ar').textContent = 'الترجمة: ' + phrases[phraseIdx].ar;
+    document.getElementById('pron-result').textContent = '';
+  });
+
+  function renderExams() {
+    if (!state) return;
+    const passedCount = state.examsPassed.filter(Boolean).length;
+    document.getElementById('exam-status').innerHTML = passedCount === 3
+      ? '<span class="badge ok">تم فتح المستوى التالي!</span>'
+      : `<span class="badge lock">المستوى التالي مقفول (${passedCount}/3 امتحانات ناجحة)</span>`;
+
+    const btns = document.getElementById('exam-buttons');
+    btns.innerHTML = '';
+    [0, 1, 2].forEach(i => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = state.examsPassed[i] ? 'btn-outline' : 'btn-gold';
+      b.textContent = `الامتحان ${i + 1} ${state.examsPassed[i] ? '(ناجح ✓)' : '(ابدأ)'}`;
+      b.addEventListener('click', () => startExam(i));
+      btns.appendChild(b);
+    });
+  }
+
+  function startExam(idx) {
+    const qs = examQuestions[idx];
+    const box = document.getElementById('exam-box');
+    box.innerHTML = qs.map((q, qi) =>
+      `<div class="day-card"><div><strong>${qi + 1}. ${q.q}</strong></div><div style="margin-top:8px;">` +
+      q.a.map((opt, oi) =>
+        `<label style="display:inline-block; margin-left:14px; font-weight:normal; color:var(--text);"><input type="radio" name="q${qi}" value="${oi}" style="width:auto;" /> ${opt}</label>`
+      ).join('') +
+      `</div></div>`
+    ).join('') + '<button type="button" id="grade-exam-btn" class="btn-gold">تصحيح الامتحان</button>';
+
+    document.getElementById('grade-exam-btn').addEventListener('click', () => {
+      let correct = 0;
+      qs.forEach((q, qi) => {
+        const sel = document.querySelector(`input[name="q${qi}"]:checked`);
+        if (sel && parseInt(sel.value, 10) === q.c) correct++;
+      });
+      const pct = Math.round((correct / qs.length) * 100);
+      if (pct >= 80) {
+        state.examsPassed[idx] = true;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        box.innerHTML = `<div class="day-card done">ممتاز! نتيجتك ${pct}% — تم اعتماد الامتحان ${idx + 1}.</div>`;
+      } else {
+        box.innerHTML = `<div class="day-card" style="border-right-color:var(--bad);">نتيجتك ${pct}% — مطلوب 80% على الأقل. راجع الخطة وأعد المحاولة.</div>`;
+      }
+      renderExams();
+    });
+  }
+
+  document.getElementById('reset-btn').addEventListener('click', () => {
+    if (confirm('مسح كل البيانات والبدء من جديد؟')) {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = null;
+      showScreen('setup-screen');
+    }
+  });
+</script>
+</body>
+</html>
