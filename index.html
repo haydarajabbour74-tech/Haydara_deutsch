@@ -2,346 +2,457 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Haydara Jabbour | مختبر النطق والترجمة الألمانية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Haydara Jabbour | مختبر الدوائر الذهبية</title>
   <style>
     :root {
       --gold: #f5c542;
-      --gold-light: #ffe082;
-      --gold-dark: #b8860b;
-      --card: rgba(15, 23, 42, 0.92);
+      --gold-light: #ffe58f;
+      --gold-dark: #9a6b06;
+      --panel: rgba(10, 15, 29, 0.9);
       --border: rgba(245, 197, 66, 0.45);
       --text: #f8fafc;
       --muted: #cbd5e1;
       --ok: #22c55e;
-      --bad: #ef4444;
+      --wire-off: rgba(148, 163, 184, 0.35);
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
+
     body {
-      margin: 0; min-height: 100vh; color: var(--text);
-      background: linear-gradient(-45deg, #070b14, #1e1b4b, #0f172a, #3b0764, #042f2e);
-      background-size: 400% 400%; animation: auroraBG 14s ease infinite; overflow-x: hidden;
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(245, 197, 66, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 82%, rgba(56, 189, 248, 0.14), transparent 44%),
+        linear-gradient(-45deg, #050811, #19163b, #091324, #2d0b44, #042428);
+      background-size: 400% 400%;
+      animation: aurora 16s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
     }
-    @keyframes auroraBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-    .gold-text { color: var(--gold-light); text-shadow: 0 0 16px rgba(245, 197, 66, 0.55); }
-    .container { max-width: 960px; margin: 0 auto; padding: 18px; }
-    .screen { display: none; }
-    .screen.active { display: block; }
-    #splash-screen.active {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      min-height: 86vh; text-align: center; padding: 20px;
+
+    @keyframes aurora {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-      padding: 20px; margin-bottom: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+
+    .shell {
+      width: 100%;
+      max-width: 560px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      text-align: center;
     }
+
+    .gold { color: var(--gold-light); text-shadow: 0 0 16px rgba(245, 197, 66, 0.5); }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(245, 197, 66, 0.25);
+      border-radius: 12px;
+      padding: 8px;
+      font-size: 12px;
+    }
+    .stat strong { display: block; font-size: 16px; color: var(--gold-light); }
+
+    .board-wrap {
+      position: relative;
+      background: rgba(5, 8, 18, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .board {
+      display: grid;
+      gap: 8px;
+      margin: 0 auto;
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(245, 197, 66, 0.2);
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .cell:active { transform: scale(0.95); }
+    .cell.powered {
+      border-color: rgba(245, 197, 66, 0.75);
+      box-shadow: inset 0 0 16px rgba(245, 197, 66, 0.18);
+    }
+    .cell.source { border-color: #38bdf8; }
+    .cell.goal { border-color: var(--ok); }
+
+    .cell svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.18s ease;
+    }
+
+    .tag {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.65);
+      color: var(--gold-light);
+      pointer-events: none;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
-      color: #0b1120; border: none; padding: 12px 22px; border-radius: 12px; font-weight: 800; cursor: pointer;
+      color: #090e1a;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
     }
+
     .btn-outline {
-      background: transparent; color: var(--gold-light); border: 1px solid var(--gold);
-      padding: 9px 14px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13px;
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
     }
-    .founder-badge {
-      margin-top: 22px; padding: 10px 26px; border-radius: 999px;
-      border: 1px solid var(--gold); background: rgba(245,197,66,0.14);
-      color: var(--gold-light); font-size: 1.1rem; font-weight: 800;
+
+    .status {
+      margin-top: 12px;
+      min-height: 24px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-light);
     }
-    select, input {
-      width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border);
-      background: rgba(7,11,20,0.92); color: var(--text); font-size: 15px;
+
+    .badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(245, 197, 66, 0.14);
+      color: var(--gold-light);
+      font-weight: 800;
+      font-size: 12px;
     }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .box {
-      border-right: 4px solid var(--gold); padding: 14px; border-radius: 12px;
-      background: rgba(255,255,255,0.04); margin-top: 12px;
-    }
-    .gloss-words { display: flex; flex-wrap: wrap; gap: 12px; direction: ltr; margin-top: 8px; }
-    ruby { font-size: 1.3rem; font-weight: 800; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,0.06); }
-    ruby.ok-w { border: 1px solid var(--ok); background: rgba(34,197,94,0.18); }
-    ruby.bad-w { border: 1px solid var(--bad); background: rgba(239,68,68,0.22); }
-    rt { font-size: 0.82rem; color: var(--gold-light); font-weight: 700; }
-    .vocab-item {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-      padding: 10px 12px; border-radius: 11px; background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(245,197,66,0.22); margin-bottom: 8px;
-    }
-    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .ok { background: rgba(34,197,94,0.22); color: #86efac; }
-    .warn { background: rgba(245,197,66,0.22); color: var(--gold-light); }
   </style>
 </head>
 <body>
-<div class="container">
-  <section id="splash-screen" class="screen active">
-    <h1 class="gold-text" style="font-size: clamp(1.9rem, 5vw, 3rem); margin:0 0 10px;">
-      ابحث بالعربي، اتقن النطق الألماني، وسمّع مفردات يومك
-    </h1>
-    <p style="color:var(--muted); max-width:620px; line-height:1.8; margin:0;">
-      ترجمة كلمة بكلمة فوق الجملة، نطق صوتي فوري، اختبار نطق يضل يعيد معك لحد ما يزبط، وتسميع لمفرداتك اليومية بدون أي تسجيل حساب.
-    </p>
-    <div style="margin-top:24px;">
-      <button type="button" id="enter-app-btn" class="btn-gold">افتح التطبيق</button>
-    </div>
-    <div class="founder-badge">Haydara Jabbour</div>
-  </section>
-
-  <section id="main-screen" class="screen">
-    <div class="card">
-      <div class="row" style="justify-content:space-between;">
-        <div>
-          <h2 class="gold-text" style="margin:0;">مختبر النطق والترجمة</h2>
-          <div id="level-caption" style="color:var(--muted); font-size:13px;"></div>
-        </div>
-        <select id="level-select" style="width:auto; min-width:130px;">
-          <option value="A1.1">A1.1</option><option value="A1.2">A1.2</option>
-          <option value="A2.1">A2.1</option><option value="A2.2">A2.2</option>
-          <option value="B1.1">B1.1</option><option value="B1.2">B1.2</option>
-          <option value="B2.1">B2.1</option><option value="B2.2">B2.2</option>
-          <option value="C1.1">C1.1</option><option value="C1.2">C1.2</option>
-        </select>
+  <div class="shell">
+    <div class="top">
+      <div>
+        <h1 class="gold" style="margin:0; font-size:1.45rem;">مختبر الدوائر الذهبية</h1>
+        <div style="color:var(--muted); font-size:12px;">انقر على البلاطات لتدويرها ووصّل الطاقة من المصدر إلى الهدف</div>
       </div>
-
-      <div class="row" style="margin-top:14px;">
-        <input type="text" id="ar-query" placeholder="اكتب بالعربي... مثلاً: كيفك شو اخبارك" style="flex:1; min-width:220px;" />
-        <button type="button" id="search-btn" class="btn-gold">ترجمة ونطق</button>
-      </div>
-
-      <div class="row" style="margin-top:10px;">
-        <button type="button" class="btn-outline quick-q" data-q="كيفك شو اخبارك">كيفك شو اخبارك</button>
-        <button type="button" class="btn-outline quick-q" data-q="بدي كاسة قهوة">بدي كاسة قهوة</button>
-        <button type="button" class="btn-outline quick-q" data-q="وين المحطة">وين المحطة</button>
-      </div>
-
-      <div id="result-area" class="box" style="display:none;">
-        <div id="result-ar-full" style="color:var(--muted); font-size:14px;"></div>
-        <div id="result-ruby" class="gloss-words"></div>
-        <div class="row" style="margin-top:14px;">
-          <button type="button" id="listen-de-btn" class="btn-outline">🔊 استمع للنطق</button>
-          <button type="button" id="test-pron-btn" class="btn-gold">🎙️ اختبار النطق</button>
-          <button type="button" id="save-today-btn" class="btn-outline">➕ حفظ بمفردات اليوم</button>
-        </div>
-        <div id="pron-status" class="box" style="margin-top:10px;"></div>
-      </div>
+      <button type="button" id="sound-btn" class="btn-outline">🔊</button>
     </div>
 
-    <div class="card">
-      <div class="row" style="justify-content:space-between;">
-        <h3 class="gold-text" style="margin:0;">مفردات اليوم (<span id="vocab-count">0</span>)</h3>
-        <div class="row">
-          <button type="button" id="start-quiz-btn" class="btn-gold">📝 ابدأ التسميع</button>
-          <button type="button" id="clear-vocab-btn" class="btn-outline">تفريغ اليوم</button>
-        </div>
-      </div>
-      <div id="vocab-list" style="margin-top:12px;"></div>
-      <div id="quiz-box" class="box" style="display:none;"></div>
+    <div class="hud">
+      <div class="stat">المرحلة<strong id="hud-lvl">1 / 5</strong></div>
+      <div class="stat">الحركات<strong id="hud-moves">0</strong></div>
+      <div class="stat">أعلى مرحلة<strong id="hud-best">1</strong></div>
     </div>
-  </section>
-</div>
-<script>
-  const TODAY_KEY = 'hj_today_vocab_v1';
-  const LEVEL_KEY = 'hj_selected_level_v1';
 
-  const phraseBank = {
-    'كيفك شو اخبارك': { de: 'Wie geht es dir?', ar: 'كيفك شو أخبارك؟', parts: [['Wie','كيف'],['geht','يمشي'],['es','هو'],['dir','لك']] },
-    'بدي كاسة قهوة': { de: 'Ich möchte einen Kaffee.', ar: 'أريد قهوة.', parts: [['Ich','أنا'],['möchte','أريد'],['einen','واحداً'],['Kaffee','قهوة']] },
-    'وين المحطة': { de: 'Wo ist der Bahnhof?', ar: 'أين المحطة؟', parts: [['Wo','أين'],['ist','يكون'],['der','الـ'],['Bahnhof','المحطة']] }
+    <div class="board-wrap">
+      <div id="board" class="board"></div>
+    </div>
+
+    <div id="status" class="status">ابدأ بتدوير البلاطات لتمرير التيار الذهبي.</div>
+
+    <div class="actions">
+      <button type="button" id="reset-lvl-btn" class="btn-outline">إعادة المرحلة</button>
+      <button type="button" id="prev-lvl-btn" class="btn-outline">السابقة</button>
+      <button type="button" id="next-lvl-btn" class="btn-gold">التالية</button>
+    </div>
+
+    <div class="badge">Haydara Jabbour</div>
+  </div>
+  <script>
+(() => {
+  const BEST_KEY = 'hj_circuit_best_v1';
+
+  // الاتجاهات: 0=أعلى, 1=يمين, 2=أسفل, 3=يسار
+  // الأنواع: 'straight' (خط مستقيم), 'corner' (زاوية), 'tee' (تفرع 3), 'end' (نهاية)
+  const LEVELS = [
+    {
+      size: 3,
+      source: [0, 0],
+      goal: [2, 2],
+      types: [
+        ['end', 'corner', 'end'],
+        ['end', 'corner', 'straight'],
+        ['end', 'corner', 'end']
+      ],
+      rots: [
+        [1, 2, 3],
+        [0, 1, 0],
+        [0, 3, 0]
+      ]
+    },
+    {
+      size: 3,
+      source: [0, 1],
+      goal: [2, 1],
+      types: [
+        ['corner', 'tee', 'corner'],
+        ['straight', 'tee', 'straight'],
+        ['corner', 'tee', 'corner']
+      ],
+      rots: [
+        [1, 0, 2],
+        [1, 3, 0],
+        [0, 2, 3]
+      ]
+    },
+    {
+      size: 4,
+      source: [0, 0],
+      goal: [3, 3],
+      types: [
+        ['end', 'straight', 'corner', 'end'],
+        ['corner', 'tee', 'corner', 'straight'],
+        ['straight', 'corner', 'tee', 'corner'],
+        ['end', 'corner', 'straight', 'end']
+      ],
+      rots: [
+        [1, 0, 2, 3],
+        [0, 1, 3, 1],
+        [0, 2, 0, 1],
+        [0, 1, 0, 2]
+      ]
+    },
+    {
+      size: 4,
+      source: [1, 0],
+      goal: [2, 3],
+      types: [
+        ['corner', 'straight', 'straight', 'corner'],
+        ['tee', 'tee', 'corner', 'tee'],
+        ['tee', 'corner', 'tee', 'tee'],
+        ['corner', 'straight', 'straight', 'corner']
+      ],
+      rots: [
+        [2, 1, 0, 3],
+        [1, 2, 0, 1],
+        [3, 1, 2, 0],
+        [0, 1, 1, 3]
+      ]
+    },
+    {
+      size: 4,
+      source: [0, 2],
+      goal: [3, 1],
+      types: [
+        ['corner', 'tee', 'tee', 'corner'],
+        ['straight', 'corner', 'tee', 'straight'],
+        ['tee', 'tee', 'corner', 'tee'],
+        ['corner', 'tee', 'tee', 'corner']
+      ],
+      rots: [
+        [1, 3, 1, 2],
+        [0, 2, 0, 1],
+        [2, 1, 3, 2],
+        [3, 0, 2, 1]
+      ]
+    }
+  ];
+
+  const BASE_PORTS = {
+    straight: [0, 2],
+    corner: [0, 1],
+    tee: [0, 1, 2],
+    end: [0]
   };
 
-  const wordGloss = {
-    wie:'كيف', geht:'يمشي', es:'هو', dir:'لك', ich:'أنا', möchte:'أريد', einen:'واحداً',
-    kaffee:'قهوة', wo:'أين', ist:'يكون', der:'الـ', die:'الـ', das:'الـ', bahnhof:'المحطة',
-    hallo:'مرحبا', danke:'شكراً', bitte:'لو سمحت', gut:'جيد', morgen:'صباح/غداً', wasser:'ماء'
-  };
+  const DX = [0, 1, 0, -1];
+  const DY = [-1, 0, 1, 0];
 
-  let currentItem = null;
-  let wrongSet = new Set();
-  let todayVocab = [];
-  try { todayVocab = JSON.parse(localStorage.getItem(TODAY_KEY) || '[]'); } catch { todayVocab = []; }
-
-  const levelSel = document.getElementById('level-select');
-  const savedLevel = localStorage.getItem(LEVEL_KEY) || 'A1.1';
-  levelSel.value = savedLevel;
-  document.getElementById('level-caption').textContent = `المستوى المختار: ${savedLevel}`;
-
-  levelSel.addEventListener('change', () => {
-    localStorage.setItem(LEVEL_KEY, levelSel.value);
-    document.getElementById('level-caption').textContent = `المستوى المختار: ${levelSel.value}`;
-  });
-
-  function speak(text, lang = 'de-DE', onEnd = null) {
-    if (!('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang;
-    u.rate = lang === 'de-DE' ? 0.9 : 1.0;
-    if (onEnd) u.onend = onEnd;
-    window.speechSynthesis.speak(u);
-  }
-
-  document.getElementById('enter-app-btn').addEventListener('click', () => {
-    document.getElementById('splash-screen').classList.remove('active');
-    document.getElementById('main-screen').classList.add('active');
-    renderVocab();
-  });
-
-  async function translateArToDe(q) {
-    const clean = q.trim();
-    if (phraseBank[clean]) return phraseBank[clean];
-    let de = clean;
+  let soundOn = true;
+  let audioCtx = null;
+  function tone(freq, dur = 0.07) {
+    if (!soundOn) return;
     try {
-      const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=ar|de`);
-      const j = await r.json();
-      if (j?.responseData?.translatedText) de = j.responseData.translatedText;
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.frequency.value = freq;
+      g.gain.value = 0.045;
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start();
+      o.stop(audioCtx.currentTime + dur);
     } catch {}
-    const arWords = clean.split(/\s+/);
-    const deWords = de.replace(/[.,!?؟]/g, '').split(/\s+/);
-    const parts = deWords.map((w, i) => [w, wordGloss[w.toLowerCase()] || arWords[i] || 'معنى']);
-    return { de, ar: clean, parts };
   }
 
-  function renderRuby() {
-    if (!currentItem) return;
-    const rubyBox = document.getElementById('result-ruby');
-    rubyBox.innerHTML = currentItem.parts.map(([w, g]) => {
-      const low = w.toLowerCase();
-      const cls = wrongSet.has(low) ? 'bad-w' : (wrongSet.size ? 'ok-w' : '');
-      return `<ruby class="${cls}">${w}<rt>${g}</rt></ruby>`;
-    }).join('');
+  let bestLvl = parseInt(localStorage.getItem(BEST_KEY) || '1', 10) || 1;
+  let lvlIdx = Math.min(LEVELS.length - 1, Math.max(0, bestLvl - 1));
+  let gridRots = [];
+  let moves = 0;
+  let solved = false;
+
+  const boardEl = document.getElementById('board');
+  const statusEl = document.getElementById('status');
+
+  function getPorts(type, rot) {
+    return BASE_PORTS[type].map(d => (d + rot) % 4);
   }
 
-  async function runSearch(q) {
-    const query = (q || '').trim();
-    if (!query) return;
-    wrongSet = new Set();
-    currentItem = await translateArToDe(query);
-    document.getElementById('result-area').style.display = 'block';
-    document.getElementById('result-ar-full').textContent = `الترجمة الكاملة: ${currentItem.ar}`;
-    renderRuby();
-    document.getElementById('pron-status').textContent = 'استمع للجملة ثم اضغط "اختبار النطق".';
-    saveVocabItem(currentItem);
+  function loadLevel(idx) {
+    lvlIdx = (idx + LEVELS.length) % LEVELS.length;
+    const lvl = LEVELS[lvlIdx];
+    gridRots = lvl.rots.map(row => [...row]);
+    moves = 0;
+    solved = false;
+    statusEl.textContent = 'ابدأ بتدوير البلاطات لتمرير التيار الذهبي.';
+    render();
   }
 
-  function saveVocabItem(item) {
-    if (!todayVocab.some(x => x.de.toLowerCase() === item.de.toLowerCase())) {
-      todayVocab.unshift({ de: item.de, ar: item.ar, mastered: false });
-      try { localStorage.setItem(TODAY_KEY, JSON.stringify(todayVocab)); } catch {}
-      renderVocab();
+  function computePowered() {
+    const lvl = LEVELS[lvlIdx];
+    const n = lvl.size;
+    const visited = Array.from({ length: n }, () => Array(n).fill(false));
+    const [sr, sc] = lvl.source;
+    const q = [[sr, sc]];
+    visited[sr][sc] = true;
+
+    while (q.length) {
+      const [r, c] = q.shift();
+      const ports = getPorts(lvl.types[r][c], gridRots[r][c]);
+      for (const d of ports) {
+        const nr = r + DY[d];
+        const nc = c + DX[d];
+        if (nr < 0 || nc < 0 || nr >= n || nc >= n || visited[nr][nc]) continue;
+        const opp = (d + 2) % 4;
+        const nPorts = getPorts(lvl.types[nr][nc], gridRots[nr][nc]);
+        if (nPorts.includes(opp)) {
+          visited[nr][nc] = true;
+          q.push([nr, nc]);
+        }
+      }
     }
+    return visited;
   }
 
-  document.getElementById('search-btn').addEventListener('click', () => runSearch(document.getElementById('ar-query').value));
-  document.querySelectorAll('.quick-q').forEach(b => b.addEventListener('click', () => {
-    document.getElementById('ar-query').value = b.dataset.q;
-    runSearch(b.dataset.q);
-  }));
-  document.getElementById('listen-de-btn').addEventListener('click', () => currentItem && speak(currentItem.de, 'de-DE'));
-  document.getElementById('save-today-btn').addEventListener('click', () => currentItem && saveVocabItem(currentItem));
+  function drawPipeSvg(type, rot, powered) {
+    const stroke = powered ? '#ffe58f' : 'rgba(148, 163, 184, 0.42)';
+    const glow = powered ? 'filter:drop-shadow(0 0 6px rgba(245,197,66,0.8))' : '';
+    let paths = '';
+    if (type === 'straight') paths = `<line x1="50" y1="0" x2="50" y2="100" stroke="${stroke}" stroke-width="12" stroke-linecap="round"/>`;
+    if (type === 'corner') paths = `<path d="M50 0 L50 50 L100 50" fill="none" stroke="${stroke}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (type === 'tee') paths = `<line x1="50" y1="0" x2="50" y2="100" stroke="${stroke}" stroke-width="12" stroke-linecap="round"/><line x1="50" y1="50" x2="100" y2="50" stroke="${stroke}" stroke-width="12" stroke-linecap="round"/>`;
+    if (type === 'end') paths = `<line x1="50" y1="0" x2="50" y2="52" stroke="${stroke}" stroke-width="12" stroke-linecap="round"/><circle cx="50" cy="54" r="11" fill="${stroke}"/>`;
 
-  function startPronunciationLoop() {
-    if (!currentItem) return;
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const status = document.getElementById('pron-status');
-    if (!SR) {
-      status.textContent = 'المتصفح لا يدعم التعرف الصوتي المباشر، جرّب Chrome.';
-      return;
-    }
-    const rec = new SR();
-    rec.lang = 'de-DE';
-    status.textContent = '🎙️ عم أسمعك... انطق الجملة الألمانية';
-    rec.onresult = (e) => {
-      const spoken = e.results[0][0].transcript.toLowerCase();
-      const targetWords = currentItem.de.toLowerCase().replace(/[.,!?؟]/g, '').split(/\s+/);
-      const missed = targetWords.filter(w => !spoken.includes(w));
-      wrongSet = new Set(missed);
-      renderRuby();
+    return `<svg viewBox="0 0 100 100" style="transform:rotate(${rot * 90}deg);${glow}">${paths}</svg>`;
+  }
 
-      if (missed.length === 0) {
-        status.innerHTML = '<span class="badge ok">ممتاز ✓</span> خلص أمورك تمام بالنطق!';
-        const v = todayVocab.find(x => x.de === currentItem.de);
-        if (v) { v.mastered = true; try { localStorage.setItem(TODAY_KEY, JSON.stringify(todayVocab)); } catch {} renderVocab(); }
-        speak('خلص أمورك تمام بالنطق، ممتاز', 'ar-SA');
-      } else {
-        status.innerHTML = `<span class="badge warn">إعادة</span> لسا في تخبيط بـ: <strong>${missed.join(' ، ')}</strong> — عم أعيدلك النطق ورح نرجع نختبر.`;
-        speak('لسا في تخبيط بالكلمات، أعد معي', 'ar-SA', () => {
-          speak(missed.join(' , '), 'de-DE', () => setTimeout(startPronunciationLoop, 500));
+  function render() {
+    const lvl = LEVELS[lvlIdx];
+    const n = lvl.size;
+    const powered = computePowered();
+
+    document.getElementById('hud-lvl').textContent = `${lvlIdx + 1} / ${LEVELS.length}`;
+    document.getElementById('hud-moves').textContent = String(moves);
+    document.getElementById('hud-best').textContent = String(bestLvl);
+
+    boardEl.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
+    boardEl.style.maxWidth = `${n * 96}px`;
+    boardEl.innerHTML = '';
+
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const isSource = lvl.source[0] === r && lvl.source[1] === c;
+        const isGoal = lvl.goal[0] === r && lvl.goal[1] === c;
+        const isPow = powered[r][c];
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `cell ${isPow ? 'powered' : ''} ${isSource ? 'source' : ''} ${isGoal ? 'goal' : ''}`;
+        btn.innerHTML =
+          drawPipeSvg(lvl.types[r][c], gridRots[r][c], isPow) +
+          (isSource ? '<span class="tag">مصدر</span>' : isGoal ? '<span class="tag">هدف</span>' : '');
+
+        btn.addEventListener('click', () => {
+          gridRots[r][c] = (gridRots[r][c] + 1) % 4;
+          moves++;
+          tone(520 + (gridRots[r][c] * 60));
+          checkWin();
+          render();
         });
+        boardEl.appendChild(btn);
       }
-    };
-    rec.onerror = () => {
-      status.textContent = 'ما التقط الصوت بوضوح، رح نعيد المحاولة.';
-      speak('أعد النطق لو سمحت', 'ar-SA', () => setTimeout(startPronunciationLoop, 400));
-    };
-    rec.start();
+    }
   }
 
-  document.getElementById('test-pron-btn').addEventListener('click', startPronunciationLoop);
-
-  function renderVocab() {
-    document.getElementById('vocab-count').textContent = todayVocab.length;
-    const list = document.getElementById('vocab-list');
-    list.innerHTML = '';
-    if (!todayVocab.length) {
-      list.innerHTML = '<div style="color:var(--muted); font-size:14px;">ابحث عن أي عبارة لتنضاف تلقائياً لمفردات اليوم.</div>';
-      return;
+  function checkWin() {
+    const lvl = LEVELS[lvlIdx];
+    const powered = computePowered();
+    const [gr, gc] = lvl.goal;
+    if (powered[gr][gc] && !solved) {
+      solved = true;
+      tone(880, 0.16);
+      if (lvlIdx + 1 > bestLvl) {
+        bestLvl = lvlIdx + 1;
+        try { localStorage.setItem(BEST_KEY, String(bestLvl)); } catch {}
+      }
+      statusEl.textContent = `مبروك! وصلت الطاقة بنجاح في ${moves} حركة.`;
     }
-    todayVocab.forEach(item => {
-      const row = document.createElement('div');
-      row.className = 'vocab-item';
-      row.innerHTML = `
-        <div><strong>${item.de}</strong> <span style="color:var(--muted);">— ${item.ar}</span> ${item.mastered ? '<span class="badge ok">متقن</span>' : ''}</div>
-        <button type="button" class="btn-outline">🔊</button>
-      `;
-      row.querySelector('button').addEventListener('click', () => speak(item.de, 'de-DE'));
-      list.appendChild(row);
-    });
   }
 
-  document.getElementById('clear-vocab-btn').addEventListener('click', () => {
-    todayVocab = [];
-    try { localStorage.removeItem(TODAY_KEY); } catch {}
-    document.getElementById('quiz-box').style.display = 'none';
-    renderVocab();
+  document.getElementById('reset-lvl-btn').addEventListener('click', () => { tone(420); loadLevel(lvlIdx); });
+  document.getElementById('prev-lvl-btn').addEventListener('click', () => { tone(480); loadLevel(lvlIdx - 1); });
+  document.getElementById('next-lvl-btn').addEventListener('click', () => { tone(620); loadLevel(lvlIdx + 1); });
+  document.getElementById('sound-btn').addEventListener('click', (e) => {
+    soundOn = !soundOn;
+    e.target.textContent = soundOn ? '🔊' : '🔇';
   });
 
-  document.getElementById('start-quiz-btn').addEventListener('click', () => {
-    const box = document.getElementById('quiz-box');
-    if (!todayVocab.length) {
-      box.style.display = 'block';
-      box.textContent = 'ما في مفردات محفوظة اليوم لتسميعها.';
-      return;
-    }
-    let idx = 0;
-    let score = 0;
-    box.style.display = 'block';
-
-    function showQuestion() {
-      if (idx >= todayVocab.length) {
-        box.innerHTML = `<strong>انتهى التسميع!</strong> نتيجتك: ${score} من ${todayVocab.length}.`;
-        speak(`انتهى التسميع، نتيجتك ${score} من ${todayVocab.length}`, 'ar-SA');
-        return;
-      }
-      const item = todayVocab[idx];
-      speak(item.de, 'de-DE');
-      box.innerHTML = `
-        <div>سؤال ${idx + 1} من ${todayVocab.length}: اسمع العبارة واكتب معناها بالعربي</div>
-        <div class="row" style="margin-top:8px;">
-          <input type="text" id="quiz-ans" placeholder="اكتب المعنى بالعربي..." style="flex:1; min-width:180px;" />
-          <button type="button" id="quiz-check" class="btn-gold">تسميع</button>
-          <button type="button" id="quiz-replay" class="btn-outline">🔊</button>
-        </div>
-      `;
-      document.getElementById('quiz-replay').addEventListener('click', () => speak(item.de, 'de-DE'));
-      document.getElementById('quiz-check').addEventListener('click', () => {
-        const ans = document.getElementById('quiz-ans').value.trim();
-        if (ans && item.ar.includes(ans)) score++;
-        idx++;
-        showQuestion();
-      });
-    }
-    showQuestion();
-  });
+  loadLevel(lvlIdx);
+})();
 </script>
 </body>
 </html>
