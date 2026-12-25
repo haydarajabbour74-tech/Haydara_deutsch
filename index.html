@@ -2,540 +2,578 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Haydara Jabbour | تعلّم اللغة الألمانية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Haydara Jabbour | ملحمة الأثير</title>
   <style>
     :root {
       --gold: #f5c542;
-      --gold-light: #ffe082;
-      --gold-dark: #b8860b;
-      --card: rgba(15, 23, 42, 0.93);
+      --gold-light: #ffe58f;
+      --gold-dark: #9a6b06;
+      --panel: rgba(10, 15, 29, 0.88);
       --border: rgba(245, 197, 66, 0.45);
       --text: #f8fafc;
       --muted: #cbd5e1;
       --ok: #22c55e;
-      --bad: #ef4444;
+      --danger: #ef4444;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
+
     body {
-      margin: 0; min-height: 100vh; color: var(--text);
-      background: linear-gradient(-45deg, #070b14, #1e1b4b, #0f172a, #3b0764, #042f2e);
-      background-size: 400% 400%; animation: auroraBG 14s ease infinite; overflow-x: hidden;
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(245, 197, 66, 0.16), transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(56, 189, 248, 0.14), transparent 42%),
+        linear-gradient(-45deg, #050811, #19163b, #091324, #2d0b44, #042428);
+      background-size: 400% 400%;
+      animation: aurora 16s ease infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: hidden;
     }
-    @keyframes auroraBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-    .gold-text { color: var(--gold-light); text-shadow: 0 0 16px rgba(245, 197, 66, 0.55); }
-    .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
-    .screen { display: none; } .screen.active { display: block; }
-    #splash-screen.active {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      min-height: 86vh; text-align: center; padding: 20px;
+
+    @keyframes aurora {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 18px; margin-bottom: 14px; box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+
+    .shell {
+      width: 100%;
+      max-width: 960px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
     }
+
+    .gold { color: var(--gold-light); text-shadow: 0 0 18px rgba(245, 197, 66, 0.5); }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 640px) { .hud { grid-template-columns: repeat(3, 1fr); } }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(245, 197, 66, 0.25);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 12px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 15px; color: var(--gold-light); }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #050812;
+    }
+
+    canvas { width: 100%; height: 100%; display: block; }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 5;
+    }
+    .overlay.show { display: flex; }
+
+    .badge {
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(245, 197, 66, 0.14);
+      color: var(--gold-light);
+      font-weight: 800;
+      margin-top: 12px;
+    }
+
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
-      color: #0b1120; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 800; cursor: pointer;
+      color: #090e1a;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 14px;
     }
-    .btn-outline {
-      background: transparent; color: var(--gold-light); border: 1px solid var(--gold);
-      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13px;
+
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
     }
-    .founder-badge {
-      margin-top: 22px; padding: 10px 26px; border-radius: 999px;
-      border: 1px solid var(--gold); background: rgba(245,197,66,0.14);
-      color: var(--gold-light); font-size: 1.12rem; font-weight: 800;
+
+    .pad { display: flex; gap: 6px; align-items: center; }
+    .pad button, .skill-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 13px;
     }
-    label { display: block; margin: 10px 0 5px; color: var(--gold-light); font-weight: 700; font-size: 14px; }
-    select, input, textarea {
-      width: 100%; padding: 10px; border-radius: 11px; border: 1px solid var(--border);
-      background: rgba(7,11,20,0.92); color: var(--text); font-size: 14px;
+    .skill-btn.ready { background: rgba(245, 197, 66, 0.24); box-shadow: 0 0 12px rgba(245, 197, 66, 0.35); }
+    .skill-btn:disabled { opacity: 0.45; }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+      margin-top: 12px;
     }
-    .layout { display: grid; grid-template-columns: 290px 1fr; gap: 14px; }
-    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
-    .nav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 14px; }
-    .nav-btn {
-      background: var(--card); border: 1px solid var(--border); color: var(--gold-light);
-      padding: 10px; border-radius: 11px; font-weight: 700; cursor: pointer;
+    .shop-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
     }
-    .nav-btn.active { background: rgba(245,197,66,0.28); color: #fff; }
-    .box { border-right: 4px solid var(--gold); padding: 12px; margin-bottom: 10px; background: rgba(255,255,255,0.04); border-radius: 11px; }
-    .gloss-words { display: flex; flex-wrap: wrap; gap: 10px; direction: ltr; }
-    ruby { font-size: 1.15rem; font-weight: 700; padding: 4px 6px; border-radius: 8px; background: rgba(255,255,255,0.05); }
-    rt { font-size: 0.76rem; color: var(--gold-light); }
-    .sentence-ar { padding: 10px 12px; border-radius: 10px; background: rgba(245,197,66,0.14); color: var(--gold-light); font-weight: 700; margin-top: 10px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-    .stat { padding: 9px 11px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(245,197,66,0.22); margin-bottom: 8px; font-size: 13px; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .ok { background: rgba(34,197,94,0.22); color: #86efac; }
-    .lock { background: rgba(239,68,68,0.22); color: #fca5a5; }
   </style>
 </head>
 <body>
-<div class="container">
-  <section id="splash-screen" class="screen active">
-    <h1 class="gold-text" style="font-size: clamp(1.8rem, 4.5vw, 2.9rem); margin:0;">
-      تعلّم اللغة الألمانية من الـ 0 بكل الطرق الإبداعية والأدوات المتطورة
-    </h1>
-    <div style="margin-top:26px;">
-      <button type="button" id="to-auth-btn" class="btn-gold">ابدأ الآن</button>
+  <div class="shell">
+    <div class="hud">
+      <div class="stat">الصحة<strong id="hud-hp">100</strong></div>
+      <div class="stat">الموجة<strong id="hud-wave">1</strong></div>
+      <div class="stat">الذهب<strong id="hud-gold">0</strong></div>
+      <div class="stat">النقاط<strong id="hud-score">0</strong></div>
+      <div class="stat">الأعلى<strong id="hud-best">0</strong></div>
     </div>
-    <div class="founder-badge">Haydara Jabbour</div>
-  </section>
 
-  <section id="auth-screen" class="screen">
-    <div class="card" style="max-width:520px; margin:24px auto;">
-      <h2 class="gold-text" style="margin-top:0">تسجيل الدخول / إنشاء حساب</h2>
-      <div class="box" style="font-size:13px; color:var(--muted);">
-        يتم حفظ بياناتك وتقدّمك واختباراتك حسب حسابك على هذا الجهاز (وللمزامنة السحابية بين الأجهزة يُربط بقاعدة بيانات خارجية).
+    <div class="canvas-wrap">
+      <canvas id="game" width="960" height="540"></canvas>
+
+      <div id="start-overlay" class="overlay show">
+        <h1 class="gold" style="margin:0; font-size: clamp(1.8rem, 4vw, 2.8rem);">ملحمة الأثير</h1>
+        <p style="color:var(--muted); max-width:540px; line-height:1.75; margin:8px 0 0;">
+          ساحة قتال شفقية بموجات متصاعدة وزعماء، مهارات هجومية، جسيمات، ومتجر ترقيات فوري بين الموجات.
+        </p>
+        <button type="button" id="play-btn" class="btn-gold">ابدأ القتال</button>
+        <div class="badge">Haydara Jabbour</div>
       </div>
-      <label>البريد الإلكتروني</label>
-      <input type="email" id="auth-email" placeholder="name@example.com" />
-      <label>كلمة السر</label>
-      <input type="password" id="auth-pass" placeholder="••••••••" />
-      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
-        <button type="button" id="auth-submit-btn" class="btn-gold">دخول / حفظ الحساب</button>
-      </div>
-      <div id="auth-msg" style="margin-top:10px; color:#fca5a5; font-size:13px;"></div>
-    </div>
-  </section>
 
-  <section id="setup-screen" class="screen">
-    <div class="card" style="max-width:640px; margin:18px auto;">
-      <h2 class="gold-text" style="margin-top:0">تحديد المسار والمدة</h2>
-      <label>المستوى الحالي</label>
-      <select id="in-level">
-        <option>A1.1</option><option>A1.2</option><option>A2.1</option><option>A2.2</option>
-        <option>B1.1</option><option>B1.2</option><option>B2.1</option><option>B2.2</option>
-        <option>C1.1</option><option>C1.2</option>
-      </select>
-      <label>المستوى المطلوب</label>
-      <select id="in-goal">
-        <option>A1.2</option><option>A2.1</option><option>A2.2</option><option>B1.1</option>
-        <option>B1.2</option><option>B2.1</option><option>B2.2</option><option>C1.1</option><option>C1.2</option>
-      </select>
-      <div class="grid-2">
-        <div><label>عدد الأشهر</label><input type="number" id="in-months" min="1" max="36" value="6" /></div>
-        <div><label>أيام الدراسة بالأسبوع</label><input type="number" id="in-days" min="1" max="7" value="5" /></div>
-      </div>
-      <label>مفتاح AI خارجي (اختياري لتوليد أسئلة/شروحات إضافية)</label>
-      <input type="password" id="in-ai-key" placeholder="OpenAI-compatible API Key (محلي فقط)" />
-      <div style="margin-top:18px;">
-        <button type="button" id="save-setup-btn" class="btn-gold">اعتماد الخطة وفتح المحرك</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="app-screen" class="screen">
-    <div class="layout">
-      <aside class="card" style="height:fit-content;">
-        <h3 class="gold-text" style="margin-top:0">متابعة المسار</h3>
-        <div id="side-stats"></div>
-        <button type="button" id="logout-btn" class="btn-outline" style="width:100%; margin-top:8px;">تبديل الحساب</button>
-      </aside>
-
-      <main>
-        <div class="nav-grid">
-          <button type="button" class="nav-btn active" data-tab="tab-engine">⚡ محرك اليوم</button>
-          <button type="button" class="nav-btn" data-tab="tab-pron">🎤 مدقق النطق</button>
-          <button type="button" class="nav-btn" data-tab="tab-words">🧩 مهندس الكلمات</button>
-          <button type="button" class="nav-btn" data-tab="tab-exams">🏛️ اختبارات غوته (3)</button>
-        </div>
-
-        <div id="tab-engine" class="tab-content card">
-          <h3 class="gold-text" style="margin-top:0">محرك الجلسة اليومية التلقائي</h3>
-          <div id="engine-status" class="box"></div>
-          <div id="engine-body"></div>
-        </div>
-
-        <div id="tab-pron" class="tab-content card" style="display:none;">
-          <h3 class="gold-text" style="margin-top:0">مدقق النطق (آلاف الجمل غير المتكررة)</h3>
-          <div id="pron-box" class="box"></div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-            <button type="button" id="pron-speak-btn" class="btn-outline">🔊 استمع</button>
-            <button type="button" id="pron-rec-btn" class="btn-gold">🎙️ انطق الآن</button>
-            <button type="button" id="pron-next-btn" class="btn-outline">جملة جديدة</button>
+      <div id="shop-overlay" class="overlay">
+        <h2 class="gold" style="margin:0;">متجر الترقيات — استعد للموجة التالية</h2>
+        <div id="shop-gold" style="color:var(--muted); margin-top:6px;"></div>
+        <div class="shop-grid">
+          <div class="shop-item">
+            <strong class="gold">نصل الأثير (+Dmg)</strong>
+            <div style="font-size:12px; color:var(--muted); margin:4px 0;">يزيد ضرر الهجوم والمهارات</div>
+            <button type="button" class="btn-gold" data-up="dmg" style="margin-top:6px; padding:8px 14px; font-size:13px;">ترقية (40)</button>
           </div>
-          <div id="pron-out" class="box" style="margin-top:12px;"></div>
-        </div>
-
-        <div id="tab-words" class="tab-content card" style="display:none;">
-          <h3 class="gold-text" style="margin-top:0">مهندس الكلمات (عربي → ألماني)</h3>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="ar-input" placeholder="اكتب كلمة أو جملة بالعربية..." style="flex:1; min-width:220px;" />
-            <button type="button" id="ar-translate-btn" class="btn-gold">تحويل ونطق</button>
+          <div class="shop-item">
+            <strong class="gold">درع الشفق (+HP)</strong>
+            <div style="font-size:12px; color:var(--muted); margin:4px 0;">يرفع الحد الأقصى ويشفي 45</div>
+            <button type="button" class="btn-gold" data-up="hp" style="margin-top:6px; padding:8px 14px; font-size:13px;">ترقية (45)</button>
           </div>
-          <div id="ar-result" class="box" style="margin-top:12px;"></div>
+          <div class="shop-item">
+            <strong class="gold">خطوة الريح (+Spd)</strong>
+            <div style="font-size:12px; color:var(--muted); margin:4px 0;">يرفع سرعة الحركة والاندفاع</div>
+            <button type="button" class="btn-gold" data-up="spd" style="margin-top:6px; padding:8px 14px; font-size:13px;">ترقية (35)</button>
+          </div>
         </div>
+        <button type="button" id="next-wave-btn" class="btn-gold">الموجة التالية</button>
+      </div>
 
-        <div id="tab-exams" class="tab-content card" style="display:none;">
-          <h3 class="gold-text" style="margin-top:0">الاختبارات الـ 3 للترقية (نمط معهد غوته - فريدة لكل حساب)</h3>
-          <div id="exam-banner" style="margin-bottom:10px;"></div>
-          <div class="grid-2" id="exam-tabs"></div>
-          <div id="exam-area" style="margin-top:12px;"></div>
-        </div>
-      </main>
+      <div id="over-overlay" class="overlay">
+        <h2 style="margin:0; color:#fca5a5;">سقط البطل في الساحة</h2>
+        <div id="over-summary" style="color:var(--muted); margin-top:8px;"></div>
+        <button type="button" id="retry-btn" class="btn-gold">إعادة المحاولة</button>
+      </div>
     </div>
-  </section>
-</div>
-<script>
-  const USERS_KEY = 'hj_goethe_users_v1';
-  const SESSION_KEY = 'hj_goethe_session_v1';
-  const LEVEL_ORDER = ['A1.1','A1.2','A2.1','A2.2','B1.1','B1.2','B2.1','B2.2','C1.1','C1.2'];
 
-  const arToDeDict = {
-    'مرحبا': 'Hallo', 'أهلا': 'Willkommen', 'شكرا': 'Danke', 'نعم': 'Ja', 'لا': 'Nein',
-    'كتاب': 'das Buch', 'قلم': 'der Stift', 'ماء': 'das Wasser', 'قهوة': 'der Kaffee',
-    'منزل': 'das Haus', 'عمل': 'die Arbeit', 'وقت': 'die Zeit', 'لغة': 'die Sprache',
-    'أنا أتعلم الألمانية': 'Ich lerne Deutsch', 'أريد كوب قهوة': 'Ich möchte einen Kaffee',
-    'أين المحطة': 'Wo ist der Bahnhof', 'كم الساعة': 'Wie spät ist es'
+    <div class="controls-bar">
+      <div class="pad">
+        <button type="button" data-dir="up">▲</button>
+        <button type="button" data-dir="down">▼</button>
+        <button type="button" data-dir="left">◀</button>
+        <button type="button" data-dir="right">▶</button>
+      </div>
+      <div class="pad">
+        <button type="button" id="skill-dash" class="skill-btn ready">⚡ اندفاع</button>
+        <button type="button" id="skill-nova" class="skill-btn ready">🌟 موجة</button>
+        <button type="button" id="skill-heal" class="skill-btn ready">💚 شفاء</button>
+        <button type="button" id="toggle-sound" class="skill-btn">🔊</button>
+      </div>
+    </div>
+  </div>
+  <script>
+(() => {
+  const BEST_KEY = 'hj_aether_best_v1';
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+
+  const hud = {
+    hp: document.getElementById('hud-hp'),
+    wave: document.getElementById('hud-wave'),
+    gold: document.getElementById('hud-gold'),
+    score: document.getElementById('hud-score'),
+    best: document.getElementById('hud-best')
   };
 
-  const subjects = [
-    { de:'Ich', ar:'أنا', v:'lerne', vAr:'أتعلّم' },
-    { de:'Du', ar:'أنت', v:'lernst', vAr:'تتعلّم' },
-    { de:'Wir', ar:'نحن', v:'besprechen', vAr:'نناقش' },
-    { de:'Sie', ar:'حضرتك/هم', v:'analysieren', vAr:'يحلّلون' }
-  ];
-  const topics = [
-    { de:'die Buchstaben und Zahlen', ar:'الأحرف والأرقام' },
-    { de:'komplexe Nebensätze', ar:'الجمل الفرعية المعقّدة' },
-    { de:'den Konjunktiv II', ar:'صيغة الاحتمال' },
-    { de:'akademische Argumente', ar:'الحجج الأكاديمية' }
-  ];
-  const clauses = [
-    { de:'obwohl die Prüfung streng ist.', ar:'رغم أن الامتحان صارم.' },
-    { de:'damit das Niveau stabil bleibt.', ar:'لكي يبقى المستوى ثابتاً.' },
-    { de:'weil ich täglich übe.', ar:'لأنني أتدرّب يومياً.' }
-  ];
+  let best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0;
+  hud.best.textContent = best;
 
-  let currentUser = null;
-  let userData = null;
-  let activePhrase = null;
-  let wrongWords = [];
-  let listenTimer = null;
-
-  function todayKey() {
-    const d = new Date();
-    return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+  let soundEnabled = true;
+  let audioCtx = null;
+  function sfx(freq, type = 'sine', dur = 0.09, vol = 0.05) {
+    if (!soundEnabled) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type;
+      o.frequency.value = freq;
+      g.gain.value = vol;
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start();
+      o.stop(audioCtx.currentTime + dur);
+    } catch {}
   }
 
-  function showScreen(id) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-  }
+  const keys = {};
+  const touchDir = { up: false, down: false, left: false, right: false };
 
-  function switchTab(tabId) {
-    document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
-    document.getElementById(tabId).style.display = 'block';
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
-  }
+  window.addEventListener('keydown', e => { keys[e.key.toLowerCase()] = true; });
+  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
 
-  function speak(text, lang='de-DE', onEnd=null) {
-    if (!('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang; u.rate = lang === 'de-DE' ? 0.9 : 1.0;
-    if (onEnd) u.onend = onEnd;
-    window.speechSynthesis.speak(u);
-  }
-
-  function hashSeed(str) {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return Math.abs(h);
-  }
-
-  function saveUserData() {
-    const users = JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
-    users[currentUser.email] = { passHash: currentUser.passHash, data: userData };
-    localStorage.setItem(USERS_KEY, JSON.stringify(users));
-  }
-
-  document.getElementById('to-auth-btn').addEventListener('click', () => {
-    const sess = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-    const users = JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
-    if (sess && users[sess.email]) {
-      currentUser = { email: sess.email, passHash: users[sess.email].passHash };
-      userData = users[sess.email].data;
-      openAfterAuth();
-    } else {
-      showScreen('auth-screen');
-    }
+  document.querySelectorAll('[data-dir]').forEach(btn => {
+    const d = btn.dataset.dir;
+    const on = () => { touchDir[d] = true; };
+    const off = () => { touchDir[d] = false; };
+    btn.addEventListener('pointerdown', on);
+    btn.addEventListener('pointerup', off);
+    btn.addEventListener('pointerleave', off);
+    btn.addEventListener('pointercancel', off);
   });
 
-  document.getElementById('auth-submit-btn').addEventListener('click', () => {
-    const email = document.getElementById('auth-email').value.trim().toLowerCase();
-    const pass = document.getElementById('auth-pass').value;
-    if (!email || pass.length < 4) {
-      document.getElementById('auth-msg').textContent = 'أدخل بريد إلكتروني وكلمة سر (4 أحرف على الأقل).';
-      return;
-    }
-    const passHash = String(hashSeed(email + '::' + pass));
-    const users = JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
-    if (users[email] && users[email].passHash !== passHash) {
-      document.getElementById('auth-msg').textContent = 'كلمة السر غير صحيحة لهذا الحساب.';
-      return;
-    }
-    if (!users[email]) {
-      users[email] = {
-        passHash,
-        data: {
-          configured: false, level: 'A1.1', goal: 'C1.2', months: 6, daysPerWeek: 5,
-          aiKey: '', hoursDone: 0, completedDays: 0, lastDayKey: '', dayDictationDone: false,
-          examsPassed: [false, false, false], seen: []
-        }
-      };
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
-    }
-    currentUser = { email, passHash };
-    userData = users[email].data;
-    localStorage.setItem(SESSION_KEY, JSON.stringify({ email }));
-    openAfterAuth();
-  });
+  let state = 'menu';
+  let wave = 1, gold = 0, score = 0, shake = 0;
+  let upgrades = { dmg: 1, hp: 1, spd: 1 };
 
-  function openAfterAuth() {
-    if (!userData.configured) showScreen('setup-screen');
-    else { renderAll(); showScreen('app-screen'); switchTab('tab-engine'); }
+  const player = {
+    x: 480, y: 270, r: 16, hp: 100, maxHp: 100, speed: 245,
+    fireCd: 0, dashCd: 0, dashTime: 0, novaCd: 0, healCd: 0, invuln: 0
+  };
+
+  let bullets = [], enemies = [], particles = [], floatTexts = [];
+
+  function resetGame() {
+    wave = 1; gold = 0; score = 0; shake = 0;
+    upgrades = { dmg: 1, hp: 1, spd: 1 };
+    player.x = 480; player.y = 270; player.maxHp = 100; player.hp = 100;
+    player.speed = 245; player.fireCd = 0; player.dashCd = 0; player.novaCd = 0; player.healCd = 0;
+    bullets = []; enemies = []; particles = []; floatTexts = [];
+    spawnWave(wave);
+    syncHud();
   }
 
-  document.getElementById('save-setup-btn').addEventListener('click', () => {
-    userData.level = document.getElementById('in-level').value;
-    userData.goal = document.getElementById('in-goal').value;
-    userData.months = Math.max(1, parseInt(document.getElementById('in-months').value, 10) || 6);
-    userData.daysPerWeek = Math.max(1, Math.min(7, parseInt(document.getElementById('in-days').value, 10) || 5));
-    userData.aiKey = document.getElementById('in-ai-key').value.trim();
-    userData.configured = true;
-    saveUserData();
-    renderAll(); showScreen('app-screen'); switchTab('tab-engine');
-  });
-
-  document.getElementById('logout-btn').addEventListener('click', () => {
-    localStorage.removeItem(SESSION_KEY);
-    showScreen('auth-screen');
-  });
-
-  document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-
-  function recommendedDailyHours() {
-    const i1 = LEVEL_ORDER.indexOf(userData.level);
-    const i2 = Math.max(i1 + 1, LEVEL_ORDER.indexOf(userData.goal));
-    const totalNeeded = (i2 - i1) * 95;
-    const totalSessions = Math.max(1, userData.months * 4 * userData.daysPerWeek);
-    return Math.min(8, Math.max(2, Math.ceil(totalNeeded / totalSessions)));
-  }
-
-  function renderSidebar() {
-    const dailyH = recommendedDailyHours();
-    const totalSessions = userData.months * 4 * userData.daysPerWeek;
-    document.getElementById('side-stats').innerHTML = `
-      <div class="stat">الحساب: <strong>${currentUser.email}</strong></div>
-      <div class="stat">المسار: <strong>${userData.level} → ${userData.goal}</strong></div>
-      <div class="stat">المدة: <strong>${userData.months} شهر</strong> (${userData.daysPerWeek} أيام/أسبوع)</div>
-      <div class="stat">الساعات المطلوبة: <strong>${dailyH} ساعات/يوم</strong></div>
-      <div class="stat">المنجز: <strong>${userData.completedDays} / ${totalSessions} يوم</strong></div>
-      <div class="stat">ساعات منجزة حتى اليوم: <strong>${userData.hoursDone.toFixed(1)} ساعة</strong></div>
-    `;
-  }
-
-  function renderEngine() {
-    const today = todayKey();
-    const lockedByDate = userData.lastDayKey === today && userData.dayDictationDone;
-    const examsOk = userData.examsPassed.every(Boolean);
-    const status = document.getElementById('engine-status');
-    const body = document.getElementById('engine-body');
-
-    status.innerHTML = `مرحباً، اليوم نبدأ جلسة <strong>${userData.level}</strong> (أحرف، أرقام، قواعد، استماع، نطق) — ` +
-      (lockedByDate ? `<span class="badge lock">مقفل حتى تغيّر التاريخ (تم تسميع اليوم)</span>` : `<span class="badge ok">نشط</span>`);
-
-    if (lockedByDate) {
-      body.innerHTML = `<div class="box">أنهيت تسميع اليوم بنجاح. لن يفتح محرك اليوم التالي حتى يتغير التاريخ${!examsOk ? ' وتنجح في الاختبارات الـ 3 للترقية.' : '.'}</div>`;
-      return;
-    }
-
-    const dailyH = recommendedDailyHours();
-    body.innerHTML = `
-      <div class="box">
-        <strong>1. التأسيس اليومي (الأحرف، الأرقام 1–1000، القواعد):</strong>
-        <p style="color:var(--muted); margin:6px 0;">eins (1), zwanzig (20), hundert (100) — قواعد المستوى ${userData.level} مع تدريب الربط.</p>
-        <button type="button" id="listen-nums-btn" class="btn-outline">🔊 نطق الأرقام والمحور</button>
-      </div>
-      <div class="box">
-        <strong>2. الاستماع والنطق الإلزامي (مؤقت 60 ثانية):</strong>
-        <div id="timer-txt" style="margin:6px 0; color:var(--gold-light);">اضغط لبدء جلسة الاستماع والنطق المحددة.</div>
-        <button type="button" id="start-timer-btn" class="btn-outline">⏱️ بدء المؤقت</button>
-      </div>
-      <div class="box">
-        <strong>3. التسميع الضخم لنهاية اليوم:</strong>
-        <p style="color:var(--muted); margin:6px 0;">بعد إتمام التسميع يتم تسجيل ${dailyH} ساعات وقفل محرك اليوم لليوم التالي.</p>
-        <button type="button" id="finish-day-btn" class="btn-gold">إتمام التسميع الضخم وإغلاق اليوم</button>
-      </div>
-    `;
-
-    document.getElementById('listen-nums-btn').addEventListener('click', () => speak('eins, zwei, drei, zwanzig, hundert, tausend', 'de-DE'));
-    document.getElementById('start-timer-btn').addEventListener('click', () => {
-      clearInterval(listenTimer);
-      let rem = 60;
-      speak('Bitte höre genau zu und sprich nach.', 'de-DE');
-      listenTimer = setInterval(() => {
-        rem--;
-        document.getElementById('timer-txt').textContent = `المتبقي: ${rem} ثانية`;
-        if (rem <= 0) { clearInterval(listenTimer); document.getElementById('timer-txt').textContent = 'اكتمل وقت الاستماع والنطق.'; }
-      }, 1000);
-    });
-    document.getElementById('finish-day-btn').addEventListener('click', () => {
-      userData.completedDays += 1;
-      userData.hoursDone += dailyH;
-      userData.lastDayKey = today;
-      userData.dayDictationDone = true;
-      saveUserData();
-      renderAll();
-    });
-  }
-
-  function makeUniqueSentence() {
-    const seed = hashSeed(`${currentUser.email}|${userData.level}|${userData.seen.length}|${Date.now()}`);
-    for (let i = 0; i < 60; i++) {
-      const s = subjects[(seed + i) % subjects.length];
-      const t = topics[(seed * 3 + i) % topics.length];
-      const c = clauses[(seed * 7 + i) % clauses.length];
-      const de = `${s.de} ${s.v} ${t.de} ${c.de}`;
-      if (!userData.seen.includes(de)) {
-        userData.seen.push(de);
-        if (userData.seen.length > 2000) userData.seen.shift();
-        saveUserData();
-        return {
-          de,
-          arFull: `${s.ar} ${s.vAr} ${t.ar} ${c.ar}`,
-          map: { [s.de.toLowerCase()]: s.ar, [s.v.toLowerCase()]: s.vAr }
-        };
-      }
-    }
-    return { de: 'Ich lerne Deutsch.', arFull: 'أنا أتعلم الألمانية.', map: { ich:'أنا', lerne:'أتعلّم' } };
-  }
-
-  function renderInterlinear(de, arFull, map={}) {
-    const words = de.replace(/[.,!?]/g, '').split(/\s+/);
-    const wSet = new Set(wrongWords.map(x => x.toLowerCase()));
-    const ruby = words.map(w => {
-      const low = w.toLowerCase();
-      const mark = wSet.has(low) ? 'style="background:rgba(239,68,68,.28);"' : '';
-      return `<ruby ${mark}>${w}<rt>${map[low] || 'مفردة'}</rt></ruby>`;
-    }).join('');
-    return `<div class="gloss-words">${ruby}</div><div class="sentence-ar">${arFull}</div>`;
-  }
-
-  function loadPhrase() {
-    wrongWords = [];
-    activePhrase = makeUniqueSentence();
-    document.getElementById('pron-box').innerHTML = renderInterlinear(activePhrase.de, activePhrase.arFull, activePhrase.map);
-    document.getElementById('pron-out').textContent = 'جاهز للتقييم الصوتي.';
-  }
-
-  document.getElementById('pron-speak-btn').addEventListener('click', () => activePhrase && speak(activePhrase.de, 'de-DE'));
-  document.getElementById('pron-next-btn').addEventListener('click', loadPhrase);
-  document.getElementById('pron-rec-btn').addEventListener('click', () => {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { document.getElementById('pron-out').textContent = 'المتصفح لا يدعم التعرف الصوتي.'; return; }
-    const rec = new SR(); rec.lang = 'de-DE';
-    rec.onresult = (e) => {
-      const spoken = e.results[0][0].transcript.toLowerCase();
-      const target = activePhrase.de.toLowerCase().replace(/[.,!?]/g, '').split(/\s+/);
-      wrongWords = target.filter(w => !spoken.includes(w));
-      document.getElementById('pron-box').innerHTML = renderInterlinear(activePhrase.de, activePhrase.arFull, activePhrase.map);
-      if (!wrongWords.length) {
-        document.getElementById('pron-out').textContent = 'نطقك صحيح بالكامل.';
-        speak('نطقك صحيح وممتاز', 'ar-SA');
-      } else {
-        document.getElementById('pron-out').textContent = `أخطاء: ${wrongWords.join(' ، ')}`;
-        speak('عم تخربط بالكلمات التالية', 'ar-SA', () => speak(wrongWords.join(' , '), 'de-DE'));
-      }
-    };
-    rec.start();
-  });
-
-  document.getElementById('ar-translate-btn').addEventListener('click', async () => {
-    const q = document.getElementById('ar-input').value.trim();
-    if (!q) return;
-    let de = arToDeDict[q];
-    if (!de) {
-      try {
-        const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=ar|de`);
-        const j = await r.json();
-        de = j?.responseData?.translatedText || q;
-      } catch { de = q; }
-    }
-    const words = de.replace(/[.,!?]/g, '').split(/\s+/);
-    const map = {};
-    words.forEach((w, i) => map[w.toLowerCase()] = q.split(/\s+/)[i] || 'ترجمة');
-    const box = document.getElementById('ar-result');
-    box.innerHTML = renderInterlinear(de, q, map);
-    const btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'btn-outline'; btn.style.marginTop = '8px'; btn.textContent = '🔊 نطق';
-    btn.addEventListener('click', () => speak(de, 'de-DE'));
-    box.appendChild(btn);
-  });
-
-  function buildGoetheExam(examIdx) {
-    const seed = hashSeed(`${currentUser.email}|goethe|${userData.level}|${examIdx}`);
-    const stems = [
-      ['Trotz ___ Prüfung blieb sie ruhig.', ['der', 'die', 'dem'], 0],
-      ['Er hätte das früher ___, wenn er gewusst hätte.', ['gesagt', 'sagen', 'sagte'], 0],
-      ['Je intensiver du übst, ___ sicherer wirst du.', ['desto', 'als', 'wie'], 0],
-      ['Die Maßnahme wurde ___ umgesetzt.', ['erfolgreich', 'Erfolg', 'erfolgen'], 0]
-    ];
-    return [0,1,2].map(i => {
-      const item = stems[(seed + examIdx * 2 + i) % stems.length];
-      return { q: item[0], opts: item[1], c: item[2] };
-    });
-  }
-
-  function renderExams() {
-    const okCount = userData.examsPassed.filter(Boolean).length;
-    document.getElementById('exam-banner').innerHTML = okCount === 3
-      ? '<span class="badge ok">تم اجتياز الـ 3 اختبارات للترقية</span>'
-      : `<span class="badge lock">الترقية مقفولة (${okCount}/3 - مطلوب 80% بكل اختبار)</span>`;
-    const tabs = document.getElementById('exam-tabs'); tabs.innerHTML = '';
-    [0,1,2].forEach(i => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = userData.examsPassed[i] ? 'btn-outline' : 'btn-gold';
-      b.textContent = `اختبار غوته ${i+1} ${userData.examsPassed[i] ? '✓' : ''}`;
-      b.addEventListener('click', () => openExam(i));
-      tabs.appendChild(b);
-    });
-  }
-
-  function openExam(idx) {
-    const qs = buildGoetheExam(idx);
-    const area = document.getElementById('exam-area');
-    area.innerHTML = qs.map((q, qi) => `
-      <div class="box"><strong>${qi+1}. ${q.q}</strong><br/>
-      ${q.opts.map((o, oi) => `<label style="display:inline-block;margin-left:12px;"><input type="radio" name="gq${qi}" value="${oi}" style="width:auto;" /> ${o}</label>`).join('')}</div>
-    `).join('') + '<button type="button" id="submit-gq" class="btn-gold">تسليم وتصحيح</button>';
-    document.getElementById('submit-gq').addEventListener('click', () => {
-      let ok = 0;
-      qs.forEach((q, qi) => {
-        const s = document.querySelector(`input[name="gq${qi}"]:checked`);
-        if (s && parseInt(s.value, 10) === q.c) ok++;
+  function spawnWave(w) {
+    const isBossWave = w % 3 === 0;
+    const count = isBossWave ? 4 : 5 + w * 2;
+    for (let i = 0; i < count; i++) {
+      const side = Math.floor(Math.random() * 4);
+      let x = 0, y = 0;
+      if (side === 0) { x = Math.random() * canvas.width; y = -20; }
+      if (side === 1) { x = canvas.width + 20; y = Math.random() * canvas.height; }
+      if (side === 2) { x = Math.random() * canvas.width; y = canvas.height + 20; }
+      if (side === 3) { x = -20; y = Math.random() * canvas.height; }
+      const fast = i % 3 === 0;
+      enemies.push({
+        x, y, r: fast ? 12 : 17,
+        hp: (28 + w * 12) * (fast ? 0.7 : 1),
+        speed: (fast ? 135 : 82) + Math.min(70, w * 5),
+        dmg: 10 + w * 2,
+        color: fast ? '#38bdf8' : '#f43f5e',
+        boss: false
       });
-      const pct = Math.round((ok / qs.length) * 100);
-      if (pct >= 80) {
-        userData.examsPassed[idx] = true; saveUserData();
-        area.innerHTML = `<div class="box">ناجح (${pct}%) — تم اعتماد الاختبار ${idx+1}.</div>`;
-      } else {
-        area.innerHTML = `<div class="box">النتيجة ${pct}% — راجع وأعد المحاولة.</div>`;
+    }
+    if (isBossWave) {
+      enemies.push({
+        x: canvas.width / 2, y: -40, r: 34,
+        hp: 260 + w * 95, speed: 64, dmg: 18 + w * 3,
+        color: '#f5c542', boss: true
+      });
+      addFloat(canvas.width / 2, 90, '⚡ ظهور الزعيم!', '#ffe58f');
+    }
+  }
+
+  function addFloat(x, y, text, color = '#ffe58f') {
+    floatTexts.push({ x, y, text, color, life: 0.85 });
+  }
+
+  function burst(x, y, color, n = 10) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 50 + Math.random() * 180;
+      particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.45, color });
+    }
+  }
+
+  function triggerDash() {
+    if (state !== 'playing' || player.dashCd > 0) return;
+    player.dashTime = 0.16;
+    player.dashCd = 1.4;
+    player.invuln = 0.25;
+    sfx(760, 'triangle', 0.08, 0.06);
+  }
+
+  function triggerNova() {
+    if (state !== 'playing' || player.novaCd > 0) return;
+    player.novaCd = 4.2;
+    shake = 12;
+    sfx(220, 'sawtooth', 0.22, 0.07);
+    burst(player.x, player.y, '#ffe58f', 28);
+    const dmg = 45 * upgrades.dmg;
+    enemies.forEach(e => {
+      if (Math.hypot(e.x - player.x, e.y - player.y) < 190) {
+        e.hp -= dmg;
+        addFloat(e.x, e.y - 12, `-${dmg}`, '#ffe58f');
       }
-      renderExams();
     });
   }
 
-  function renderAll() {
-    renderSidebar();
-    renderEngine();
-    if (!activePhrase) loadPhrase();
-    renderExams();
+  function triggerHeal() {
+    if (state !== 'playing' || player.healCd > 0) return;
+    player.healCd = 7.5;
+    const amt = Math.round(player.maxHp * 0.3);
+    player.hp = Math.min(player.maxHp, player.hp + amt);
+    addFloat(player.x, player.y - 20, `+${amt}`, '#4ade80');
+    sfx(600, 'sine', 0.14, 0.06);
+    syncHud();
   }
+
+  document.getElementById('skill-dash').addEventListener('click', triggerDash);
+  document.getElementById('skill-nova').addEventListener('click', triggerNova);
+  document.getElementById('skill-heal').addEventListener('click', triggerHeal);
+  window.addEventListener('keydown', e => {
+    if (e.code === 'Space') { e.preventDefault(); triggerDash(); }
+    if (e.key.toLowerCase() === 'q') triggerNova();
+    if (e.key.toLowerCase() === 'e') triggerHeal();
+  });
+
+  document.getElementById('toggle-sound').addEventListener('click', e => {
+    soundEnabled = !soundEnabled;
+    e.target.textContent = soundEnabled ? '🔊' : '🔇';
+  });
+
+  function syncHud() {
+    hud.hp.textContent = Math.max(0, Math.ceil(player.hp));
+    hud.wave.textContent = wave;
+    hud.gold.textContent = gold;
+    hud.score.textContent = score;
+    hud.best.textContent = best;
+    document.getElementById('skill-dash').disabled = player.dashCd > 0;
+    document.getElementById('skill-nova').disabled = player.novaCd > 0;
+    document.getElementById('skill-heal').disabled = player.healCd > 0;
+  }
+
+  let lastT = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.033, (now - lastT) / 1000);
+    lastT = now;
+    update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  function update(dt) {
+    if (state !== 'playing') return;
+
+    player.fireCd = Math.max(0, player.fireCd - dt);
+    player.dashCd = Math.max(0, player.dashCd - dt);
+    player.novaCd = Math.max(0, player.novaCd - dt);
+    player.healCd = Math.max(0, player.healCd - dt);
+    player.invuln = Math.max(0, player.invuln - dt);
+    shake = Math.max(0, shake - dt * 30);
+
+    let mx = 0, my = 0;
+    if (keys['w'] || keys['arrowup'] || touchDir.up) my -= 1;
+    if (keys['s'] || keys['arrowdown'] || touchDir.down) my += 1;
+    if (keys['a'] || keys['arrowleft'] || touchDir.left) mx -= 1;
+    if (keys['d'] || keys['arrowright'] || touchDir.right) mx += 1;
+    const len = Math.hypot(mx, my) || 1;
+    const mult = player.dashTime > 0 ? 2.6 : 1;
+    if (player.dashTime > 0) player.dashTime -= dt;
+
+    player.x = Math.max(player.r, Math.min(canvas.width - player.r, player.x + (mx / len) * player.speed * mult * dt));
+    player.y = Math.max(player.r, Math.min(canvas.height - player.r, player.y + (my / len) * player.speed * mult * dt));
+
+    if (enemies.length && player.fireCd <= 0) {
+      let nearest = enemies[0], bestD = Infinity;
+      for (const e of enemies) {
+        const d = Math.hypot(e.x - player.x, e.y - player.y);
+        if (d < bestD) { bestD = d; nearest = e; }
+      }
+      const ang = Math.atan2(nearest.y - player.y, nearest.x - player.x);
+      bullets.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 520, vy: Math.sin(ang) * 520, dmg: 18 * upgrades.dmg, life: 1.1 });
+      player.fireCd = 0.24;
+      sfx(880, 'triangle', 0.04, 0.03);
+    }
+
+    bullets = bullets.filter(b => {
+      b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
+      for (const e of enemies) {
+        if (Math.hypot(e.x - b.x, e.y - b.y) < e.r + 5) {
+          e.hp -= b.dmg;
+          burst(b.x, b.y, '#ffe58f', 4);
+          return false;
+        }
+      }
+      return b.life > 0;
+    });
+
+    enemies = enemies.filter(e => {
+      const ang = Math.atan2(player.y - e.y, player.x - e.x);
+      e.x += Math.cos(ang) * e.speed * dt;
+      e.y += Math.sin(ang) * e.speed * dt;
+
+      if (Math.hypot(player.x - e.x, player.y - e.y) < player.r + e.r && player.invuln <= 0) {
+        player.hp -= e.dmg;
+        player.invuln = 0.65;
+        shake = 10;
+        sfx(150, 'sawtooth', 0.14, 0.07);
+        addFloat(player.x, player.y - 16, `-${e.dmg}`, '#ef4444');
+      }
+
+      if (e.hp <= 0) {
+        const pts = e.boss ? 250 : 35;
+        const gld = e.boss ? 55 : 12;
+        score += pts; gold += gld;
+        burst(e.x, e.y, e.color, e.boss ? 30 : 12);
+        sfx(e.boss ? 320 : 480, 'square', 0.1, 0.04);
+        return false;
+      }
+      return true;
+    });
+
+    particles = particles.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; return p.life > 0; });
+    floatTexts = floatTexts.filter(t => { t.y -= 32 * dt; t.life -= dt; return t.life > 0; });
+
+    if (player.hp <= 0) {
+      state = 'over';
+      if (score > best) { best = score; try { localStorage.setItem(BEST_KEY, String(best)); } catch {} }
+      document.getElementById('over-summary').textContent = `وصلت للموجة ${wave} بمجموع ${score} نقطة.`;
+      document.getElementById('over-overlay').classList.add('show');
+    } else if (enemies.length === 0) {
+      state = 'shop';
+      document.getElementById('shop-gold').textContent = `رصيدك الحالي: ${gold} ذهب`;
+      document.getElementById('shop-overlay').classList.add('show');
+    }
+    syncHud();
+  }
+
+  function draw() {
+    ctx.save();
+    if (shake > 0) ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.strokeStyle = 'rgba(245,197,66,0.08)';
+    for (let x = 0; x < canvas.width; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
+    for (let y = 0; y < canvas.height; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+
+    for (const p of particles) {
+      ctx.globalAlpha = Math.max(0, p.life * 2);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x - 3, p.y - 3, 6, 6);
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = '#ffe58f';
+    for (const b of bullets) { ctx.beginPath(); ctx.arc(b.x, b.y, 4.5, 0, Math.PI * 2); ctx.fill(); }
+
+    for (const e of enemies) {
+      ctx.fillStyle = e.color;
+      ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill();
+      if (e.boss) {
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.stroke();
+      }
+    }
+
+    ctx.fillStyle = player.invuln > 0 ? '#fef08a' : '#f5c542';
+    ctx.beginPath(); ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#090e1a'; ctx.lineWidth = 3; ctx.stroke();
+
+    ctx.font = 'bold 16px Segoe UI';
+    ctx.textAlign = 'center';
+    for (const t of floatTexts) {
+      ctx.fillStyle = t.color;
+      ctx.fillText(t.text, t.x, t.y);
+    }
+    ctx.restore();
+  }
+
+  document.getElementById('play-btn').addEventListener('click', () => {
+    document.getElementById('start-overlay').classList.remove('show');
+    resetGame();
+    state = 'playing';
+  });
+
+  document.querySelectorAll('[data-up]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.up;
+      const cost = k === 'dmg' ? 40 : k === 'hp' ? 45 : 35;
+      if (gold < cost) return;
+      gold -= cost;
+      upgrades[k]++;
+      if (k === 'hp') { player.maxHp += 25; player.hp = Math.min(player.maxHp, player.hp + 45); }
+      if (k === 'spd') player.speed += 28;
+      document.getElementById('shop-gold').textContent = `رصيدك الحالي: ${gold} ذهب`;
+      sfx(920, 'sine', 0.1, 0.05);
+      syncHud();
+    });
+  });
+
+  document.getElementById('next-wave-btn').addEventListener('click', () => {
+    document.getElementById('shop-overlay').classList.remove('show');
+    wave++;
+    spawnWave(wave);
+    state = 'playing';
+    syncHud();
+  });
+
+  document.getElementById('retry-btn').addEventListener('click', () => {
+    document.getElementById('over-overlay').classList.remove('show');
+    resetGame();
+    state = 'playing';
+  });
+
+  requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
