@@ -3,34 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Haydara Jabbour | في مرحلة التأسيس</title>
+  <title>Haydara Jabbour | ملف شخصي</title>
   <style>
     :root {
       --gold: #f5c542;
       --gold-light: #ffe58f;
       --gold-dark: #9a6b06;
-      --panel: rgba(10, 15, 29, 0.92);
-      --border: rgba(245, 197, 66, 0.45);
+      --panel: rgba(11, 16, 30, 0.9);
+      --border: rgba(245, 197, 66, 0.36);
       --text: #f8fafc;
       --muted: #cbd5e1;
     }
 
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      min-height: 100vh;
       color: var(--text);
       background:
-        radial-gradient(circle at 20% 20%, rgba(245, 197, 66, 0.16), transparent 42%),
-        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.14), transparent 44%),
+        radial-gradient(circle at 15% 18%, rgba(245, 197, 66, 0.15), transparent 42%),
+        radial-gradient(circle at 85% 82%, rgba(56, 189, 248, 0.13), transparent 44%),
         linear-gradient(-45deg, #050811, #19163b, #091324, #2d0b44, #042428);
       background-size: 400% 400%;
-      animation: aurora 16s ease infinite;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
+      animation: aurora 18s ease infinite;
+      min-height: 100vh;
     }
 
     @keyframes aurora {
@@ -39,44 +35,39 @@
       100% { background-position: 0% 50%; }
     }
 
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 18px; }
+
+    nav {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(8, 12, 24, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
     }
 
-    @keyframes spinRev {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
+    .brand { font-weight: 900; color: var(--gold-light); letter-spacing: 0.4px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 700; }
+    .nav-links a:hover { color: var(--gold-light); }
 
-    .card {
-      width: 100%;
-      max-width: 540px;
+    .gold { color: var(--gold-light); text-shadow: 0 0 18px rgba(245, 197, 66, 0.42); }
+
+    .hero {
+      margin-top: 18px;
+      padding: 34px 24px;
+      border-radius: 24px;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
     }
-
-    .gold { color: var(--gold-light); text-shadow: 0 0 18px rgba(245, 197, 66, 0.45); }
-
-    .art-wrap {
-      width: 168px;
-      height: 168px;
-      margin: 0 auto 18px;
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(245, 197, 66, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 0 28px rgba(245, 197, 66, 0.12);
-    }
-
-    .gear-main { transform-origin: 85px 76px; animation: spinSlow 9s linear infinite; }
-    .gear-sub { transform-origin: 126px 108px; animation: spinRev 6s linear infinite; }
 
     .pill {
       display: inline-block;
@@ -90,83 +81,180 @@
       margin-bottom: 12px;
     }
 
-    .bar-wrap {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.09);
-      overflow: hidden;
-      margin-top: 18px;
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: #090e1a;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 900;
+      text-decoration: none;
+      font-size: 14px;
     }
-
-    .bar {
-      width: 68%;
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
-    }
-
-    .founder {
-      margin-top: 22px;
-      display: inline-block;
-      padding: 9px 24px;
-      border-radius: 999px;
+    .btn-outline {
       border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    section.box {
+      margin-top: 16px;
+      padding: 24px;
+      border-radius: 22px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .metric {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(245, 197, 66, 0.22);
+    }
+    .metric strong { display: block; font-size: 1.55rem; color: var(--gold-light); }
+    .metric span { color: var(--muted); font-size: 12px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+    .item {
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(245, 197, 66, 0.22);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
       background: rgba(245, 197, 66, 0.12);
       color: var(--gold-light);
-      font-weight: 900;
-      font-size: 1.05rem;
+      border: 1px solid rgba(245, 197, 66, 0.28);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 26px 0 34px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="pill">قيد التطوير والصيانة</div>
+  <div class="wrap">
+    <nav>
+      <div class="brand">H.J. • Haydara Jabbour</div>
+      <div class="nav-links">
+        <a href="#about">نبذة</a>
+        <a href="#education">التعليم</a>
+        <a href="#work">المشاريع</a>
+        <a href="#contact">تواصل</a>
+      </div>
+    </nav>
 
-    <div class="art-wrap" aria-label="صورة صيانة وتأسيس">
-      <svg viewBox="0 0 180 160" width="142" height="142">
-        <g class="gear-main" fill="none" stroke="#ffe58f" stroke-width="6">
-          <circle cx="85" cy="76" r="24" />
-          <line x1="85" y1="38" x2="85" y2="52" />
-          <line x1="85" y1="100" x2="85" y2="114" />
-          <line x1="47" y1="76" x2="61" y2="76" />
-          <line x1="109" y1="76" x2="123" y2="76" />
-          <line x1="58" y1="49" x2="68" y2="59" />
-          <line x1="102" y1="93" x2="112" y2="103" />
-          <line x1="112" y1="49" x2="102" y2="59" />
-          <line x1="68" y1="93" x2="58" y2="103" />
-        </g>
-        <g class="gear-sub" fill="none" stroke="#f5c542" stroke-width="5">
-          <circle cx="126" cy="108" r="14" />
-          <line x1="126" y1="86" x2="126" y2="94" />
-          <line x1="126" y1="122" x2="126" y2="130" />
-          <line x1="104" y1="108" x2="112" y2="108" />
-          <line x1="140" y1="108" x2="148" y2="108" />
-        </g>
-        <path d="M36 128 L66 98" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" />
-        <circle cx="66" cy="98" r="7" fill="#ffe58f" />
-      </svg>
-    </div>
+    <header class="hero">
+      <div class="pill">اللاذقية • ملف تعريفي</div>
+      <h1 class="gold" style="margin:0; font-size: clamp(2rem, 5vw, 3.1rem); line-height:1.25;">
+        Haydara Jabbour
+      </h1>
+      <p style="color:var(--muted); max-width:680px; line-height:1.85; margin:12px 0 0; font-size:1.03rem;">
+        مهتم بالمحاسبة وبناء التجارب الرقمية والواجهات التفاعلية، مع مسار تركيز حالي على الدراسة واللغة الألمانية والانفتاح على فرص جديدة.
+      </p>
+      <div class="cta-row">
+        <a class="btn-gold" href="#work">استعرض الملفات</a>
+        <a class="btn-outline" href="#contact">تواصل معي</a>
+      </div>
+    </header>
 
-    <h1 class="gold" style="margin:0; font-size:1.85rem;">التطبيق في مرحلة التأسيس</h1>
-    <p style="color:var(--muted); margin:10px 0 0; line-height:1.8; font-size:14px;">
-      نعمل حالياً على تجهيز النسخة النهائية وصيانة الأنظمة لتقديم تجربة أفضل. يرجى المحاولة لاحقاً.
-    </p>
+    <section id="about" class="box">
+      <h2 class="gold" style="margin:0;">نبذة سريعة</h2>
+      <p style="color:var(--muted); line-height:1.85; margin:10px 0 0;">
+        مقيم في اللاذقية، أجمع بين الدقة الرقمية في المحاسبة وتجربة بناء صفحات وتطبيقات ويب خفيفة. سبق لي المشاركة في عمل مسرحي كممثل.
+      </p>
+      <div class="metrics">
+        <div class="metric"><strong id="age-val">—</strong><span>العمر الحالي (تلقائي)</span></div>
+        <div class="metric"><strong>2004</strong><span>سنة الميلاد (عدّلها إن لزم)</span></div>
+        <div class="metric"><strong>91%</strong><span>بكلوريا علمي (2023)</span></div>
+        <div class="metric"><strong>اللاذقية</strong><span>الإقامة الحالية</span></div>
+      </div>
+    </section>
 
-    <div class="bar-wrap"><div class="bar"></div></div>
-    <div id="status-note" style="color:var(--muted); font-size:12px; margin-top:10px;">جاري التجهيز...</div>
+    <section id="education" class="box">
+      <h2 class="gold" style="margin:0;">التعليم واللغات</h2>
+      <div class="grid-2">
+        <div class="item">
+          <strong class="gold">الثانوية العامة — بكلوريا علمي</strong>
+          <div style="color:var(--muted); font-size:13px; margin-top:6px;">اللاذقية • دفعة 2023 • معدل 91%</div>
+          <p style="color:var(--muted); font-size:13px; line-height:1.7; margin:8px 0 0;">
+            خبرة سابقة في متابعة الدراسة الجامعية، مع تركيز حالي على إعداد اللغة الألمانية والخطط الأكاديمية.
+          </p>
+        </div>
+        <div class="item">
+          <strong class="gold">اللغات والاهتمامات</strong>
+          <div style="color:var(--muted); font-size:13px; margin-top:6px;">العربية (الأم) • الألمانية (قيد التأسيس)</div>
+          <div class="tags">
+            <span class="tag">المحاسبة</span>
+            <span class="tag">واجهات الويب</span>
+            <span class="tag">التمثيل المسرحي</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="founder">Haydara Jabbour</div>
+    <section id="work" class="box">
+      <h2 class="gold" style="margin:0;">أعمال وتجارب مختارة</h2>
+      <div class="grid-2">
+        <div class="item">
+          <strong class="gold">ملف التأسيس والهوية الذهبية</strong>
+          <p style="color:var(--muted); font-size:13px; line-height:1.7; margin:8px 0 0;">
+            صفحة صيانة وتأسيس بلمسة ذهبية شفقية قابلة للربط مع GitHub Pages والتطبيقات.
+          </p>
+          <div class="tags"><span class="tag">HTML/CSS</span><span class="tag">Gold-Aurora</span></div>
+        </div>
+        <div class="item">
+          <strong class="gold">نماذج ألعاب وأدوات ويب</strong>
+          <p style="color:var(--muted); font-size:13px; line-height:1.7; margin:8px 0 0;">
+            تجارب تفاعلية خفيفة (تحقيق، دوائر، وواجهات شخصية) مصممة للتعديل السريع من الموبايل.
+          </p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Mobile-First</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="box">
+      <h2 class="gold" style="margin:0;">التواصل</h2>
+      <p style="color:var(--muted); line-height:1.8; margin:8px 0 0;">
+        للتواصل أو مشاركة الروابط الاجتماعية، استبدل القيم أدناه داخل الكود:
+      </p>
+      <div class="tags" style="margin-top:12px;">
+        <span class="tag">Instagram: @your_handle</span>
+        <span class="tag">GitHub: @your_user</span>
+        <span class="tag">Email: contact@example.com</span>
+      </div>
+    </section>
+
+    <footer>© 2026 Haydara Jabbour — جميع الحقوق محفوظة</footer>
   </div>
   <script>
 (() => {
-  const dots = ['جاري التجهيز.', 'جاري التجهيز..', 'جاري التجهيز...'];
-  let i = 0;
-  const el = document.getElementById('status-note');
-  setInterval(() => {
-    i = (i + 1) % dots.length;
-    if (el) el.textContent = dots[i];
-  }, 700);
+  // غيّر تاريخ ميلادك هنا (سنة، شهر 1-12، يوم)
+  const birth = { year: 2004, month: 1, day: 1 };
+  const now = new Date();
+  let age = now.getFullYear() - birth.year;
+  const m = now.getMonth() + 1 - birth.month;
+  if (m < 0 || (m === 0 && now.getDate() < birth.day)) age--;
+  const el = document.getElementById('age-val');
+  if (el) el.textContent = `${age} سنة`;
 })();
 </script>
 </body>
